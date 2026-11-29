@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubus Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="mode-simple">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Kubus <span>Studio</span></span>
+    </div>
+    <ol class="pipeline" id="pipeline" aria-label="Compiler stages. Click one to see its output.">
+      <li><button type="button" class="stage" data-stage="lexer" data-tab="tab-tokens" title="Lexer: splits your text into tokens, the words of the language. Click to see them.">
+        <span class="stage-name"><b>1</b> Lexer</span><span class="stage-info">-</span></button></li>
+      <li><button type="button" class="stage" data-stage="parser" data-tab="tab-ast" title="Parser: works out the structure of each line, like grammar in a sentence. Click to see the tree.">
+        <span class="stage-name"><b>2</b> Parser</span><span class="stage-info">-</span></button></li>
+      <li><button type="button" class="stage" data-stage="checker" data-tab="tab-msg" title="Checker: looks for mistakes such as unknown names, and checks every expect line. Click to see the messages.">
+        <span class="stage-name"><b>3</b> Checker</span><span class="stage-info">-</span></button></li>
+      <li><button type="button" class="stage" data-stage="optimizer" data-tab="tab-moves" title="Optimizer: removes wasted moves, such as a turn followed by its reverse. Click to compare before and after.">
+        <span class="stage-name"><b>4</b> Optimizer</span><span class="stage-info">-</span></button></li>
+    </ol>
+    <p class="tagline">A Rubik's cube that runs on a tiny programming language</p>
+    <div class="help-buttons">
+      <button type="button" class="btn" id="btnTour">Take the tour</button>
+      <button type="button" class="btn ghost-plain code-only" id="btnNotation">Notation help</button>
+      <button type="button" class="btn mode-btn" id="btnMode">Show the code</button>
+    </div>
+  </header>
+
+
+  <main class="simple" id="simple" aria-label="Simple view">
+    <section class="s-stage" aria-label="The cube">
+      <div class="s-cube" id="simpleCubeHost">
+        <p class="s-badge" id="sBadge" aria-live="polite">Solved</p>
+        <p class="s-status" id="sStatus" aria-live="polite"></p>
+        <p class="s-drag">Drag the cube to look around it</p>
+      </div>
+      <div class="s-controls">
+        <button type="button" class="btn primary" id="sPlay">Watch it from the start</button>
+        <button type="button" class="btn" id="sSkip">Skip to the end</button>
+        <label class="speed" for="sSpeed">Speed <input type="range" id="sSpeed" min="80" max="600" value="420"></label>
+        <button type="button" class="btn ghost" id="sView">Reset view</button>
+      </div>
+    </section>
+
+    <aside class="s-panel">
+      <div class="s-card s-welcome" id="sWelcome">
+        <h2>Welcome</h2>
+        <p>Tap the buttons to turn the cube. Every tap becomes part of a tiny program, and a <strong>compiler</strong> reads it, checks it and removes wasted turns before the cube moves.</p>
+        <div class="s-row">
+          <button type="button" class="btn primary" id="sTour">Show me around</button>
+          <button type="button" class="intro-close" id="sWelcomeClose">Hide</button>
+        </div>
+      </div>
+
+      <div class="s-card" id="sPadCard">
+        <h2>Turn a side</h2>
+        <p class="s-sub">Buttons use real cube notation. A letter turns that side clockwise as you look at it, <b class="mono">'</b> turns it the other way, <b class="mono">2</b> is a half turn.</p>
+        <div class="pad" id="pad"></div>
+        <details class="more-turns">
+          <summary>Middle slices and whole-cube turns</summary>
+          <div class="more-grid" id="moreTurns"></div>
+        </details>
+        <div class="keys" id="keys">
+          <div class="keys-head">
+            <span class="keys-title">Keyboard</span>
+            <div class="seg small" role="radiogroup" aria-label="Keyboard layout">
+              <button type="button" role="radio" data-layout="letters" aria-checked="true">Letters</button>
+              <button type="button" role="radio" data-layout="cstimer" aria-checked="false">csTimer style</button>
+            </div>
+          </div>
+          <p class="keys-text" id="keysText"></p>
+          <div class="keymap" id="keymap" hidden></div>
+        </div>
+      </div>
+
+      <div class="s-card" id="sMovesCard">
+        <div class="s-card-head"><h2>Your turns</h2><span class="s-count" id="sCount">0</span></div>
+        <div class="s-moves" id="sMoves"></div>
+        <p class="s-toast" id="sToast" aria-live="polite"></p>
+        <div class="s-actions">
+          <button type="button" class="btn" id="sUndo">Undo last turn</button>
+          <button type="button" class="btn" id="sTidy" title="Let the compiler remove wasted turns">Tidy up</button>
+          <button type="button" class="btn" id="sBack" title="Play every turn backwards until the cube is solved">Solve by rewinding</button>
+          <button type="button" class="btn ghost-plain" id="sClear">Start over</button>
+        </div>
+      </div>
+
+      <div class="s-card" id="sMethodCard">
+        <h2>Solve it like a speedcuber</h2>
+        <p class="s-sub">Pick a method. The other three solve the same cube too, so you can see which needs the fewest turns.</p>
+        <div class="seg methods" id="methodPick" role="radiogroup" aria-label="Solving method"></div>
+        <p class="method-about" id="methodAbout"></p>
+        <button type="button" class="btn cfop wide" id="sSolve">Solve with CFOP</button>
+        <div class="compare" id="compare" hidden>
+          <h3 id="compareTitle">Which method is shortest for this cube?</h3>
+          <ol class="compare-list" id="compareList"></ol>
+          <p class="cfop-foot" id="compareFoot"></p>
+        </div>
+      </div>
+
+      <div class="s-card" id="sResultCard" hidden>
+        <h2 id="resultTitle">How CFOP solved it</h2>
+        <p class="s-sub" id="resultSub"></p>
+        <ol class="cfop-steps" id="resultSteps"></ol>
+        <p class="cfop-foot" id="resultFoot"></p>
+        <button type="button" class="link-btn" id="resultCode">See the solution as a program</button>
+      </div>
+
+      <div class="s-card" id="sCompilerCard">
+        <h2>What the compiler did</h2>
+        <p class="s-sub">Your turns are written as a small program. The compiler handles it in four steps:</p>
+        <ol class="s-steps" id="sSteps"></ol>
+        <button type="button" class="link-btn s-seecode" id="sSeeCode">See the program and each step in detail</button>
+      </div>
+
+      <div class="s-card" id="sRecipesCard">
+        <h2>Try something</h2>
+        <p class="s-sub">Ready-made programs. Tap one and watch.</p>
+        <div class="recipes" id="recipes"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="intro code-only" id="intro">
+    <ol class="intro-steps">
+      <li><b>1</b><span><strong>Write cube moves</strong> on the left, in a small language called Kubus.</span></li>
+      <li><b>2</b><span><strong>The compiler</strong> checks them and removes wasted moves (the four stages above).</span></li>
+      <li><b>3</b><span><strong>The cube</strong> on the right shows the result. Press Play to watch it move.</span></li>
+    </ol>
+    <div class="intro-actions">
+      <button type="button" class="btn primary" id="introTour">Take the 1-minute tour</button>
+      <button type="button" class="intro-close" id="introClose">Hide</button>
+    </div>
+  </div>
+
+  <main class="workspace code-only">
+    <section class="pane editor-pane" id="editorPane" aria-label="Source editor">
+      <div class="pane-bar">
+        <label class="field-inline" for="example"><span>Example</span><select id="example"></select></label>
+        <span class="cursor-pos" id="cursorPos">Line 1</span>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-wrap">
+          <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Kubus source code"></textarea>
+        </div>
+      </div>
+      <p class="editor-hint">Everything updates as you type. Click a line to see how it compiles in <strong>Step by step</strong>.</p>
+    </section>
+
+    <section class="pane output-pane" aria-label="Cube and compiler output">
+      <div class="cube-panel" id="cubePanel">
+        <canvas id="cubeCanvas" aria-label="3D view of the cube"></canvas>
+        <div class="cube-status" aria-live="polite">
+          <span class="status-main" id="playStatus">The cube after every line has run</span>
+          <span class="status-move" id="playMove"></span>
+        </div>
+        <span class="cube-hint">Drag the cube to turn your view. Letters mark the faces: U up, F front, R right.</span>
+        <div class="cube-controls">
+          <button type="button" class="btn primary" id="btnPlay">Play</button>
+          <button type="button" class="btn" id="btnStep">Next move</button>
+          <button type="button" class="btn" id="btnEnd">Skip to end</button>
+          <label class="speed" for="speed">Speed <input type="range" id="speed" min="80" max="600" value="420"></label>
+          <label class="check" for="asWritten" title="Play every move you wrote, before the optimizer removes wasted ones"><input type="checkbox" id="asWritten"> Unoptimized</label>
+          <label class="check" for="showLabels"><input type="checkbox" id="showLabels" checked> Face letters</label>
+          <button type="button" class="btn ghost" id="btnView">Reset view</button>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" id="tab-trace" aria-controls="view-trace" aria-selected="true">Step by step</button>
+        <button role="tab" id="tab-msg" aria-controls="view-msg" aria-selected="false">Messages</button>
+        <button role="tab" id="tab-moves" aria-controls="view-moves" aria-selected="false">Moves</button>
+        <button role="tab" id="tab-algs" aria-controls="view-algs" aria-selected="false">Check algorithms</button>
+        <button role="tab" id="tab-help" aria-controls="view-help" aria-selected="false">Notation</button>
+        <span class="tab-sep" aria-hidden="true">Under the hood</span>
+        <button role="tab" id="tab-tokens" aria-controls="view-tokens" aria-selected="false">Tokens</button>
+        <button role="tab" id="tab-ast" aria-controls="view-ast" aria-selected="false">Syntax tree</button>
+        <button role="tab" id="tab-grammar" aria-controls="view-grammar" aria-selected="false">Grammar</button>
+      </div>
+      <div class="views" id="views">
+        <div class="view" role="tabpanel" id="view-trace" aria-labelledby="tab-trace"></div>
+        <div class="view" role="tabpanel" id="view-msg" aria-labelledby="tab-msg" hidden></div>
+        <div class="view" role="tabpanel" id="view-moves" aria-labelledby="tab-moves" hidden></div>
+        <div class="view" role="tabpanel" id="view-algs" aria-labelledby="tab-algs" hidden>
+          <h2>Check algorithms</h2>
+          <p class="sub">Paste a list of algorithms, one per line, as <span class="mono">name | type | moves</span>. Each one is compiled and run on a solved cube to check it does what its type promises:</p>
+          <ul class="plain-list">
+            <li><strong>PLL</strong> may only move pieces around the top layer. The bottom two layers stay solved and the top stays one colour.</li>
+            <li><strong>OLL</strong> may only change the top layer. The bottom two layers stay solved.</li>
+            <li><strong>ID</strong> must bring the cube back to solved.</li>
+          </ul>
+          <label class="sr-only" for="algset">Algorithms to check</label>
+          <textarea id="algset" class="algset" spellcheck="false" wrap="off"></textarea>
+          <div id="algResults"></div>
+          <div class="speed-test">
+            <div class="speed-head">
+              <div>
+                <h2>Speed test</h2>
+                <p class="sub">Runs thousands of random 20-move scrambles through every compiler stage, to show the compiler stays fast as the input grows. For the report, run it on the real competition scrambles in the WCA results export.</p>
+              </div>
+              <button type="button" class="btn" id="btnSpeed">Run speed test</button>
+            </div>
+            <div id="speedOut"></div>
+          </div>
+        </div>
+        <div class="view" role="tabpanel" id="view-help" aria-labelledby="tab-help" hidden>
+          <h2>Notation: how to read the moves</h2>
+          <p class="sub">Hold the cube with white on top and green facing you. Each letter turns one face, clockwise as if you were looking straight at that face.</p>
+          <div class="help-grid">
+            <div class="table-wrap"><table>
+              <thead><tr><th>Write</th><th>Means</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><span class="mv-U">U</span> <span class="mv-D">D</span></td><td>Turn the <strong>up</strong> (top) or <strong>down</strong> (bottom) face</td></tr>
+                <tr><td class="mono"><span class="mv-R">R</span> <span class="mv-L">L</span></td><td>Turn the <strong>right</strong> or <strong>left</strong> face</td></tr>
+                <tr><td class="mono"><span class="mv-F">F</span> <span class="mv-B">B</span></td><td>Turn the <strong>front</strong> or <strong>back</strong> face</td></tr>
+                <tr><td class="mono"><span class="mv-R">R'</span></td><td>An apostrophe turns the other way (anticlockwise)</td></tr>
+                <tr><td class="mono"><span class="mv-R">R2</span></td><td>A 2 turns twice (half a turn)</td></tr>
+                <tr><td class="mono"><span class="mv-other">M E S</span></td><td>Turn a <strong>middle</strong> slice instead of an outer face</td></tr>
+                <tr><td class="mono"><span class="mv-R">r</span> or <span class="mv-R">Rw</span></td><td>Turn two layers together (wide move)</td></tr>
+                <tr><td class="mono"><span class="mv-other">x y z</span></td><td>Turn the <strong>whole cube</strong> in your hands</td></tr>
+              </tbody></table></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Write</th><th>Means</th></tr></thead>
+              <tbody>
+                <tr><td class="mono"><span class="t-kw">let</span> sune = …</td><td>Give a sequence of moves a <strong>name</strong> to reuse</td></tr>
+                <tr><td class="mono"><span class="t-kw">apply</span> …</td><td><strong>Do</strong> these moves on the cube</td></tr>
+                <tr><td class="mono">(R U)3</td><td>Repeat the group 3 times</td></tr>
+                <tr><td class="mono">sune'</td><td>Do it <strong>backwards</strong>: reverse the order and undo each move</td></tr>
+                <tr><td class="mono">[R, U]</td><td>Commutator: R U R' U'</td></tr>
+                <tr><td class="mono">[R: U]</td><td>Conjugate: R U R'</td></tr>
+                <tr><td class="mono"><span class="t-kw">expect</span> <span class="t-state">solved</span></td><td><strong>Check</strong> the cube is solved at this point. Also <span class="t-state mono">cross</span> (bottom cross done), <span class="t-state mono">f2l</span> (bottom two layers done) and <span class="t-state mono">oll</span> (bottom two layers and the top colour done). For other methods: <span class="t-state mono">first_block</span>, <span class="t-state mono">two_blocks</span>, <span class="t-state mono">cmll</span> (Roux), <span class="t-state mono">eoline</span> (ZZ), <span class="t-state mono">block_222</span>, <span class="t-state mono">block_223</span>, <span class="t-state mono">eo</span> (Petrus)</td></tr>
+                <tr><td class="mono"><span class="t-kw">reset</span></td><td>Put the cube back to solved</td></tr>
+                <tr><td class="mono"><span class="t-comment">// note</span></td><td>A comment: ignored by the compiler</td></tr>
+              </tbody></table></div>
+          </div>
+        </div>
+        <div class="view" role="tabpanel" id="view-tokens" aria-labelledby="tab-tokens" hidden></div>
+        <div class="view" role="tabpanel" id="view-ast" aria-labelledby="tab-ast" hidden></div>
+        <div class="view" role="tabpanel" id="view-grammar" aria-labelledby="tab-grammar" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="tour" id="tour" hidden>
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <p class="tour-count" id="tourCount"></p>
+      <h3 id="tourTitle"></h3>
+      <p id="tourText"></p>
+      <div class="tour-actions">
+        <button type="button" class="btn ghost-plain" id="tourSkip">End tour</button>
+        <span class="grow"></span>
+        <button type="button" class="btn" id="tourBack">Back</button>
+        <button type="button" class="btn primary" id="tourNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cube.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/methods.js"></script>
+  <script src="js/kubus.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
