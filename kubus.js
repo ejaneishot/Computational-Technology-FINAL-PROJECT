@@ -70,6 +70,19 @@
     const error = (msg, l, c) => diags.push({ severity: 'error', stage: 'lexer', line: l, col: c, message: msg });
 
     while (i < src.length) {
+      // A keyword written with capitals ("Apply") gets one clear error, and is
+      // read as the keyword so the rest of the line still parses. Words that
+      // are valid moves written together (like "F2L" = F2 L) are left alone.
+      const word = /^[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i));
+      if (word && !/[A-Za-z0-9_]/.test(src[i - 1] || '')) {
+        const w = word[0], low = w.toLowerCase();
+        if (w !== low && KEYWORDS.has(low) && !/^([URFDLBMES]w?\d*)+$/.test(w)) {
+          error(`Keywords are lowercase. Did you mean ${low}?`, line, col);
+          tokens.push({ kind: low, text: low, line, col });
+          advance(w.length);
+          continue;
+        }
+      }
       let s = 'START', j = i, kind = null, end = i;
       while (j < src.length) {
         const next = step(s, src[j]);
@@ -143,7 +156,7 @@
         } catch (e) {
           if (!(e instanceof ParseError)) throw e;
           stmts.push(...brokenLets.splice(0));
-          if (!STMT_START.includes(peek().kind)) p++;
+          if (!STMT_START.includes(peek().kind) && peek().kind !== 'EOF') p++;   // never step past EOF
           while (!STMT_START.includes(peek().kind) && peek().kind !== 'EOF') p++;
         }
       }
@@ -175,6 +188,10 @@
         case 'expect': {
           p++;
           const s = peek();
+          if (s.kind === 'IDENT') {
+            const best = STATES.map(n => [n, levenshtein(n, s.text)]).sort((a, b) => a[1] - b[1])[0];
+            failMsg(`Unknown state "${s.text}".` + (best[1] <= 2 ? ` Did you mean ${best[0]}?` : ` States are: ${STATES.join(', ')}.`), s);
+          }
           if (!STATES.includes(s.kind)) fail(`a state after expect (${STATES.join(', ')})`);
           p++;
           return { type: 'Expect', state: s.kind, line: t.line, col: t.col };
@@ -182,6 +199,19 @@
       }
       if (t.kind === 'MOVE' || t.kind === 'LPAREN' || t.kind === 'LBRACK')
         fail('"apply" before these moves (or "let name =" to name them)');
+      if (t.kind === 'IDENT') {
+        const best = STMT_START.map(n => [n, levenshtein(n, t.text)]).sort((a, b) => a[1] - b[1])[0];
+        if (best[1] <= 2) failMsg(`Unknown word "${t.text}". Did you mean ${best[0]}?`);
+        failMsg(`Write "apply ${t.text}" to use a name.`);
+      }
+      if (STATES.includes(t.kind)) failMsg(`"${t.text}" must come right after "expect", with one state per line.`);
+      if (t.kind === 'ASSIGN') failMsg('"=" is only used once, in "let name = moves".');
+      if (t.kind === 'INT' || t.kind === 'PRIME')
+        failMsg(`"${t.text}" must come after a move or a group, like R2, R' or (R U)2.`);
+      if (t.kind === 'RPAREN' || t.kind === 'RBRACK')
+        failMsg(`This "${t.text}" has no matching "${t.kind === 'RPAREN' ? '(' : '['}".`);
+      if (t.kind === 'COMMA' || t.kind === 'COLON')
+        failMsg(`"${t.text}" is only used inside [A, B] or [A: B]. Separate moves with spaces.`);
       return fail('a statement: "let", "apply", "expect" or "reset"');
     }
 
@@ -214,6 +244,8 @@
         case 'LPAREN': {
           p++;
           const body = alg();
+          if (peek().kind === 'COMMA' || peek().kind === 'COLON')
+            failMsg(`"${peek().text}" only works inside [ ]. Write [A, B] for a commutator or [A: B] for a conjugate.`);
           if (peek().kind !== 'RPAREN') fail(`")" to close the "(" on line ${t.line}`);
           p++;
           return { type: 'Group', body, line: t.line, col: t.col };
@@ -325,6 +357,12 @@
           if (node.name === ctx.defining) { report('error', node, `${node.name} cannot use itself: that would repeat forever.`); return; }
           const d = lets.get(node.name);
           if (d) { d.used = true; return; }
+          const rep = /^(.*?)(\d+)$/.exec(node.name);   // "sexy6" -> did they mean (sexy)6?
+          if (rep && lets.has(rep[1])) {
+            report('error', node, `Unknown name ${node.name}. To repeat ${rep[1]}, write (${rep[1]})${rep[2]}.`);
+            lets.get(rep[1]).used = true;
+            return;
+          }
           const best = [...lets.keys()].map(n => [n, levenshtein(n, node.name)]).sort((a, b) => a[1] - b[1])[0];
           report('error', node, `Unknown name ${node.name}.` + (best && best[1] <= 2 ? ` Did you mean ${best[0]}?` : ' Define it first with "let".'));
           return;
@@ -337,7 +375,17 @@
               : `${node.text} is unusual. Did you mean ${Cube.moveName(node.move)}?`);
           return;
         }
-        case 'Group': case 'Inverse': visit(node.body, ctx); return;
+        case 'Group':
+          if (!node.body.items.length) report('warning', node, 'Empty brackets do nothing.');
+          visit(node.body, ctx);
+          return;
+        case 'Inverse': {
+          const b = node.body;
+          if (b.type === 'Move' && b.move && b.text.endsWith("'"))
+            report('warning', node, `${b.text}' is the same as ${b.move.q ? Cube.moveName({ ...b.move, q: (4 - b.move.q) % 4 }) : 'no move'}.`);
+          visit(b, ctx);
+          return;
+        }
         case 'Repeat':
           if (node.count === 0) report('warning', node, 'Repeating 0 times does nothing.');
           if (node.count > MAX_REPEAT) report('error', node, `At most ${MAX_REPEAT} repeats are allowed.`);

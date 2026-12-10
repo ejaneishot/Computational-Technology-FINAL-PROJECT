@@ -63,15 +63,15 @@ The project has four main compiler stages:
 
 1. **Lexer**
    
-   It reads the text and splits it into small pieces called tokens.
+   It reads the text and splits it into small pieces called tokens. It catches characters that are not allowed (like `#` or `{`) and keywords written with capitals (`Apply` → "Did you mean apply?").
 
 2. **Parser**
    
-   It checks the order of the statements and creates a syntax tree.
+   It checks the order of the statements and creates a syntax tree. It gives a clear message for common mistakes, for example a misspelled keyword (`aply`), a bracket with no partner (`)`), a comma outside `[ ]`, a number with no move before it (`apply 2`), or a misspelled state (`expect sovled` → "Did you mean solved?"). After an error it skips to the next statement, so one mistake does not hide the others.
 
 3. **Checker**
    
-   It finds mistakes such as unknown names or names that repeat themselves. It also checks `expect` statements using the cube model.
+   It finds mistakes such as unknown names (with "did you mean"), names that use themselves, names defined twice or never used, too many repeats, a repeat that would make more than 100,000 moves, unusual move numbers (`R22` → "Did you mean R2?"), `R''`, empty brackets, and moves that can be merged (`R R R` → `R'`). It also checks `expect` statements using the cube model.
 
 4. **Optimizer**
    
@@ -135,6 +135,7 @@ solver.js     CFOP solver
 methods.js    Roux, ZZ and Petrus solvers
 render.js     3D cube drawing and turn animation
 examples.js   Example programs and the Load menu
+tests.js      Automatic tests for the compiler
 ```
 
 ## Test results
@@ -150,6 +151,18 @@ We tested the solvers by creating random cube scrambles.
 Roux was the shortest method for 64% of the tested scrambles. ZZ was shortest for 21%, Petrus for 13%, and CFOP for 3%.
 
 We also tested CFOP with 2,300 random scrambles. Every scramble was solved and every stage passed its check. Its average solving time was about 16 milliseconds.
+
+### Compiler tests
+
+Run the tests with Node.js:
+
+```
+node tests.js
+```
+
+The file runs 37 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, and compiles 20,000 random programs to make sure the compiler never crashes. Current result: 45 passed, 0 failed. The compiler handles about 15,000 scrambles per second.
+
+Testing found one bug, which is now fixed: an unclosed bracket at the end of the program (`apply (R U`) used to crash the compiler.
 
 ## Using AI tools
 
