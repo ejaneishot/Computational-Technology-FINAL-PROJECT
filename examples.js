@@ -1,13 +1,12 @@
-// Example programs for the editor's "Load" menu, and a sample algorithm set
-// for the "Check algorithms" tab.
+// Ready-made programs for the Load menu and algorithm checks.
 window.KUBUS_EXAMPLES = [
   {
     id: 'tour',
     label: '1. Start here: a quick tour',
     source: `// Welcome to Kubus. Lines starting with // are notes.
-// Click any line, then open "Step by step" to see how it compiles.
+// Click a line, then open "Step by step" to see what happens.
 
-// "let" gives a sequence of moves a name you can reuse
+// "let" gives a set of moves a name so we can reuse it.
 let sexy = [R, U]                 // means R U R' U'
 let sune = R U R' U R U2 R'       // a famous speedcubing algorithm
 

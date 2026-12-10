@@ -1,25 +1,11 @@
 /*
- * Four speedcubing methods on one search engine: CFOP (solver.js), Roux, ZZ
- * and Petrus. Each method is a list of stages; each stage is a small goal
- * ("these five pieces in place, using only these turns").
+ * This file handles the Roux, ZZ and Petrus solving methods.
+ * CFOP is in solver.js. All methods share the same search helpers.
  *
- * The engine works on coordinates, not on the 54 stickers:
- *   e  where one edge's reference sticker is        (24 values)
- *   s  which slot one edge is in, when edges can't flip   (12 values)
- *   c  where one corner's reference sticker is       (24 values)
- *   eo which edges are flipped                       (4096 patterns)
- * Every turn becomes a lookup table per coordinate, so a search step is a
- * handful of array reads.
- *
- * A stage is solved one of two ways:
- *   table   breadth-first search from the goal over the stage's coordinates
- *           gives the exact distance of every position; then we walk downhill.
- *           Used when the whole stage fits (up to about a million positions).
- *   IDA*    iterative-deepening search, pruned by several smaller tables.
- * Both give the fewest turns possible for the stage with the allowed turns.
- *
- * Roux's last six edges use their own table, because middle-slice turns move
- * the centres: 6 edges x flips x centre position x top-layer turn.
+ * The search uses small numbers for important pieces instead of the full
+ * 54-sticker cube. This makes it faster. It uses tables or step-by-step
+ * searching to find a short solution: a breadth-first search (BFS) table
+ * when a stage is small enough, otherwise IDA* search with pruning tables.
  */
 (function (root) {
   'use strict';
@@ -50,9 +36,7 @@
   EDGE_LOCS.forEach((loc, i) => { EIDX[loc] = i; });
   CORNER_LOCS.forEach((loc, i) => { CIDX[loc] = i; });
 
-  // Edge slots. The "primary" sticker of a slot is its top/bottom sticker, or
-  // its front/back sticker for the four middle-layer slots. An edge is
-  // oriented ("good") when its own primary colour sits on the primary sticker.
+  // Edge slots store where one edge belongs and whether it is oriented correctly.
   const SLOT_KEYS = [];
   EDGE_LOCS.forEach(i => { const k = LOC[i].pos.join(','); if (!SLOT_KEYS.includes(k)) SLOT_KEYS.push(k); });
   const slotOf = new Int8Array(54).fill(-1), isPrimary = new Uint8Array(54);

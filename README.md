@@ -1,122 +1,156 @@
 # Kubus Studio
 
-A small programming language for Rubik's cube algorithms, with a compiler and a GUI that animates a 3D cube.
+Kubus Studio is a small Rubik's Cube project made for our final assignment for COMP6062001 Compilation Techniques at BINUS University International.
 
-## Run it
+It lets us type or click cube moves, then a small compiler reads the moves and a 3D cube shows what happens.
 
-Open `index.html` in Chrome, Edge or Firefox. There's nothing to install and no server needed.
+**Group members:** Anastasia Larasati, Catherine Isabelle Ong, Darrus Loamayer, Evelyn Jane Sutjiadi
 
-The page opens in the **simple view**, made for people who have never touched a cube or a compiler. You turn the cube with colour-coded buttons labelled in real cube notation (`R`, `R'`, `R2`) or with the keyboard, and a card explains in plain words what the compiler did. No program code is shown.
+## What the project does
 
-- Tap **Show the code** (or open the page with `#code` at the end of its address) for the full code view: the program behind your taps, the four compiler stages, and the Step by step, Messages, Moves, Check algorithms, Tokens, Syntax tree and Grammar tabs.
-- Both views share one program. Every tap in the simple view adds a move to it, and the same compiler runs it.
-- **Take the tour** explains whichever view you're in.
+The project has two main views:
 
-## The language
+- **Simple view:** We made this for people who are new to Rubik's Cubes or compilers. You can press the coloured buttons or use the keyboard. It does not show programming code here.
+- **Code view:** This shows the Kubus program, the compiler stages, errors, the syntax tree and the cube result.
 
-```
-let sexy = [R, U]                 // commutator [A, B] = A B A' B'
+You can switch to the code view by clicking **Show the code**. You can also open `index.html#code`.
+
+## How to run
+
+There is no need to install anything or set up a server.
+
+1. Open `index.html` in a browser like Chrome, Edge or Firefox.
+2. Turn the cube using the buttons or the keyboard.
+3. Watch the cube move or open the code view to see how the compiler works.
+
+## Basic Kubus language
+
+Here are a few examples:
+
+```text
+let sexy = [R, U]
 let sune = R U R' U R U2 R'
-apply sune sune'                  // the optimizer cancels all 14 moves
-expect solved                     // checked at compile time on the cube model
-apply (sexy)6                     // repeat
-apply [R: U]                      // conjugate [A: B] = A B A'
-apply (R U R')'                   // inverse
-reset                             // back to solved
+apply sune sune'
+expect solved
+apply (sexy)6
+apply [R: U]
+apply (R U R')'
+reset
 ```
 
-- **Moves:** `U D L R F B` with `'`, `2` or `2'`; slices `M E S`; wide moves `Rw` or `r`; rotations `x y z`. Uppercase moves can be written together: `RUR'U'`.
-- **Statements:** `let name = moves`, `apply moves`, `expect State`, `reset`.
-- **`expect` checks the cube at that point.** There is one state for each stage of the four solving methods:
-  - `solved`: every face is one colour.
-  - CFOP: `cross` (four bottom edges form a cross), `f2l` (first two layers solved), `oll` (first two layers solved and the top face one colour).
-  - Roux: `first_block` (left 1×2×3 block), `two_blocks` (both side blocks), `cmll` (both blocks and the four top corners). These line up the middle slice first, because Roux turns it freely.
-  - ZZ: `eoline` (every edge oriented, bottom-front and bottom-back edges in place).
-  - Petrus: `block_222` (back-left-bottom 2×2×2 block), `block_223` (left-bottom 2×2×3 block), `eo` (every edge oriented).
+### Moves
 
-## Files
+- `U`, `D`, `L`, `R`, `F`, and `B` are normal face turns.
+- Add `'` to turn a face in the opposite direction, such as `R'`.
+- Add `2` for a half turn, such as `R2`.
+- Cube slices can use `M`, `E`, or `S`.
+- Wide moves can use `Rw` or `r`.
+- Whole-cube rotations can use `x`, `y`, or `z`.
+- Multiple normal moves can be written together, for example `RUR'U'`.
 
-```
-index.html       page layout
-css/style.css    styling
-js/app.js        the GUI (keep this)
-js/kubus.js      PROTOTYPE compiler: DFA lexer, recursive descent parser, checker,
-                 expander, peephole optimizer, grammar analysis (replace this)
-js/cube.js       cube model: 54 stickers, moves as precomputed permutations
-js/solver.js     CFOP solver
-js/methods.js    Roux, ZZ and Petrus solvers on one search engine, plus the comparison
-js/render.js     3D cube drawn on a canvas, with turn animations
-js/examples.js   examples in the "Load" menu and the sample algorithm set
-```
+### Statements
 
-## Compiler pipeline
+- `let name = moves` saves a move sequence.
+- `apply moves` applies moves to the cube.
+- `expect State` checks that the cube matches a certain state.
+- `reset` brings the cube back to solved.
 
-1. **Lexer:** a hand-built DFA with longest match. Lowercase moves are matched as identifiers, then reclassified, the same way keywords are.
-2. **Parser:** recursive descent over an LL(1) grammar (77 table entries, 0 conflicts, shown in the Grammar tab), with panic-mode recovery at the next statement.
-3. **Checker:** unknown names (with "did you mean"), a `let` that uses itself, duplicate names, unused names, zero or huge repeats, and moves that could be merged (`R R R` can be written `R'`).
-4. **Expander (IR):** names, groups, repeats, inverses, commutators and conjugates become a flat list of moves `{ axis, layers, quarter turns }`.
-5. **Optimizer:** a peephole pass with a stack. Turns about the same axis commute, so it merges across them (`R L R'` becomes `L`), and cancellations cascade (`sune sune'` becomes nothing).
-6. **Evaluation:** the optimized moves run on the cube model, and every `expect` is checked.
+Names can contain lowercase letters, numbers and `_`, for example `my_sune`. Names cannot use capital letters or be the same as a move name.
 
-## Replacing the prototype compiler with your own
+## The compiler
 
-`app.js` only uses `Kubus.compile`, `Kubus.checkAlgs`, `Kubus.speedTest`, `Kubus.metrics` and `Kubus.grammar`. Keep those names and return shapes (see the top of `kubus.js`), and you can rewrite the lexer, parser and checker one at a time while the GUI keeps working.
+The project has four main compiler stages:
 
-## Data for the evaluation chapter
+1. **Lexer**
+   
+   It reads the text and splits it into small pieces called tokens.
 
-- **Check algorithms tab:** verifies a list of algorithms. The sample has 18 PLLs, 3 OLLs and one deliberate typo, which it catches. Paste in a full public algorithm collection to look for broken entries.
-- **Speed test:** compiles 1,000 to 10,000 random scrambles through the whole pipeline. For the report, run the same test on the scrambles table in the WCA results export (worldcubeassociation.org/export/results).
+2. **Parser**
+   
+   It checks the order of the statements and creates a syntax tree.
 
-## AI use
+3. **Checker**
+   
+   It finds mistakes such as unknown names or names that repeat themselves. It also checks `expect` statements using the cube model.
 
-These files were generated with Claude. The project spec asks for a declaration of Generative AI use, so list them in it.
+4. **Optimizer**
+   
+   It removes wasted moves. For example, `R R'` becomes nothing, and repeated moves can be shortened.
 
-## Turning the cube
+After optimization, the moves are run on the cube model.
 
-- **Buttons:** each side has `U`, `U'` and `U2` style buttons. The "Middle slices and whole-cube turns" panel adds `M E S` and `x y z`.
-- **Keyboard (Letters):** `U R F D L B` turn a side clockwise, Shift turns it the other way, `2` makes the last turn a half turn, `M E S` turn slices, `X Y Z` turn the whole cube, Backspace undoes.
-- **Keyboard (csTimer style):** the layout of csTimer's virtual cube (`I`/`K` = R/R', `J`/`F` = U/U', `H`/`G` = F/F', and so on). The page shows the full map when this layout is on.
+## Keyboard controls
+
+In the simple view, you can control the cube with either keyboard layout.
+
+### Letter layout
+
+- `U`, `R`, `F`, `D`, `L`, `B` turn the matching face clockwise.
+- Hold `Shift` to turn the other way.
+- Press `2` to make the previous turn a half turn.
+- `M`, `E`, and `S` turn the middle slices.
+- `X`, `Y`, and `Z` rotate the whole cube.
+- Backspace removes the last turn.
+
+### csTimer layout
+
+The app also supports a csTimer-style layout:
+
+- `I` / `K` = `R` / `R'`
+- `J` / `F` = `U` / `U'`
+- `H` / `G` = `F` / `F'`
+- Other keys are shown in the page when this layout is selected.
+
+## Solving the cube
+
+The app can solve the current cube using four methods:
+
+- CFOP
+- Roux
+- ZZ
+- Petrus
+
+It can also compare the methods and show how many turns each one needs. The chosen solve can be played step by step.
 
 ## Solving methods
 
-The **Solve it like a speedcuber** card solves the current cube with CFOP, Roux, ZZ or Petrus and plays the chosen one step by step. The other three solve the same cube too, and a comparison shows which needs the fewest turns (with a time estimate at 6 turns a second). **Watch** plays any of them. The solution is written into the program as named steps, each followed by the `expect` check for that stage, so the compiler verifies every stage.
-
-| Method | Steps (and the check after each) |
+| Method | Main stages |
 |---|---|
-| CFOP | cross (`cross`), four F2L pairs (`f2l`), OLL (`oll`), PLL (`solved`) |
-| Roux | first block (`first_block`), second block (`two_blocks`), CMLL (`cmll`), last six edges (`solved`) |
-| ZZ | EOLine (`eoline`), left block (`first_block`), right block (`f2l`), OCLL (`oll`), PLL (`solved`) |
-| Petrus | 2×2×2 (`block_222`), 2×2×3 (`block_223`), edge orientation (`eo`), rest of F2L (`f2l`), OCLL (`oll`), PLL (`solved`) |
+| CFOP | Cross, F2L, OLL, PLL |
+| Roux | First block, second block, CMLL, last six edges |
+| ZZ | EOLine, left block, right block, OCLL, PLL |
+| Petrus | 2×2×2 block, 2×2×3 block, edge orientation, rest of F2L, OCLL, PLL |
 
-### How the search works (`methods.js`)
+The solution is also written as a Kubus program. Each solving stage is followed by an `expect` statement, so the compiler can check whether the stage is correct.
 
-Each stage is a goal ("these five pieces in place") plus the turns it may use. The engine works on coordinates instead of stickers: where one edge or corner is (24 values), which slot an edge is in when edges can't flip (12), or which edges are flipped (4,096 patterns). Every turn becomes a lookup table per coordinate.
+## Short description of the files
 
-- **Exact tables:** when a whole stage fits, a breadth-first search from the goal records the distance of every position, and the solver walks downhill. This gives the fewest possible turns for that stage. Used for ZZ's EOLine (270,336 positions), left block (362,880, `L U R` only) and right block (56,700, `R U` only), Roux's second block (1,088,640, `R r U M`), and Petrus's 2×2×2 and 2×2×3.
-- **IDA*:** Roux's first block and Petrus's edge orientation use iterative-deepening search, pruned by the largest of several smaller tables.
-- **Roux's last six edges:** middle-slice turns move the centres, so this stage has its own table over 6 edges, their flips, the centre position and the top-layer turn (737,280 slots, 2 turns: `M` and `U`).
-- **Last layer:** CMLL, OCLL and PLL try combinations of standard algorithms with the four top-layer turns and keep the shortest that passes the check.
+```text
+index.html    Main page layout
+style.css     Design and page styling
+app.js        Buttons, views and user interface
+kubus.js      Compiler, parser, checker and optimizer
+cube.js       54 stickers and cube movements
+solver.js     CFOP solver
+methods.js    Roux, ZZ and Petrus solvers
+render.js     3D cube drawing and turn animation
+examples.js   Example programs and the Load menu
+```
 
-Tables take about 1.5 s to build in total. The page builds them in small pieces while it's idle.
+## Test results
 
-### Results
+We tested the solvers by creating random cube scrambles.
 
-1,000 random scrambles, solved with all four methods: every solve correct, and every stage passed its check (a separate run checked 9,500 stages). Average turns (a middle-slice turn counts as one):
+- 1,000 random scrambles were solved using all four methods. Every final solve and stage check was correct.
+- Roux used about 44.7 turns on average.
+- ZZ used about 50.2 turns on average.
+- Petrus used about 52.4 turns on average.
+- CFOP used about 59.3 turns on average.
 
-| Method | Turns | Per step | Solve time |
-|---|---|---|---|
-| Roux | 44.7 | first block 7.1, second block 9.9, CMLL 16.7, last six edges 11.1 | ~1 ms |
-| ZZ | 50.2 | EOLine 6.1, left 9.7, right 10.1, OCLL 8.9, PLL 15.5 | ~1 ms |
-| Petrus | 52.4 | 2×2×2 6.0, 2×2×3 6.2, edges 5.4, F2L 10.0, OCLL 9.0, PLL 15.8 | ~1 ms |
-| CFOP | 59.3 | cross 5.8, F2L 23.2, OLL 14.9, PLL 15.5 | ~25 ms |
+Roux was the shortest method for 64% of the tested scrambles. ZZ was shortest for 21%, Petrus for 13%, and CFOP for 3%.
 
-Roux had the fewest turns on 64% of scrambles, ZZ on 21%, Petrus on 13% and CFOP on 3%. That matches what speedcubers say: Roux is the most move-efficient, CFOP needs the most turns but its turns are easy to do fast.
+We also tested CFOP with 2,300 random scrambles. Every scramble was solved and every stage passed its check. Its average solving time was about 16 milliseconds.
 
-### The CFOP solver (`solver.js`)
+## Using AI tools
 
-1. **Cross:** the four bottom edges, solved optimally. A breadth-first search fills a pruning table over all 190,080 positions of those edges, and the solver follows it downhill.
-2. **First two layers:** each corner and edge pair is found with IDA* search. The heuristic is the largest of several small pruning tables: the pair itself (576 positions), the pairs already solved, and each cross edge. The easiest remaining pair always goes first.
-3. **Top colour (OLL):** "2-look". It orients the edges (3 algorithms), then the corners (7 algorithms), trying each with the four possible turns of the top layer and keeping the shortest combination that works.
-4. **Top layer (PLL):** one of 18 standard algorithms if one fits, otherwise "2-look" (corners, then edges).
-
-Results: 2,300 random scrambles, every one solved, with every stage passing its check. A solve averages about 16 ms (worst about 0.45 s) and about 59 turns: cross 5.8, F2L 23, OLL 15, PLL 15.5. That's roughly what a speedcuber uses.
+We used Claude, an AI tool made by Anthropic, to help write the code and README and to help find and fix bugs. We reviewed the results and tested the project as a group before finishing it.

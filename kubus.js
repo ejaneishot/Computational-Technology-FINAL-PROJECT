@@ -1,28 +1,28 @@
 /*
- * Kubus prototype compiler (stand-in for your group's own code).
+ * This is the Kubus compiler. It reads the user's program and turns it into
+ * moves for the cube.
  *
- * The GUI calls Kubus.compile(source), Kubus.checkAlgs(text) and reads
- * Kubus.grammar. Replace this file stage by stage with your own lexer,
- * parser and checker; keep the return shapes the same.
- *
- * Pipeline: DFA lexer -> recursive descent parser -> checker -> expander
- * (macros, groups, inverses, commutators, conjugates -> flat move list, the IR)
- * -> peephole optimizer -> evaluation on the cube model (expect statements).
+ * The steps are: read the words, check the grammar, check for mistakes,
+ * expand names and repeats, remove wasted moves, and run the result on the cube.
+ * Pipeline: DFA lexer -> recursive descent LL(1) parser -> checker ->
+ * expander (IR: a flat move list) -> peephole optimizer -> evaluation.
  */
 (function (root) {
   'use strict';
   const Cube = root.Cube || (typeof require !== 'undefined' ? require('./cube.js') : null);
 
-  // States that `expect` can check. Each one is a test in the cube model.
+  // These are all the states that an `expect` line can check.
   const STATES = ['solved', 'cross', 'f2l', 'oll', 'eo', 'eoline', 'block_222', 'block_223', 'first_block', 'two_blocks', 'cmll'];
   const KEYWORDS = new Set(['let', 'apply', 'expect', 'reset', ...STATES]);
   const LOWER_MOVE = /^[udlrfbxyz]\d*$/;
   const MAX_REPEAT = 1000;
+  const MAX_MOVES = 100000;   // cap on moves one repeat may expand to
 
   // ---------------------------------------------------------------- lexer
-  // Hand-built DFA. Uppercase moves may run together ("RUR'U'"); lowercase
-  // moves (wide moves and rotations) are matched as identifiers first, then
-  // reclassified, the same way keywords are.
+  // The lexer is a hand-built DFA with longest match. It reads the text and
+  // splits it into words called tokens.
+  // Uppercase moves can be written together, like RUR'U'. Lowercase moves
+  // are found as names first, then changed into moves like normal keywords.
   const ACCEPT = {
     WS: 'WS', COMMENT: 'COMMENT', INT: 'INT', PRIME: 'PRIME', IDENT: 'IDENT', BADUP: 'BADUP',
     UMOVE: 'MOVE', UWIDE: 'MOVE', SMOVE: 'MOVE', MDIG: 'MOVE', MPRIME: 'MOVE',
@@ -106,8 +106,10 @@
   }
 
   // ---------------------------------------------------------------- parser
-  // One function per grammar rule, one token of lookahead, panic-mode
-  // recovery at the start of the next statement.
+  // The parser is recursive descent over an LL(1) grammar: one function per
+  // grammar rule and one token of lookahead. It checks the sentence pattern of
+  // the program and builds a tree (the AST). If one line has an error, it skips
+  // ahead to the next statement (panic-mode recovery).
   class ParseError extends Error {}
   const STMT_START = ['let', 'apply', 'expect', 'reset'];
   const ATOM_START = ['MOVE', 'IDENT', 'LPAREN', 'LBRACK', 'BADMOVE'];
@@ -126,6 +128,12 @@
       throw new ParseError();
     };
     const expect = kind => (peek().kind === kind ? tokens[p++] : fail(DESCRIBE[kind] || `"${kind}"`));
+    const failMsg = (message, t = peek()) => {
+      diags.push({ severity: 'error', stage: 'parser', line: t.line, col: t.col, message });
+      throw new ParseError();
+    };
+    const adjacent = (a, b) => b.line === a.line && b.col === a.col + a.text.length;
+    const NAMEISH = ['IDENT', 'MOVE', 'BADMOVE'];
 
     function program() {
       const stmts = [];
@@ -147,6 +155,11 @@
       switch (t.kind) {
         case 'let': {
           p++;
+          const nt = peek(), after = tokens[p + 1];
+          // "mySune" lexes as my + S + une: names cannot contain capitals.
+          if (NAMEISH.includes(nt.kind) && after && NAMEISH.includes(after.kind) && adjacent(nt, after))
+            failMsg('Names must use lowercase letters, digits or "_" (for example my_sune).', nt);
+          if (nt.kind === 'MOVE') failMsg(`"${nt.text}" is a move, so it cannot be used as a name.`, nt);
           const name = expect('IDENT');
           // If the body has a syntax error, keep the name so later uses of it
           // do not all report "unknown name" as well.
@@ -243,6 +256,7 @@
       case 'Inverse': return inverse(expand(node.body, lets));
       case 'Repeat': {
         const once = expand(node.body, lets), out = [];
+        if (once.length * Math.min(node.count, MAX_REPEAT) > MAX_MOVES) return [];   // reported by the checker
         for (let k = 0; k < Math.min(node.count, MAX_REPEAT); k++) out.push(...once);
         return out;
       }
@@ -254,11 +268,9 @@
   const inverse = moves => moves.slice().reverse().map(m => ({ ...m, q: (4 - m.q) % 4 }));
 
   // ---------------------------------------------------------------- optimizer
-  // Peephole pass with a stack. Turns about the same axis commute, so a new
-  // move is merged with the most recent move on the same axis and the same
-  // layers, looking back past other moves on that axis (R L R' -> L).
-  // Quarter turns add up mod 4; a total of 0 removes the move, which can
-  // expose the next cancellation (R U U' R' -> nothing).
+  // Peephole optimizer. This step removes moves that cancel or repeat. It puts moves on a stack
+  // and combines turns about the same axis. For example, R L R' becomes L.
+  // Quarter turns add up and cancel when they reach 0.
   function optimize(moves) {
     const out = [];
     let merged = 0, cancelled = 0;
@@ -317,10 +329,20 @@
           report('error', node, `Unknown name ${node.name}.` + (best && best[1] <= 2 ? ` Did you mean ${best[0]}?` : ' Define it first with "let".'));
           return;
         }
+        case 'Move': {
+          const num = (/\d+/.exec(node.text) || [''])[0];
+          if (num && num !== '2' && node.move)
+            report('warning', node, node.move.q === 0
+              ? `${node.text} does nothing. Moves take ', 2 or 2'.`
+              : `${node.text} is unusual. Did you mean ${Cube.moveName(node.move)}?`);
+          return;
+        }
         case 'Group': case 'Inverse': visit(node.body, ctx); return;
         case 'Repeat':
           if (node.count === 0) report('warning', node, 'Repeating 0 times does nothing.');
           if (node.count > MAX_REPEAT) report('error', node, `At most ${MAX_REPEAT} repeats are allowed.`);
+          else if (expand(node.body, lets).length * node.count > MAX_MOVES)
+            report('error', node, `This repeat makes more than ${MAX_MOVES} moves. Use fewer repeats.`);
           visit(node.body, ctx);
           return;
         case 'Comm': case 'Conj':
@@ -500,7 +522,8 @@
 
   function speedTest(sizes) {
     let seed = 12345;
-    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    // 32-bit LCG; Math.imul keeps the multiply exact (a plain * loses precision above 2^53).
+    const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
     return sizes.map(n => {
       const algs = Array.from({ length: n }, () => `apply ${randomScramble(20, rnd)}`);
       const src = algs.join('\n');

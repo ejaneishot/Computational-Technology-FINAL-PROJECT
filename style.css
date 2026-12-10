@@ -1,7 +1,7 @@
 :root {
-  /* Speedcubing workbench: near-black body like a cube's plastic, the six sticker
-     colours used only for moves and the cube itself, violet for the interface.
-     Layout: editor on the left; cube on top of the compiler output on the right. */
+  /* Main colours and page layout for Kubus Studio.
+     The dark background looks like a workbench, and the sticker colours
+     are used for both the cube and the move labels. */
   --bg: #0b0d12;
   --panel: #12151c;
   --raised: #1a1e27;
@@ -105,7 +105,7 @@ select, input[type="text"] { background: var(--raised); border: 1px solid var(--
 #source::selection { background: rgba(143, 124, 255, 0.35); color: transparent; }
 .editor-hint { margin: 0; padding: 6px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--panel); }
 
-/* syntax colours: moves take their face colour */
+/* Code colours: each face move uses the colour of that face. */
 .t-comment { color: #5d6575; font-style: italic; }
 .t-kw { color: var(--accent); font-weight: 500; }
 .t-num { color: var(--info); }

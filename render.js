@@ -1,8 +1,7 @@
 /*
- * 3D cube view drawn on a 2D canvas: 26 cubie bodies plus 54 stickers, each a
- * quad, projected with perspective and drawn back to front (painter's
- * algorithm). Turns are animated by rotating the quads of the moving layers.
- * Drag the cube to look around it.
+ * This file draws the 3D cube on the canvas. It uses 26 small cubies and
+ * 54 coloured stickers, drawn back to front (painter's algorithm). It also makes turns look smooth and lets the user
+ * drag the cube to rotate the view.
  */
 (function (root) {
   'use strict';
@@ -24,7 +23,7 @@
     return [x * c - y * s, x * s + y * c, z];
   }
 
-  // A square of half-size w centred at ctr, facing along the unit axis vector n.
+  // Make a square that faces outward and sits at one cube position.
   function square(ctr, n, w) {
     const axis = n.findIndex(v => v !== 0);
     const [a, b] = [0, 1, 2].filter(k => k !== axis);

@@ -1,26 +1,24 @@
 /*
- * Cube model: a 3x3x3 cube as 54 sticker locations.
+ * This file stores the 3x3x3 cube. It keeps track of 54 stickers,
+ * and each sticker has a position and a direction facing outward.
  *
- * Every location has a cubie position (x, y, z in -1..1) and an outward
- * normal. A move turns the stickers in some layers 90 degrees about one axis.
- * Each basic quarter turn is precomputed once as a permutation of the 54
- * locations, so applying a move is a single array shuffle.
+ * We calculate a move table ahead of time for each basic turn. That way,
+ * applying a turn only means moving stickers to their new positions.
  *
- * Axes: x points right (R), y points up (U), z points to the front (F).
- * A "positive" quarter turn is clockwise when you look at the +axis face,
- * i.e. the direction of R, U and F.
+ * The axes are: x is right, y is up, and z is front.
+ * A positive turn is clockwise when we look at that face.
+ * For example, R, U and F are positive turns.
  */
 (function (root) {
   'use strict';
 
   const FACES = ['U', 'R', 'F', 'D', 'L', 'B'];
   const NORMAL = { U: [0, 1, 0], R: [1, 0, 0], F: [0, 0, 1], D: [0, -1, 0], L: [-1, 0, 0], B: [0, 0, -1] };
-  // WCA scrambling orientation: white on top, green in front.
+  // This uses the normal WCA scramble view: white on top and green facing us.
   const COLOR = { U: '#f4f4f0', R: '#e8293a', F: '#22b45c', D: '#ffd23f', L: '#ff8a1f', B: '#2a6cf0' };
   const COLOR_NAME = { U: 'white', R: 'red', F: 'green', D: 'yellow', L: 'orange', B: 'blue' };
 
-  // Move table: axis (0 x, 1 y, 2 z), layer mask (bit0 = layer -1, bit1 = 0, bit2 = +1),
-  // and direction relative to the positive turn.
+  // Move data: axis (x, y or z), which cube layers move, and the turn direction.
   const MOVES = {
     R: [0, 4, 1], L: [0, 1, -1], M: [0, 2, -1], r: [0, 6, 1], l: [0, 3, -1], x: [0, 7, 1],
     U: [1, 4, 1], D: [1, 1, -1], E: [1, 2, -1], u: [1, 6, 1], d: [1, 3, -1], y: [1, 7, 1],
@@ -48,7 +46,7 @@
   const index = new Map(locations.map((l, i) => [key(l.pos, l.normal), i]));
   if (index.size !== 54) throw new Error('cube geometry is broken');
 
-  // Rotate a vector by one positive quarter turn about an axis (-90 degrees).
+  // Turn a position (x, y, z) by a quarter turn around one axis (-90 degrees).
   function rot([x, y, z], axis) {
     if (axis === 0) return [x, z, -y];
     if (axis === 1) return [-z, y, x];
@@ -70,8 +68,8 @@
   });
 
   // ---------------------------------------------------------------- moves
-  // Parse one move token ("R", "U2", "F'", "Rw2'", "r", "M'", "x2") into
-  // { axis, mask, q } where q is 1..3 positive quarter turns (0 = no-op).
+  // Read one move like R, U2 or F'. Turn it into an axis, a set of layers,
+  // and the number of quarter turns. R' has a value of 3 here.
   function parseMove(text) {
     const m = /^([URFDLB]w|[URFDLBMESudlrfbxyz])(\d*)('?)$/.exec(text.replace(/’/g, "'"));
     if (!m) return null;
@@ -135,10 +133,8 @@
   const TWO_BLOCKS = l => Math.abs(l.pos[0]) === 1 && l.pos[1] <= 0;
   const BLOCKS_AND_CORNERS = l => TWO_BLOCKS(l) || (l.pos[1] === 1 && isCorner(l));
 
-  // Edge orientation: an edge is "good" when its top/bottom colour (or, if it
-  // has none, its front/back colour) is on the slot's top/bottom sticker (or
-  // front/back sticker for the middle layer). Good edges never need a front or
-  // back quarter turn. Each bad edge counts as two wrong stickers.
+  // Find the 12 edge slots, and count how many edges are flipped.
+  // Each flipped edge counts as two wrong stickers.
   const EDGE_SLOTS = [];
   locations.forEach((l, i) => {
     if (zeros(l) !== 1) return;

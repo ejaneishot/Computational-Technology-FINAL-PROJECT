@@ -1,19 +1,8 @@
 /*
- * CFOP solver: solves any cube state the way speedcubers do.
- *
- *   1. Cross  - the 4 bottom edges, solved optimally with a pruning table
- *               (breadth-first search over all 190,080 positions of those edges).
- *   2. F2L    - the 4 corner+edge pairs of the first two layers. Each pair is
- *               found with IDA* search; the heuristic is the largest of several
- *               small pruning tables (this pair, the pairs already solved, and
- *               each cross edge). The easiest remaining pair is always solved first.
- *   3. OLL    - make the top face one colour, "2-look": orient the edges, then
- *               the corners, choosing from 3 + 7 standard algorithms.
- *   4. PLL    - move the top pieces into place: one of 18 standard algorithms if
- *               one fits, otherwise "2-look" (corners, then edges).
- *
- * Bottom = the face opposite the top centre. Works from any position, including
- * after whole-cube rotations, because colours are read relative to the centres.
+ * This file solves a cube using CFOP: Cross, F2L, OLL and PLL.
+ * It uses search tables to find the cross and F2L moves, then tries known
+ * algorithms for the top layer. The cross uses a BFS pruning table (190,080
+ * positions); each F2L pair uses IDA* search.
  */
 (function (root) {
   'use strict';

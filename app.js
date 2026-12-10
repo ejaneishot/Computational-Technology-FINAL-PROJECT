@@ -1,8 +1,7 @@
 /*
- * Kubus Studio: the GUI. It talks to the compiler only through
- * Kubus.compile(), Kubus.checkAlgs(), Kubus.speedTest(), Kubus.metrics()
- * and Kubus.grammar, so js/kubus.js can be swapped for your group's own
- * compiler without touching this file.
+ * This file controls the Kubus Studio page. It uses only a few compiler functions:
+ * compile, checkAlgs, speedTest, metrics and grammar. That keeps the page separate
+ * from the compiler code.
  */
 (function () {
   'use strict';
@@ -703,8 +702,8 @@
   });
 
   // ------------------------------------------------------------ simple view
-  // The simple view never shows code. Every button press edits the same
-  // Kubus program the code view shows, and the same compiler runs it.
+  // The simple view hides the code. Pressing a button edits the same Kubus
+  // program that is shown in the code view. Both views use the same compiler.
   let mode = 'simple';
   let lastSolve = null;   // the last method solve: { start, base, text, compare, method }
   const PAD = [['U', 'Top', 'white'], ['F', 'Front', 'green'], ['R', 'Right', 'red'],
