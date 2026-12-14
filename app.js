@@ -1282,35 +1282,38 @@
       source: () => `// Lots of wasted turns\napply R R R U U' F F2 L L'\n` }
   ];
   // ------------------------------------------------------------ Learn to solve
-  // The beginner (layer-by-layer) method. On this cube white is on top and yellow on the bottom,
-  // so the guide starts with the yellow side on the bottom. Each recipe was checked on the cube model:
-  // steps 4-7 never touch the bottom two layers, the corner recipe in step 6 keeps the front-right
-  // corner where it is, and the edge recipe in step 7 keeps the back edge where it is.
+  // The beginner (layer-by-layer) method, shown on ONE mixed-up cube that is solved a step at a time.
+  // On this cube white is on top and yellow on the bottom, so the guide starts with yellow on the bottom.
+  // The mixed-up cube is made by undoing all seven recipes from a solved cube, so doing the recipes in
+  // order solves it. Checked on the cube model: every recipe keeps everything the earlier steps solved
+  // (the cross stays after step 2, the bottom layer after step 3, and so on), the corner recipe in
+  // step 6 keeps the front-left corner where it is and does not twist corners, and the edge recipe
+  // in step 7 keeps the back edge where it is.
   const GUIDE = [
     { title: 'A yellow cross on the bottom', check: 'cross',
       goal: 'Make a plus sign of yellow on the bottom, with each arm matching the centre colour of its side.',
-      how: 'There is no recipe to learn here. Find a yellow edge piece in the top layer. Turn the top (U) until its other colour sits above the centre of the same colour, then turn that side twice (here F2) to bring it down. Do this for all four yellow edges.',
-      recipe: 'U F2', note: 'One edge brought down.' },
-    { title: 'The bottom corners', check: 'solved',
+      how: 'There is no recipe to learn here. Find a yellow edge piece in the top layer. Turn the top (U) until its other colour sits above the centre of the same colour, then turn that side twice (like F2) to bring it down. Do this for all four yellow edges.',
+      recipe: 'U R2 U F2 U L2 U B2', note: 'Four times: turn the top, then bring an edge down.' },
+    { title: 'The bottom corners', check: '',
       goal: 'Finish the whole yellow side, with the corners matching the sides too.',
       how: 'Find a corner with yellow on it in the top layer. Turn the top until the corner is right above the place it belongs, and hold the cube so that place is at the front-right-bottom. Then repeat the recipe until the corner drops in with yellow facing down. It can take up to 6 times.',
-      recipe: "(R U R' U')3", note: 'Here it takes 3 times.' },
-    { title: 'The middle layer', check: 'solved',
+      recipe: "(R U R' U')3", note: 'On this cube it takes 3 times.' },
+    { title: 'The middle layer', check: 'f2l',
       goal: 'Put the four edge pieces of the middle layer in place. Now the bottom two layers are done.',
       how: 'Find an edge in the top layer with no white on it. Turn the top until its front colour matches the front centre. If its top colour matches the right centre, use the recipe below. If it matches the left centre, use the mirror recipe: U\' L\' U L U F U\' F\'. If an edge is stuck in the wrong middle place, do the recipe once to pop it out to the top.',
       recipe: "U R U' R' U' F' U F", note: 'Puts the edge into the front-right place.' },
-    { title: 'A white cross on top', check: 'solved',
+    { title: 'A white cross on top', check: '',
       goal: 'Make a white plus sign on the top face. The sides of the top layer do not matter yet.',
       how: 'Look at the top. You will see a white dot, an L shape, a line, or the cross already. Hold an L at the back-left, or a line from left to right, and do the recipe. Repeat until you have the cross (a dot needs it three times).',
       recipe: "F R U R' U' F'", note: 'Only the top layer changes.' },
-    { title: 'The whole top white', check: 'solved',
+    { title: 'The whole top white', check: 'oll',
       goal: 'Make the entire top face white.',
       how: 'Hold the cube so a corner without white on top is at the front-right-top. Do the recipe. If the top is not all white yet, turn the top (U) to bring another such corner to the front-right and do it again.',
       recipe: "R U R' U R U2 R'", note: 'Speedcubers call this recipe the "Sune".' },
-    { title: 'Top corners in their places', check: 'solved',
-      goal: 'Move each top corner to the place between its three matching centres. They may still look twisted; that is fine.',
-      how: 'Find a corner that is already in its right place, and hold it at the front-right-top. Do the recipe, which moves the other three corners around. Repeat until all four are in place. If none is in place, do it once from anywhere first.',
-      recipe: "U R U' L' U R' U' L", note: 'The front-right corner stays where it is.' },
+    { title: 'Top corners in their places', check: '',
+      goal: 'Move each top corner to the place between its three matching centres, so all its colours match.',
+      how: 'Find a corner that is already between its three matching centres, and hold it at the front-left-top. Do the recipe, which moves the other three corners around and keeps the top white. Repeat until all four are in place. If none is in place, do it once from anywhere first.',
+      recipe: "R' F R' B2 R F' R' B2 R2", note: 'The front-left corner stays where it is.' },
     { title: 'Top edges: done!', check: 'solved',
       goal: 'Move the last edges to their places. The cube is solved.',
       how: 'Find a side whose top edge is already right, and hold that side at the back. Do the recipe, which moves the other three edges around. If it is not solved yet, do it once more. If no edge is right, do it once from anywhere first.',
@@ -1345,42 +1348,89 @@
   const terms = html => html.replace(TERM_RE, (m, before, word) => `${before}<abbr class="term" tabindex="0" title="${esc(GLOSSARY[word])}">${word}</abbr>`);
   // the recipe's moves (as written) for a guide step
   const guideMoves = step => K.compile(`apply ${step.recipe}`).applies[0].raw;
+  // The whole walkthrough as one program: the mix-up, then each step's recipe (and a check where
+  // Kubus has one). The mix-up is all seven recipes undone, tidied up by the optimizer.
+  const guideProgram = (() => {
+    const all = GUIDE.map(g => g.recipe).join(' ');
+    const mixUp = K.toText(K.compile(`apply (${all})'`).applies[0].opt);
+    return '// Learn to solve: one mixed-up cube, solved step by step with the beginner method\n' +
+      `// The mix-up (it is the seven recipes below, undone):\napply ${mixUp}\n` +
+      GUIDE.map((g, i) => `// Step ${i + 1}: ${g.title}\napply ${g.recipe}\n${g.check ? `expect ${g.check}\n` : ''}`).join('');
+  })();
+  // how many turns the mix-up has (shown in step 0)
+  const GUIDE_MIX_TURNS = K.compile(guideProgram).applies[0].opt.length;
+  // Loads the walkthrough (unless it is already loaded) and shows the cube just before step i (0 = the mix-up).
+  function guideAt(i) {
+    if (src.value !== guideProgram) setSource(guideProgram);
+    view.stop();
+    playing = false;
+    view.setState(stateBeforeApply(i + 1));
+    updateBadge();
+    updateButtons();
+  }
+  // Opens step i in the list (and closes the others), so the reader sees the step being played.
+  function openStep(i) {
+    $('guide').querySelectorAll('details[data-step]').forEach(d => { d.open = parseInt(d.dataset.step, 10) === i; });
+  }
   // Draws the guide: how to read moves, the 7 steps, then the glossary.
   function renderGuide() {
-    const steps = GUIDE.map((g, i) => `<details>
+    const steps = GUIDE.map((g, i) => `<details data-step="${i}">
         <summary><span class="g-num">${i + 1}</span>${esc(g.title)}</summary>
         <div class="g-body">
           <p class="g-goal"><strong>Goal:</strong> ${esc(g.goal)}</p>
           <p>${esc(g.how)}</p>
           <span class="g-label">Recipe</span>
           <div class="g-recipe">${guideMoves(g).map(fchip).join('')}</div>
-          <div class="g-actions"><button type="button" class="btn primary" data-guide="${i}">Show me</button><small>${esc(g.note)}</small></div>
+          <div class="g-actions"><button type="button" class="btn primary" data-guide="${i}">Show me step ${i + 1}</button><small>${esc(g.note)}</small></div>
         </div>
       </details>`).join('');
     const words = Object.entries(GLOSSARY).map(([w, d]) => `<dt>${esc(w)}</dt><dd>${esc(d)}</dd>`).join('');
     $('guide').innerHTML =
       `<p class="guide-read"><strong>How to read a recipe.</strong> Each letter is a side: <b>U</b> top, <b>D</b> bottom, <b>F</b> front, <b>B</b> back, <b>L</b> left, <b>R</b> right. A letter alone turns that side clockwise, as if you were looking straight at it. <b>'</b> turns it the other way, and <b>2</b> turns it twice. Keep the cube in the same position while you do a recipe. Hover over a move to see it in words.</p>
       <p class="guide-intro s-sub">Most guides start with white. On this cube white is on top, so we start with yellow on the bottom; the steps are the same for any colour.</p>
+      <details data-step="-1" open>
+        <summary><span class="g-num">0</span>Mix it up</summary>
+        <div class="g-body">
+          <p class="g-goal"><strong>Goal:</strong> Start from a mixed-up cube.</p>
+          <p>With a real cube, first mix it up: do 20 or more random turns of any sides. Here, press the button to watch this cube get mixed up. Then do steps 1 to 7 in order. Each step only solves its own part, so the cube is solved only at the end of step 7.</p>
+          <div class="g-actions"><button type="button" class="btn primary" id="guideStart">Mix it up</button><small>${GUIDE_MIX_TURNS} random-looking turns. Press Skip to the end to go faster.</small></div>
+        </div>
+      </details>
       ${steps}
       <details class="glossary"><summary><span class="g-num">?</span>Words cubers use</summary><dl>${words}</dl></details>`;
   }
   renderGuide();
-  // "Show me": loads a short program (set up the case, then the recipe) and plays only the recipe.
+  // "Show me step N": plays only step N's recipe, starting from the cube the steps before it left.
   $('guide').addEventListener('click', e => {
+    // Step 0: load the walkthrough and play the mix-up from a solved cube
+    if (e.target.closest('#guideStart')) {
+      if (src.value !== guideProgram) setSource(guideProgram);
+      const mix = result.applies[0];
+      playMoves(Cube.solved(), mix.opt, 'Step 0: Mix it up', mix.line, () => {
+        toast('The cube is mixed up. Step 1 is open: press Show me when you are ready.');
+        openStep(0);
+      }, 'Mix-up turn');
+      toast('Mixing up the cube.');
+      return;
+    }
     const b = e.target.closest('[data-guide]');
     if (!b) return;
     const i = parseInt(b.dataset.guide, 10), g = GUIDE[i];
-    setSource(`// Learn to solve, step ${i + 1}: ${g.title}\n// First the cube is set up so this step's case appears:\napply (${g.recipe})'\n// Then the recipe:\napply ${g.recipe}\nexpect ${g.check}\n`);
-    // apply line 2 is the recipe: start from the set-up cube and play just that
-    const ap = result.applies[1];
-    playMoves(stateBeforeApply(1), ap.raw, `Step ${i + 1}: ${g.title}`, ap.line, null, 'Recipe turn');
-    toast(`Showing step ${i + 1}: ${g.title}.`);
+    guideAt(i);
+    // apply line 0 is the mix-up, so step i is apply line i + 1
+    const ap = result.applies[i + 1];
+    playMoves(stateBeforeApply(i + 1), ap.raw, `Step ${i + 1}: ${g.title}`, ap.line, () => {
+      // finished: say so and open the next step, ready for its Show me
+      if (i + 1 < GUIDE.length) { toast(`Step ${i + 1} done. Step ${i + 2} is open: press Show me when you are ready.`); openStep(i + 1); }
+      else toast('Solved! That is the whole beginner method.');
+    }, 'Recipe turn');
+    toast(`Step ${i + 1}: ${g.title}.`);
   });
   // the welcome card's button: jump to the guide and open step 1
   $('sLearnJump').addEventListener('click', () => {
     $('sLearnCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const first = $('guide').querySelector('details');
-    if (first) first.open = true;
+    // nothing plays yet: the reader starts with step 0, "Mix it up"
+    openStep(-1);
   });
 
   // one button per recipe

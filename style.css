@@ -783,3 +783,5 @@ kbd {
 .glossary dd { margin: 0; color: #c9cedb; line-height: 1.5; }
 /* a cubing word with an explanation on hover (or focus) */
 abbr.term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.guide .g-start { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.guide .g-start small { color: var(--muted); font-size: 12px; }
