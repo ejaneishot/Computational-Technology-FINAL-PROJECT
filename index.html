@@ -41,6 +41,8 @@
     <!-- the tour, notation help and switch-view buttons -->
     <div class="help-buttons">
       <button type="button" class="btn" id="btnTour">Take the tour</button>
+      <!-- opens the list of every keyboard shortcut (the dialog at the bottom of this file) -->
+      <button type="button" class="btn" id="btnKeys" aria-haspopup="dialog">Shortcuts</button>
       <!-- "code-only" = hidden in the simple view -->
       <button type="button" class="btn ghost-plain code-only" id="btnNotation">Notation help</button>
       <!-- switches between the simple view and the code view -->
@@ -79,6 +81,8 @@
         <p>Tap the buttons to turn the cube. Every tap becomes part of a tiny program, and a <strong>compiler</strong> reads it, checks it and removes wasted turns before the cube moves.</p>
         <div class="s-row">
           <button type="button" class="btn primary" id="sTour">Show me around</button>
+          <!-- scrolls to the Learn to solve card -->
+          <button type="button" class="btn" id="sLearnJump">New to the cube? Learn to solve</button>
           <button type="button" class="intro-close" id="sWelcomeClose">Hide</button>
         </div>
       </div>
@@ -124,10 +128,17 @@
         </div>
       </div>
 
+      <!-- Learn to solve: the beginner method in 7 steps, plus a list of cubing words (filled in by app.js) -->
+      <div class="s-card" id="sLearnCard">
+        <h2>Learn to solve</h2>
+        <p class="s-sub">The beginner method solves the cube one layer at a time, from the bottom up: 7 steps and 6 short recipes. Open a step to read it, then press <strong>Show me</strong> to watch it on the cube.</p>
+        <div class="guide" id="guide"></div>
+      </div>
+
       <!-- Solve card: pick CFOP, Roux, ZZ or Petrus, then solve -->
       <div class="s-card" id="sMethodCard">
         <h2>Solve it like a speedcuber</h2>
-        <p class="s-sub">Pick a method. The other three solve the same cube too, so you can see which needs the fewest turns.</p>
+        <p class="s-sub">Fast methods for people who can already solve the cube. Pick one; the other three solve the same cube too, so you can see which needs the fewest turns. Hover over a word with a dotted line to see what it means.</p>
         <!-- the method buttons (filled in by app.js) -->
         <div class="seg methods" id="methodPick" role="radiogroup" aria-label="Solving method"></div>
         <p class="method-about" id="methodAbout"></p>
@@ -310,6 +321,15 @@
                 <tr><td class="mono"><span class="t-kw">reset</span></td><td>Put the cube back to solved</td></tr>
                 <tr><td class="mono"><span class="t-comment">// note</span></td><td>A comment: ignored by the compiler</td></tr>
               </tbody></table></div>
+            <!-- third table: keyboard shortcuts in the code view (handled in app.js) -->
+            <div class="table-wrap"><table>
+              <thead><tr><th>Keys</th><th>Does</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Cmd/Ctrl + Enter</td><td><strong>Play</strong> the program, or pause it</td></tr>
+                <tr><td class="mono">Cmd/Ctrl + Shift + Enter</td><td><strong>Skip to the end</strong></td></tr>
+                <tr><td class="mono">Cmd/Ctrl + S</td><td><strong>Save</strong> the program as a .kubus file</td></tr>
+                <tr><td class="mono">Cmd/Ctrl + O</td><td><strong>Open</strong> a .kubus file</td></tr>
+              </tbody></table></div>
           </div>
         </div>
         <!-- the outputs of the stages: tokens (lexer), syntax tree (parser) and grammar -->
@@ -321,6 +341,16 @@
   </main>
 
   <!-- The guided tour: a dark layer with a spotlight hole and a text card (app.js places them) -->
+  <!-- Keyboard shortcuts. A <dialog> opened with showModal() sits on top of the page,
+       keeps keyboard focus inside it, and closes with Escape. Its rows are filled by app.js. -->
+  <dialog class="keys-dialog" id="keysDialog" aria-labelledby="keysDialogTitle">
+    <div class="kd-head">
+      <h2 id="keysDialogTitle">Keyboard shortcuts</h2>
+      <button type="button" class="btn ghost-plain" id="keysDialogClose">Close</button>
+    </div>
+    <div id="keysDialogBody"></div>
+  </dialog>
+
   <div class="tour" id="tour" hidden>
     <div class="tour-spot" id="tourSpot"></div>
     <!-- role="dialog" and aria-modal tell screen readers this card sits on top of the page -->

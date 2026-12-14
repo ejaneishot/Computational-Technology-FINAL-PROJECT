@@ -1224,8 +1224,8 @@
     if (mode !== 'simple' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     // the user is typing in a box: leave the key alone
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    // the tour is open
-    if (!$('tour').hidden) return;
+    // the tour or the shortcuts list is open
+    if (!$('tour').hidden || $('keysDialog').open) return;
     // Backspace: undo
     if (e.key === 'Backspace') { e.preventDefault(); undoLast(); return; }
     // 2: make the last turn a half turn
@@ -1281,6 +1281,108 @@
     { title: 'Wasteful turns', text: '9 turns with lots of waste. Press Tidy up afterwards.',
       source: () => `// Lots of wasted turns\napply R R R U U' F F2 L L'\n` }
   ];
+  // ------------------------------------------------------------ Learn to solve
+  // The beginner (layer-by-layer) method. On this cube white is on top and yellow on the bottom,
+  // so the guide starts with the yellow side on the bottom. Each recipe was checked on the cube model:
+  // steps 4-7 never touch the bottom two layers, the corner recipe in step 6 keeps the front-right
+  // corner where it is, and the edge recipe in step 7 keeps the back edge where it is.
+  const GUIDE = [
+    { title: 'A yellow cross on the bottom', check: 'cross',
+      goal: 'Make a plus sign of yellow on the bottom, with each arm matching the centre colour of its side.',
+      how: 'There is no recipe to learn here. Find a yellow edge piece in the top layer. Turn the top (U) until its other colour sits above the centre of the same colour, then turn that side twice (here F2) to bring it down. Do this for all four yellow edges.',
+      recipe: 'U F2', note: 'One edge brought down.' },
+    { title: 'The bottom corners', check: 'solved',
+      goal: 'Finish the whole yellow side, with the corners matching the sides too.',
+      how: 'Find a corner with yellow on it in the top layer. Turn the top until the corner is right above the place it belongs, and hold the cube so that place is at the front-right-bottom. Then repeat the recipe until the corner drops in with yellow facing down. It can take up to 6 times.',
+      recipe: "(R U R' U')3", note: 'Here it takes 3 times.' },
+    { title: 'The middle layer', check: 'solved',
+      goal: 'Put the four edge pieces of the middle layer in place. Now the bottom two layers are done.',
+      how: 'Find an edge in the top layer with no white on it. Turn the top until its front colour matches the front centre. If its top colour matches the right centre, use the recipe below. If it matches the left centre, use the mirror recipe: U\' L\' U L U F U\' F\'. If an edge is stuck in the wrong middle place, do the recipe once to pop it out to the top.',
+      recipe: "U R U' R' U' F' U F", note: 'Puts the edge into the front-right place.' },
+    { title: 'A white cross on top', check: 'solved',
+      goal: 'Make a white plus sign on the top face. The sides of the top layer do not matter yet.',
+      how: 'Look at the top. You will see a white dot, an L shape, a line, or the cross already. Hold an L at the back-left, or a line from left to right, and do the recipe. Repeat until you have the cross (a dot needs it three times).',
+      recipe: "F R U R' U' F'", note: 'Only the top layer changes.' },
+    { title: 'The whole top white', check: 'solved',
+      goal: 'Make the entire top face white.',
+      how: 'Hold the cube so a corner without white on top is at the front-right-top. Do the recipe. If the top is not all white yet, turn the top (U) to bring another such corner to the front-right and do it again.',
+      recipe: "R U R' U R U2 R'", note: 'Speedcubers call this recipe the "Sune".' },
+    { title: 'Top corners in their places', check: 'solved',
+      goal: 'Move each top corner to the place between its three matching centres. They may still look twisted; that is fine.',
+      how: 'Find a corner that is already in its right place, and hold it at the front-right-top. Do the recipe, which moves the other three corners around. Repeat until all four are in place. If none is in place, do it once from anywhere first.',
+      recipe: "U R U' L' U R' U' L", note: 'The front-right corner stays where it is.' },
+    { title: 'Top edges: done!', check: 'solved',
+      goal: 'Move the last edges to their places. The cube is solved.',
+      how: 'Find a side whose top edge is already right, and hold that side at the back. Do the recipe, which moves the other three edges around. If it is not solved yet, do it once more. If no edge is right, do it once from anywhere first.',
+      recipe: "R U' R U R U R U' R' U' R2", note: 'The back edge stays where it is.' }
+  ];
+  // Cubing words and what they mean (shown in the glossary and when hovering a dotted word).
+  const GLOSSARY = {
+    'Recipe': 'A fixed list of turns that does one job. Cubers call it an algorithm.',
+    'Centre': 'The middle piece of each side. It never moves, so it tells you the colour that side will be.',
+    'Edge': 'A piece with two colours, between two centres. There are 12.',
+    'Corner': 'A piece with three colours. There are 8.',
+    'Scramble': 'Random turns that mix up the cube.',
+    'Cross': 'A plus sign on one side: the centre and its four edges, each matching its side.',
+    'F2L': 'First two layers: the bottom and middle layers solved.',
+    'OLL': 'Orient the last layer: make the top face one colour, without caring where the pieces are.',
+    'OCLL': 'OLL when the top edges are already flipped right, so only the top corners need twisting.',
+    'PLL': 'Permute the last layer: move the top pieces to their places. The last step.',
+    'CMLL': 'In Roux: solve the four top corners, ignoring the middle slice.',
+    'EOLine': 'In ZZ: flip every edge the right way and put the front and back bottom edges in place.',
+    'Oriented': 'An edge facing the right way. A flipped edge has its colours the wrong way round.',
+    'Block': 'A solid chunk of solved pieces, named by its size in pieces, like 2\u00d72\u00d72.',
+    'CFOP': 'The most popular speed method: Cross, F2L, OLL, PLL. Named after its four steps.',
+    'Roux': 'A speed method built from two side blocks, using lots of middle-slice turns.',
+    'ZZ': 'A speed method that flips every edge first, so the rest needs no front or back turns.',
+    'Petrus': 'A speed method that grows one block step by step.',
+    'HTM / QTM / STM': 'Ways to count turns: half turn, quarter turn and slice turn metric (see the Moves tab).'
+  };
+  // the words that get a dotted underline when they appear in method and step text
+  const TERMS = ['F2L', 'OCLL', 'OLL', 'PLL', 'CMLL', 'EOLine', 'CFOP', 'Roux', 'ZZ', 'Petrus'];
+  const TERM_RE = new RegExp(`(^|[^A-Za-z0-9])(${TERMS.join('|')})(?=$|[^A-Za-z0-9])`, 'g');
+  // Takes text that is already escaped and puts an explanation on every cubing word in it.
+  const terms = html => html.replace(TERM_RE, (m, before, word) => `${before}<abbr class="term" tabindex="0" title="${esc(GLOSSARY[word])}">${word}</abbr>`);
+  // the recipe's moves (as written) for a guide step
+  const guideMoves = step => K.compile(`apply ${step.recipe}`).applies[0].raw;
+  // Draws the guide: how to read moves, the 7 steps, then the glossary.
+  function renderGuide() {
+    const steps = GUIDE.map((g, i) => `<details>
+        <summary><span class="g-num">${i + 1}</span>${esc(g.title)}</summary>
+        <div class="g-body">
+          <p class="g-goal"><strong>Goal:</strong> ${esc(g.goal)}</p>
+          <p>${esc(g.how)}</p>
+          <span class="g-label">Recipe</span>
+          <div class="g-recipe">${guideMoves(g).map(fchip).join('')}</div>
+          <div class="g-actions"><button type="button" class="btn primary" data-guide="${i}">Show me</button><small>${esc(g.note)}</small></div>
+        </div>
+      </details>`).join('');
+    const words = Object.entries(GLOSSARY).map(([w, d]) => `<dt>${esc(w)}</dt><dd>${esc(d)}</dd>`).join('');
+    $('guide').innerHTML =
+      `<p class="guide-read"><strong>How to read a recipe.</strong> Each letter is a side: <b>U</b> top, <b>D</b> bottom, <b>F</b> front, <b>B</b> back, <b>L</b> left, <b>R</b> right. A letter alone turns that side clockwise, as if you were looking straight at it. <b>'</b> turns it the other way, and <b>2</b> turns it twice. Keep the cube in the same position while you do a recipe. Hover over a move to see it in words.</p>
+      <p class="guide-intro s-sub">Most guides start with white. On this cube white is on top, so we start with yellow on the bottom; the steps are the same for any colour.</p>
+      ${steps}
+      <details class="glossary"><summary><span class="g-num">?</span>Words cubers use</summary><dl>${words}</dl></details>`;
+  }
+  renderGuide();
+  // "Show me": loads a short program (set up the case, then the recipe) and plays only the recipe.
+  $('guide').addEventListener('click', e => {
+    const b = e.target.closest('[data-guide]');
+    if (!b) return;
+    const i = parseInt(b.dataset.guide, 10), g = GUIDE[i];
+    setSource(`// Learn to solve, step ${i + 1}: ${g.title}\n// First the cube is set up so this step's case appears:\napply (${g.recipe})'\n// Then the recipe:\napply ${g.recipe}\nexpect ${g.check}\n`);
+    // apply line 2 is the recipe: start from the set-up cube and play just that
+    const ap = result.applies[1];
+    playMoves(stateBeforeApply(1), ap.raw, `Step ${i + 1}: ${g.title}`, ap.line, null, 'Recipe turn');
+    toast(`Showing step ${i + 1}: ${g.title}.`);
+  });
+  // the welcome card's button: jump to the guide and open step 1
+  $('sLearnJump').addEventListener('click', () => {
+    $('sLearnCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const first = $('guide').querySelector('details');
+    if (first) first.open = true;
+  });
+
   // one button per recipe
   $('recipes').innerHTML = RECIPES.map((r, i) => `<button type="button" class="recipe" data-recipe="${i}"><strong>${esc(r.title)}</strong><span>${esc(r.text)}</span></button>`).join('');
 
@@ -1529,11 +1631,11 @@
   // Draws the method buttons and the description of the chosen method.
   function renderMethodPick() {
     // one button per method
-    $('methodPick').innerHTML = Methods.ORDER.map(m => `<button type="button" role="radio" data-method="${m}" aria-checked="${m === method}">${Methods.INFO[m].name}</button>`).join('');
+    $('methodPick').innerHTML = Methods.ORDER.map(m => `<button type="button" role="radio" data-method="${m}" aria-checked="${m === method}" title="${esc(GLOSSARY[Methods.INFO[m].name] || '')}">${Methods.INFO[m].name}</button>`).join('');
     // the chosen method's info
     const info = Methods.INFO[method];
     // its short description and who it is named after
-    $('methodAbout').innerHTML = `${esc(info.short)} <span class="by">Named after ${esc(info.by)}.</span>`;
+    $('methodAbout').innerHTML = `${terms(esc(info.short))} <span class="by">Named after ${esc(info.by)}.</span>`;
     // the Solve button text
     $('sSolve').textContent = `Solve with ${info.name}`;
   }
@@ -1622,7 +1724,7 @@
     const info = Methods.INFO[m];
     // title and short description
     $('resultTitle').textContent = `How ${info.name} solved it`;
-    $('resultSub').textContent = info.short;
+    $('resultSub').innerHTML = terms(esc(info.short));
     // one row per stage
     $('resultSteps').innerHTML = sol.stages.map((st, i) => {
       // the stage's info and its number of turns
@@ -1632,7 +1734,7 @@
         ? `${plural(n, 'turn')}: ${st.parts.map(p => stm(p.moves)).join(' + ')}`
         : n ? plural(n, 'turn') : 'already done';
       // the row, with a Replay button if the stage has moves
-      return `<li data-stage="${st.key}"><span class="n">${i + 1}</span><div><strong>${esc(si.name)}</strong><span>${esc(si.plain)}</span><em>${count} · checked with <code>expect ${si.check}</code></em></div>
+      return `<li data-stage="${st.key}"><span class="n">${i + 1}</span><div><strong>${terms(esc(si.name))}</strong><span>${terms(esc(si.plain))}</span><em>${count} · checked with <code>expect ${si.check}</code></em></div>
         ${st.moves.length ? `<button type="button" class="link-btn" data-replay="${st.key}">Replay</button>` : '<span></span>'}</li>`;
     }).join('');
     // the total at the bottom
@@ -1657,7 +1759,7 @@
       const info = Methods.INFO[r.method];
       // name, badges, bar, turns, time estimate and a Watch/Replay button
       return `<li class="${r.method === current ? 'current' : ''}${r.method === best.method ? ' best' : ''}">
-        <div class="c-name"><strong>${info.name}</strong>${r.method === best.method ? '<span class="badge">Fewest turns</span>' : ''}${r.method === current ? '<span class="badge plain">Playing</span>' : ''}</div>
+        <div class="c-name"><strong>${terms(esc(info.name))}</strong>${r.method === best.method ? '<span class="badge">Fewest turns</span>' : ''}${r.method === current ? '<span class="badge plain">Playing</span>' : ''}</div>
         <div class="c-bar" aria-hidden="true"><i style="width:${(100 * r.stm / max).toFixed(1)}%"></i></div>
         <div class="c-num"><b>${r.stm}</b> turns<small>about ${(r.stm / TPS).toFixed(1)} s</small></div>
         <button type="button" class="link-btn" data-play-method="${r.method}">${r.method === current ? 'Replay' : 'Watch'}</button></li>`;
@@ -1804,6 +1906,86 @@
   // the Open button clicks the hidden file picker
   $('btnOpen').addEventListener('click', () => $('openFile').click());
   $('openFile').addEventListener('change', e => { openProgram(e.target.files[0]); e.target.value = ''; });
+
+  // ------------------------------------------------------------ shortcuts list
+  // The Shortcuts button opens a list of every keyboard shortcut on the page.
+  // It is built each time it opens, so the csTimer keys come from the CSTIMER table
+  // and the list always matches what the keys really do.
+  // keys: array of key groups, each an array of key names; "+" joins keys pressed together.
+  const kbd = keys => keys.map(group => group.map(k => `<kbd>${esc(k)}</kbd>`).join(' + ')).join(' <span>or</span> ');
+  const row = (keys, text) => `<div class="kd-row"><div class="kd-keys">${kbd(keys)}</div><div>${text}</div></div>`;
+  const section = (title, rows, note) => `<section class="kd-section"><h3>${title}${note ? `<small>${note}</small>` : ''}</h3>${rows.join('')}</section>`;
+  function renderShortcuts() {
+    // Cmd on a Mac, Ctrl everywhere else
+    const mod = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Cmd' : 'Ctrl';
+    // the csTimer keys grouped by the turn they do, e.g. "R: I"
+    const groups = {};
+    Object.entries(CSTIMER).forEach(([code, t]) => { (groups[t] = groups[t] || []).push(KEY_LABEL(code)); });
+    // shown as one compact grid (the same look as the key map under the turn buttons)
+    const csGrid = `<div class="keymap kd-grid">${Object.entries(groups).map(([t, keys]) =>
+      `<span>${keys.map(k => `<kbd>${esc(k)}</kbd>`).join('')}<b class="mono">${esc(t)}</b></span>`).join('')}</div>`;
+    $('keysDialogBody').innerHTML =
+      section('Simple view: Letters layout', [
+        row([['U'], ['R'], ['F'], ['D'], ['L'], ['B']], 'Turn that side clockwise'),
+        row([['Shift', 'R']], 'Turn the other way (works with every letter)'),
+        row([['M'], ['E'], ['S']], 'Turn a middle slice'),
+        row([['X'], ['Y'], ['Z']], 'Turn the whole cube'),
+        row([['2']], 'Make your last turn a half turn'),
+        row([['Backspace']], 'Undo the last turn')
+      ], keyLayout === 'letters' ? 'in use' : '') +
+      section('Simple view: csTimer layout', [
+        row([['2']], 'Make your last turn a half turn'),
+        row([['Backspace']], 'Undo the last turn'),
+        csGrid
+      ], keyLayout === 'cstimer' ? 'in use' : '') +
+      section('Code view', [
+        row([[mod, 'Enter']], 'Play the program, or pause it'),
+        row([[mod, 'Shift', 'Enter']], 'Skip to the end'),
+        row([[mod, 'S']], 'Save the program as a .kubus file'),
+        row([[mod, 'O']], 'Open a .kubus file'),
+        row([['Tab']], 'Type two spaces in the editor')
+      ]) +
+      section('Anywhere', [
+        row([['←'], ['→']], 'Switch between the tabs under the cube (when a tab is selected)'),
+        row([['←'], ['→'], ['Esc']], 'During the tour: back, next, and end the tour'),
+        row([['Esc']], 'Close this list')
+      ]) +
+      '<p class="kd-note">Switch between the two simple view layouts in the Keyboard box under the turn buttons.</p>';
+  }
+  // Opens the list. showModal() puts it on top and keeps focus inside it.
+  function openShortcuts() {
+    renderShortcuts();
+    const d = $('keysDialog');
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    $('keysDialogClose').focus();
+  }
+  const closeShortcuts = () => { const d = $('keysDialog'); if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); };
+  $('btnKeys').addEventListener('click', openShortcuts);
+  $('keysDialogClose').addEventListener('click', closeShortcuts);
+  // a click on the dark area around the list (the dialog itself, not its content) closes it
+  $('keysDialog').addEventListener('click', e => { if (e.target === $('keysDialog')) closeShortcuts(); });
+
+  // ------------------------------------------------------------ code view shortcuts
+  // Cmd on a Mac, Ctrl elsewhere. They work while typing in the editor too.
+  //   Cmd/Ctrl + Enter          play, or pause if it is playing
+  //   Cmd/Ctrl + Shift + Enter  skip to the end
+  //   Cmd/Ctrl + S              save the program as a .kubus file (instead of saving the web page)
+  //   Cmd/Ctrl + O              open a .kubus file
+  document.addEventListener('keydown', e => {
+    // only in the code view, only with Cmd or Ctrl, and not while the tour is open
+    if (mode !== 'code' || !(e.metaKey || e.ctrlKey) || e.altKey || !$('tour').hidden || $('keysDialog').open) return;
+    // one function per key; null = not one of ours, so the browser handles it as usual
+    const key = e.key.toLowerCase();
+    const action = key === 'enter' ? (e.shiftKey ? showFinal : () => (playing ? pause() : play()))
+      : key === 's' && !e.shiftKey ? saveProgram
+      : key === 'o' && !e.shiftKey ? () => $('openFile').click()
+      : null;
+    if (!action) return;
+    // stop the browser's own shortcut (save page, open file, new line)
+    e.preventDefault();
+    // holding a key down would repeat it many times; only act once
+    if (!e.repeat) action();
+  });
 
   // ------------------------------------------------------------ share link
   // The program can travel in the URL: index.html#p=<program>. Opening such a link loads the program.
