@@ -1,0 +1,166 @@
+// COLL algorithms: 160 algorithms for 40 cases.
+// Source: SpeedCubeDB (https://speedcubedb.com), as collected in the npm package
+// @moishy/algsets v0.3.5 (MIT licence). Imported with tools/import_algsets.py.
+// Format: name | class | algorithm. The name is the case, then # and the variant number.
+// Check them with: node tools/evaluate.js, or paste into the Check algorithms tab.
+
+AS 1 #1 | COLL | U R U2 R' U' R U' R'
+AS 1 #2 | COLL | R' U' R U' R' U2 R
+AS 1 #3 | COLL | U2 L' U' L U' L' U2 L
+AS 1 #4 | COLL | U' L U2 L' U' L U' L'
+AS 2 #1 | COLL | U2 R2 D R' U R D' R' U R' U' R U' R'
+AS 2 #2 | COLL | U R' U' R U' R' U R' D' R U R' D R2
+AS 2 #3 | COLL | U2 R2 D R' U R D' R' U R' U' R U' R'
+AS 2 #4 | COLL | R U R' f' U' R U2 R' U' R U' R' f R U' R'
+AS 3 #1 | COLL | U2 R2 D R' U2 R D' R2 U' R U' R'
+AS 3 #2 | COLL | R' U' F' R U R' U' R' F R2 U' R' U R
+AS 3 #3 | COLL | U2 M F' r U R' U2 r' F2 r
+AS 3 #4 | COLL | U2 f' L F L' U2 L' U2 L U2 S
+AS 4 #1 | COLL | U2 R' U' R U' R2 D' R U2 R' D R2
+AS 4 #2 | COLL | U2 R U2 R' U2 r' F R F' M'
+AS 4 #3 | COLL | R' U' R U R' F R U R' U' R' F' R2
+AS 4 #4 | COLL | U2 R U2 R' U2 L' U R U' R' L
+AS 5 #1 | COLL | U2 r' F R F' r U R'
+AS 5 #2 | COLL | R' U L U' R U L'
+AS 5 #3 | COLL | U2 L' U R U' L U R'
+AS 5 #4 | COLL | U2 R' F R F' r U R' U' M
+AS 6 #1 | COLL | R U' R' U2 R U' R' U2 R' D' R U R' D R
+AS 6 #2 | COLL | R U2 r' F R' F' r U' R U' R'
+AS 6 #3 | COLL | R U R' F' R U2 R' U' R U' R' F R U' R'
+AS 6 #4 | COLL | U2 L U2 R' U L' U' R U' L U' L'
+S 1 #1 | COLL | R U R' U R U2 R'
+S 1 #2 | COLL | U' R' U2 R U R' U R
+S 1 #3 | COLL | U L' U2 L U L' U L
+S 1 #4 | COLL | U2 L U L' U L U2 L'
+S 2 #1 | COLL | U2 R U R' U R2 D R' U2 R D' R2
+S 2 #2 | COLL | r' F2 r U2 R U' r' F M'
+S 2 #3 | COLL | L' U2 L U2 R U' L' U L R'
+S 2 #4 | COLL | L' U2 L U2 l F' L' F M'
+S 3 #1 | COLL | L' R U R' U' L U2 R U2 R'
+S 3 #2 | COLL | M F R' F' r U2 R U2 R'
+S 3 #3 | COLL | U2 R2 D' R U2 R' D R2 U R' U R
+S 3 #4 | COLL | f R' F' R U2 R U2 R' U2 S'
+S 4 #1 | COLL | U' R U R' U R U' R D R' U' R D' R2
+S 4 #2 | COLL | R U R' U' R' F R F' r U R' U R U2 r'
+S 4 #3 | COLL | U' F R' U2 R F' R' F U2 F' R
+S 4 #4 | COLL | L F' U2 F L' F' L U2 L' F
+S 5 #1 | COLL | R U' L' U R' U' L
+S 5 #2 | COLL | R U' r' F R' F' r
+S 5 #3 | COLL | l F' L' F l' U' L
+S 5 #4 | COLL | r U' r' F R' F' r U M
+S 6 #1 | COLL | U2 R U R' F' R U R' U R U2 R' F R U' R'
+S 6 #2 | COLL | U2 R U R' U r' F R F' r U2 R'
+S 6 #3 | COLL | U2 R U R' U L' U R U' L U2 R'
+S 6 #4 | COLL | F' R U2 R' U2 R' F2 R U R U' R' F'
+L 1 #1 | COLL | U' R U R' U R U' R' U R U' R' U R U2 R'
+L 1 #2 | COLL | U' R U2 R' U' R U R' U' R U R' U' R U' R'
+L 1 #3 | COLL | U2 R' U2 R U R' U' R U R' U' R U R' U R
+L 1 #4 | COLL | R' U' R U' R' U2 R U' R U R' U R U2 R'
+L 2 #1 | COLL | R' U2 R' D' R U2 R' D R2
+L 2 #2 | COLL | U2 L' U2 L' D' L U2 L' D L2
+L 2 #3 | COLL | U' R' U2 R U R2 D' R U R' D R2
+L 2 #4 | COLL | U' r D r' U r D' r' U y R U2 R'
+L 3 #1 | COLL | U R U2 R D R' U2 R D' R2
+L 3 #2 | COLL | U2 R U2 R2 D' R U' R' D R2 U' R'
+L 3 #3 | COLL | R' F' R U R' U' R' F R2 U' R' U2 R
+L 3 #4 | COLL | U R' U' R U2 L' U R' U' L U' R
+L 4 #1 | COLL | U F R' F' r U R U' r'
+L 4 #2 | COLL | U2 R2 D R' U R D' R' U' R'
+L 4 #3 | COLL | R U R' U' R' F R U R U' R' F'
+L 4 #4 | COLL | U F l' U' L U R U' r'
+L 5 #1 | COLL | U2 F' r U R' U' r' F R
+L 5 #2 | COLL | U x R' U R D' R' U' R D x'
+L 5 #3 | COLL | r U R U' r' F R' F'
+L 5 #4 | COLL | U' R2 D' R U' R' D R U R
+L 6 #1 | COLL | U r U2 R2 F R F' R U2 r'
+L 6 #2 | COLL | U' R' U' R U R' F' R U R' U' R' F R2
+L 6 #3 | COLL | U' R' U' R U R' F' R U R' U' R' F R2
+L 6 #4 | COLL | U F R U R2 F R F' R U' R' F'
+U 1 #1 | COLL | R' U' R U' R' U2 R2 U R' U R U2 R'
+U 1 #2 | COLL | U2 R U R' U R U2 R2 U' R U' R' U2 R
+U 1 #3 | COLL | U R U2 R' U' R U' R' U' R U R' U R U2 R'
+U 1 #4 | COLL | U' R U R' U' R U' R' U2 R U' R' U2 R U R'
+U 2 #1 | COLL | R' F R U' R' U' R U R' F' R U R' U' R' F R F' R
+U 2 #2 | COLL | U' r U R' U' r' F R2 U' R' U' R U2 R' U' F'
+U 2 #3 | COLL | U' R' U' R F R2 D' R U R' D R2 U' F'
+U 2 #4 | COLL | U F U R U2 R' U R U R2 F' r U R U' r'
+U 3 #1 | COLL | U2 R2 D R' U2 R D' R' U2 R'
+U 3 #2 | COLL | R U' R' U' R U2 R' U' R' D' R U2 R' D R
+U 3 #3 | COLL | R' U R U R' F' R U R' U' R' F R2 U' R' U' R
+U 3 #4 | COLL | L2 D L' U2 L D' L' U2 L'
+U 4 #1 | COLL | F R U' R' U R U R' U R U' R' F'
+U 4 #2 | COLL | U2 R' F2 R U2 R U2 R' F2 R U2 R'
+U 4 #3 | COLL | U' F U2 R' D' R U2 R' D R F'
+U 4 #4 | COLL | U2 R U2 R' U2 L' U2 R U2 R' U2 L
+U 5 #1 | COLL | R2 D' R U2 R' D R U2 R
+U 5 #2 | COLL | U2 L2 D' L U2 L' D L U2 L
+U 5 #3 | COLL | R2 F' R U R' U' R' F R' U' R2 U2 R2 U R' U R
+U 5 #4 | COLL | L U' R U' L' U R' U2 L U' L'
+U 6 #1 | COLL | R2 D' R U R' D R U R U' R' U' R
+U 6 #2 | COLL | R' U2 R F U' R' U' R U F'
+U 6 #3 | COLL | R U' R' U' R U R D R' U R D' R2
+U 6 #4 | COLL | R' U2 R U2 R' F' R U R' U' R' F R2
+T 1 #1 | COLL | R U2 R' U' R U' R2 U2 R U R' U R
+T 1 #2 | COLL | U' R U R2 U' R2 U' R2 U2 R U' R U' R'
+T 1 #3 | COLL | R U2 R' r' F2 r U' R U' R' U' r' F r
+T 1 #4 | COLL | U' R U R' U R U2 R' L' U' L U' L' U2 L
+T 2 #1 | COLL | R' U R U2 R' L' U R U' L
+T 2 #2 | COLL | R' U R U2 r' R' F R F' r
+T 2 #3 | COLL | U2 R' F R U R' U' R' F' R2 U' R' U2 R
+T 2 #4 | COLL | U2 R U' R' U2 L R U' R' U L'
+T 3 #1 | COLL | U R' F' r U R U' r' F
+T 3 #2 | COLL | U l' U' L U R U' r' F
+T 3 #3 | COLL | U2 R' U' R' D' R U R' D R2
+T 3 #4 | COLL | U l' U' L U l F' L' F
+T 4 #1 | COLL | U2 F R U R' U' R U' R' U' R U R' F'
+T 4 #2 | COLL | U2 F R' D' R U2 R' D R U2 F'
+T 4 #3 | COLL | U2 R F R' U R U2 R' U R U F' R'
+T 4 #4 | COLL | U R U2 R' F2 R U2 R' U2 R' F2 R
+T 5 #1 | COLL | U' r U R' U' r' F R F'
+T 5 #2 | COLL | R U R D R' U' R D' R2
+T 5 #3 | COLL | U2 x' D R U' R' D' R U R' x
+T 5 #4 | COLL | R U R' U R' D' R U' R' D R2 U' R'
+T 6 #1 | COLL | R' U R2 D r' U2 r D' R2 U' R
+T 6 #2 | COLL | U2 R U' R2 D' r U2 r' D R2 U R'
+T 6 #3 | COLL | U R' U' R U R2 D' R U2 R' D R2 U' R' U R
+T 6 #4 | COLL | U R U R' U' R2 D R' U2 R D' R2 U R U' R'
+Pi 1 #1 | COLL | R U2 R2 U' R2 U' R2 U2 R
+Pi 1 #2 | COLL | R' U2 R2 U R2 U R2 U2 R'
+Pi 1 #3 | COLL | U2 L' U2 L2 U L2 U L2 U2 L'
+Pi 1 #4 | COLL | R U R' U R U2 R' U' R U R' U R U2 R'
+Pi 2 #1 | COLL | U F U R U' R' U R U' R2 F' R U R U' R'
+Pi 2 #2 | COLL | R' F2 R U2 R U2 R' F2 U' R U' R'
+Pi 2 #3 | COLL | U2 L' U' L U L F' L2 U' L U L' U' L U F
+Pi 2 #4 | COLL | R U R' U R' F R2 U' R' U' R U R' F' U R U' R'
+Pi 3 #1 | COLL | R' U' F' R U R' U' R' F R2 U2 R' U2 R
+Pi 3 #2 | COLL | U F U R U' R' U R U2 R' U' R U R' F'
+Pi 3 #3 | COLL | U F R2 U' R2 U R2 U S R2 f'
+Pi 3 #4 | COLL | U' R U R' U R U2 R2 F' r U R U' r' F
+Pi 4 #1 | COLL | R U R' U' R' F R2 U R' U' R U R' U' F'
+Pi 4 #2 | COLL | R U2 R' U' R U R' U2 r' F R F' M'
+Pi 4 #3 | COLL | U F' R U R' U R U' R' U' R' F R U' R U' R' U R U R'
+Pi 4 #4 | COLL | U' R' U2 R U R' U R2 U' L' U R' U' L
+Pi 5 #1 | COLL | R U' L' U R' U L U L' U L
+Pi 5 #2 | COLL | U' R U2 R' U R' D' R U2 R' D R2 U' R'
+Pi 5 #3 | COLL | U' R U R' U F' R U2 R' U2 R' F R
+Pi 5 #4 | COLL | U2 L' U R U' L U' R' U' R U' R'
+Pi 6 #1 | COLL | R' F' U' F U' R U S' R' U R S
+Pi 6 #2 | COLL | U' r U R' U R' F R F' R U' R' U R U2 r'
+Pi 6 #3 | COLL | R2 D' R U R' D R U R U' R' U R U R' U R
+Pi 6 #4 | COLL | R U D' R U R' D R2 U' R' U' R2 U2 R
+H 1 #1 | COLL | R U R' U R U' R' U R U2 R'
+H 1 #2 | COLL | U' R U2 R' U' R U R' U' R U' R'
+H 1 #3 | COLL | U R U2 R' U' R U R' U' R U' R'
+H 1 #4 | COLL | U' R' U2 R U R' U' R U R' U R
+H 2 #1 | COLL | F R U' R' U R U2 R' U' R U R' U' F'
+H 2 #2 | COLL | f R2 S' U' R2 U' R2 U R2 F'
+H 2 #3 | COLL | U2 f R U R' U' R F' R U R' U' R' S'
+H 2 #4 | COLL | f R U R' U' f' R U R' U' R' F R F'
+H 3 #1 | COLL | R U R' U R U L' U R' U' L
+H 3 #2 | COLL | R U R' U R U r' F R' F' r
+H 3 #3 | COLL | R' F' R U2 R U2 R' F U' R U' R'
+H 3 #4 | COLL | R U R2 D' R U2 R' D R U' R U2 R'
+H 4 #1 | COLL | U F R U R' U' R U R' U' R U R' U' F'
+H 4 #2 | COLL | U F U R U' R' U R U' R' U R U' R' F'
+H 4 #3 | COLL | U F R U R' U' R U R' U' R U R' U' F'
+H 4 #4 | COLL | U' F R U R' U' R U R' U' R U R' U' F'

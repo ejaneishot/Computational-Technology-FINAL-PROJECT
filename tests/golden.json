@@ -1,0 +1,6091 @@
+{
+ "about": "Expected compiler output, made by tools/make_golden.js from the JavaScript compiler. The cube is 54 letters: the face colour of each sticker, faces in the order U R F D L B, 9 stickers each, read row by row as you look at the face. Moves are written in standard notation.",
+ "programs": [
+  {
+   "name": "moves written together",
+   "source": "apply RUR'U'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R' U')))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R' U'",
+     "optimized": "R U R' U'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUULURRRRBRRUFFDFFUFFFDDRDDDDDDBLLLLLLLLRRBBBBBBB"
+  },
+  {
+   "name": "F2L is three moves",
+   "source": "apply F2L",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "F2",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "L",
+     1,
+     9
+    ]
+   ],
+   "tree": "(Program (Apply (Seq F2 L)))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "F2 L",
+     "optimized": "F2 L"
+    }
+   ],
+   "expects": [],
+   "final_cube": "BDDBUUBUURRLRRLRRLUFFUFFDFFFUUFDDFDDLLLLLLRRRDBBDBBUBB"
+  },
+  {
+   "name": "wide, slice and rotation moves",
+   "source": "apply Rw r' M2 E S' x y2 z'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "Rw",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "r'",
+     1,
+     10
+    ],
+    [
+     "MOVE",
+     "M2",
+     1,
+     13
+    ],
+    [
+     "MOVE",
+     "E",
+     1,
+     16
+    ],
+    [
+     "MOVE",
+     "S'",
+     1,
+     18
+    ],
+    [
+     "MOVE",
+     "x",
+     1,
+     21
+    ],
+    [
+     "MOVE",
+     "y2",
+     1,
+     23
+    ],
+    [
+     "MOVE",
+     "z'",
+     1,
+     26
+    ]
+   ],
+   "tree": "(Program (Apply (Seq Rw r' M2 E S' x y2 z')))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 10,
+     "message": "Rw r' cancel out. You can delete them."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "r r' M2 E S' x y2 z'",
+     "optimized": "M2 E S' x y2 z'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "LULBDBLULBRBFRFBRBURUDBDURURDRFUFRDRFLFBLBFLFDLDUFUDLD"
+  },
+  {
+   "name": "lowercase moves next to capitals",
+   "source": "apply rU R'u'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "r",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     10
+    ],
+    [
+     "MOVE",
+     "u'",
+     1,
+     12
+    ]
+   ],
+   "tree": "(Program (Apply (Seq r U R' u')))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "r U R' u'",
+     "optimized": "r U R' u'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UFFUFFUULURRFDFRRUFDDLLLFDFDBRDBDDBDBLLBUBLLLRRBRRUBUB"
+  },
+  {
+   "name": "curly apostrophe",
+   "source": "apply R’ U’",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     10
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R' U')))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R' U'",
+     "optimized": "R' U'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUBBBUFFRRRRRRLLLFFUFFUDDFDDFDDFDBBLLLLLLRRRBBDBBD"
+  },
+  {
+   "name": "comment",
+   "source": "// a note\napply R // another note\nexpect solved",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     2,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     3,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R)) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect solved failed: 12 stickers are not on their face (solved)."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [
+    {
+     "line": 3,
+     "state": "solved",
+     "pass": false
+    }
+   ],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "unexpected character",
+   "source": "apply R#",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 8,
+     "message": "Unexpected character \"#\"."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "single slash",
+   "source": "apply R / U",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 9,
+     "message": "A single \"/\" is not allowed. Comments start with \"//\"."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U",
+     "optimized": "R U"
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFFUUUUUUBBURRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLBBUBBU"
+  },
+  {
+   "name": "curly brackets",
+   "source": "apply R {U}",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 9,
+     "message": "\"{\" is not used in Kubus. Group moves with ( ) and write commutators with [ ]."
+    },
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 11,
+     "message": "\"}\" is not used in Kubus. Group moves with ( ) and write commutators with [ ]."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U",
+     "optimized": "R U"
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFFUUUUUUBBURRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLBBUBBU"
+  },
+  {
+   "name": "capital keyword",
+   "source": "Apply R",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 1,
+     "message": "Keywords are lowercase. Did you mean apply?"
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "bad capital letters",
+   "source": "apply Q",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "BADMOVE",
+     "Q",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Bad))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 1,
+     "col": 7,
+     "message": "\"Q\" is not a move. Moves are U D L R F B, M E S, wide moves like Rw or r, and rotations x y z."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "misspelled keyword",
+   "source": "aply R",
+   "tokens": [
+    [
+     "IDENT",
+     "aply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     6
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 1,
+     "message": "Unknown word \"aply\". Did you mean apply?"
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "name without apply",
+   "source": "sune",
+   "tokens": [
+    [
+     "IDENT",
+     "sune",
+     1,
+     1
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 1,
+     "message": "Write \"apply sune\" to use a name."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "moves without apply",
+   "source": "R U",
+   "tokens": [
+    [
+     "MOVE",
+     "R",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     3
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 1,
+     "message": "Expected \"apply\" before these moves (or \"let name =\" to name them), but found \"R\"."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "move used as a name",
+   "source": "let r = R U",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "r",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 5,
+     "message": "\"r\" is a move, so it cannot be used as a name."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "capital letter in a name",
+   "source": "let mySune = R U",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "my",
+     1,
+     5
+    ],
+    [
+     "MOVE",
+     "S",
+     1,
+     7
+    ],
+    [
+     "IDENT",
+     "une",
+     1,
+     8
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     16
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 5,
+     "message": "Names must use lowercase letters, digits or \"_\" (for example my_sune)."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "double equals",
+   "source": "let a == R\napply a",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     10
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     2,
+     7
+    ]
+   ],
+   "tree": "(Program (Let a (Seq)) (Apply (Seq (Ref a))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 8,
+     "message": "\"=\" is only used once, in \"let name = moves\"."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "number with no move",
+   "source": "apply 2",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "INT",
+     "2",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq)))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 1,
+     "message": "\"apply\" with no moves does nothing."
+    },
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 7,
+     "message": "\"2\" must come after a move or a group, like R2, R' or (R U)2."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "unmatched )",
+   "source": "apply R U )",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 11,
+     "message": "This \")\" has no matching \"(\"."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U",
+     "optimized": "R U"
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFFUUUUUUBBURRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLBBUBBU"
+  },
+  {
+   "name": "comma outside brackets",
+   "source": "apply R,U",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "COMMA",
+     ",",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 8,
+     "message": "\",\" is only used inside [A, B] or [A: B]. Separate moves with spaces."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "comma inside ( )",
+   "source": "apply (R, U)",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "COMMA",
+     ",",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     11
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     12
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 9,
+     "message": "\",\" only works inside [ ]. Write [A, B] for a commutator or [A: B] for a conjugate."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "[ ] without , or :",
+   "source": "apply [R U]",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LBRACK",
+     "[",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "RBRACK",
+     "]",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 11,
+     "message": "Expected \",\" for a commutator [A, B] or \":\" for a conjugate [A: B], but found \"]\"."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "unclosed (",
+   "source": "apply (R U",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 11,
+     "message": "Expected \")\" to close the \"(\" on line 1, but found the end of the file."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "misspelled state",
+   "source": "expect sovled",
+   "tokens": [
+    [
+     "expect",
+     "expect",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "sovled",
+     1,
+     8
+    ]
+   ],
+   "tree": "(Program)",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 8,
+     "message": "Unknown state \"sovled\". Did you mean solved?"
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "two states",
+   "source": "expect solved solved",
+   "tokens": [
+    [
+     "expect",
+     "expect",
+     1,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     1,
+     8
+    ],
+    [
+     "solved",
+     "solved",
+     1,
+     15
+    ]
+   ],
+   "tree": "(Program (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 15,
+     "message": "\"solved\" must come right after \"expect\", with one state per line."
+    }
+   ],
+   "applies": [],
+   "expects": [
+    {
+     "line": 1,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "expect at the end with no state",
+   "source": "apply R U R' U'\nexpect",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     11
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     14
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R' U')))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 2,
+     "col": 7,
+     "message": "Expected a state after expect (solved, cross, f2l, oll, eo, eoline, block_222, block_223, first_block, two_blocks, cmll), but found the end of the file."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R' U'",
+     "optimized": "R U R' U'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUULURRRRBRRUFFDFFUFFFDDRDDDDDDBLLLLLLLLRRBBBBBBB"
+  },
+  {
+   "name": "repeat then inverse",
+   "source": "apply (R U)2'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     11
+    ],
+    [
+     "INT",
+     "2",
+     1,
+     12
+    ],
+    [
+     "PRIME",
+     "'",
+     1,
+     13
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Inverse (Repeat 2 (Group (Seq R U)))))))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "U' R' U' R'",
+     "optimized": "U' R' U' R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUDBBDRRURRLFFLBBRFFUFFUDDBDDUDDUDRRLLLLLLRRFBBFBBL"
+  },
+  {
+   "name": "inverse then number",
+   "source": "apply (R U)'2",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     11
+    ],
+    [
+     "PRIME",
+     "'",
+     1,
+     12
+    ],
+    [
+     "INT",
+     "2",
+     1,
+     13
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Inverse (Group (Seq R U))))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 13,
+     "message": "\"2\" must come after a move or a group, like R2, R' or (R U)2."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "U' R'",
+     "optimized": "U' R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UURUUBUUBRRFRRFRRFLLUFFUFFUDDLDDFDDFBBBLLLLLLRRDBBDBBD"
+  },
+  {
+   "name": "error recovery keeps going",
+   "source": "apply R )\napply sexyy\nexpect sovled\napply U",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     9
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "sexyy",
+     2,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "IDENT",
+     "sovled",
+     3,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "MOVE",
+     "U",
+     4,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R)) (Apply (Seq (Ref sexyy))) (Apply (Seq U)))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 1,
+     "col": 9,
+     "message": "This \")\" has no matching \"(\"."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 2,
+     "col": 7,
+     "message": "Unknown name sexyy. Define it first with \"let\"."
+    },
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 3,
+     "col": 8,
+     "message": "Unknown state \"sovled\". Did you mean solved?"
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R",
+     "optimized": "R"
+    },
+    {
+     "line": 2,
+     "raw": "",
+     "optimized": ""
+    },
+    {
+     "line": 4,
+     "raw": "U",
+     "optimized": "U"
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFFUUUUUUBBURRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLBBUBBU"
+  },
+  {
+   "name": "unknown name",
+   "source": "apply sexyy",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "sexyy",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Ref sexyy))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 1,
+     "col": 7,
+     "message": "Unknown name sexyy. Define it first with \"let\"."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "name with a number",
+   "source": "let sexy = [R, U]\napply sexy6",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     10
+    ],
+    [
+     "LBRACK",
+     "[",
+     1,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     13
+    ],
+    [
+     "COMMA",
+     ",",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     16
+    ],
+    [
+     "RBRACK",
+     "]",
+     1,
+     17
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy6",
+     2,
+     7
+    ]
+   ],
+   "tree": "(Program (Let sexy (Seq (Comm (Seq R) (Seq U)))) (Apply (Seq (Ref sexy6))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 2,
+     "col": 7,
+     "message": "Unknown name sexy6. To repeat sexy, write (sexy)6."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "defined twice",
+   "source": "let a = R\nlet a = U\napply a",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     9
+    ],
+    [
+     "let",
+     "let",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     2,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     2,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     2,
+     9
+    ],
+    [
+     "apply",
+     "apply",
+     3,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     3,
+     7
+    ]
+   ],
+   "tree": "(Program (Let a (Seq R)) (Let a (Seq U)) (Apply (Seq (Ref a))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 2,
+     "col": 5,
+     "message": "a is already defined on line 1."
+    }
+   ],
+   "applies": [
+    {
+     "line": 3,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "uses itself",
+   "source": "let a = a R\napply a",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     11
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     2,
+     7
+    ]
+   ],
+   "tree": "(Program (Let a (Seq (Ref a) R)) (Apply (Seq (Ref a))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 1,
+     "col": 9,
+     "message": "a cannot use itself: that would repeat forever."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "never used",
+   "source": "let a = R",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     9
+    ]
+   ],
+   "tree": "(Program (Let a (Seq R)))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 5,
+     "message": "a is defined but never used."
+    }
+   ],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "repeat 0 times",
+   "source": "apply (R U)0",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     11
+    ],
+    [
+     "INT",
+     "0",
+     1,
+     12
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Repeat 0 (Group (Seq R U))))))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 12,
+     "message": "Repeating 0 times does nothing."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "too many repeats",
+   "source": "apply (R)1001",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     9
+    ],
+    [
+     "INT",
+     "1001",
+     1,
+     10
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Repeat 1001 (Group (Seq R))))))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 1,
+     "col": 1,
+     "message": "All 1000 moves cancel out, so this line does nothing."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 1,
+     "col": 10,
+     "message": "At most 1000 repeats are allowed."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R R",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "repeat too big",
+   "source": "apply ((R)1000)1000",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     9
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     10
+    ],
+    [
+     "INT",
+     "1000",
+     1,
+     11
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     15
+    ],
+    [
+     "INT",
+     "1000",
+     1,
+     16
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Repeat 1000 (Group (Seq (Repeat 1000 (Group (Seq R)))))))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 1,
+     "col": 16,
+     "message": "This repeat makes more than 100000 moves. Use fewer repeats."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "nested commutators too big",
+   "source": "let a = (R U R' U')1000\nlet p = [a, a]\nlet q = [p, p]\napply [q, q]",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "a",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     7
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     10
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     12
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     17
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     19
+    ],
+    [
+     "INT",
+     "1000",
+     1,
+     20
+    ],
+    [
+     "let",
+     "let",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "p",
+     2,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     2,
+     7
+    ],
+    [
+     "LBRACK",
+     "[",
+     2,
+     9
+    ],
+    [
+     "IDENT",
+     "a",
+     2,
+     10
+    ],
+    [
+     "COMMA",
+     ",",
+     2,
+     11
+    ],
+    [
+     "IDENT",
+     "a",
+     2,
+     13
+    ],
+    [
+     "RBRACK",
+     "]",
+     2,
+     14
+    ],
+    [
+     "let",
+     "let",
+     3,
+     1
+    ],
+    [
+     "IDENT",
+     "q",
+     3,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     3,
+     7
+    ],
+    [
+     "LBRACK",
+     "[",
+     3,
+     9
+    ],
+    [
+     "IDENT",
+     "p",
+     3,
+     10
+    ],
+    [
+     "COMMA",
+     ",",
+     3,
+     11
+    ],
+    [
+     "IDENT",
+     "p",
+     3,
+     13
+    ],
+    [
+     "RBRACK",
+     "]",
+     3,
+     14
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "LBRACK",
+     "[",
+     4,
+     7
+    ],
+    [
+     "IDENT",
+     "q",
+     4,
+     8
+    ],
+    [
+     "COMMA",
+     ",",
+     4,
+     9
+    ],
+    [
+     "IDENT",
+     "q",
+     4,
+     11
+    ],
+    [
+     "RBRACK",
+     "]",
+     4,
+     12
+    ]
+   ],
+   "tree": "(Program (Let a (Seq (Repeat 1000 (Group (Seq R U R' U'))))) (Let p (Seq (Comm (Seq (Ref a)) (Seq (Ref a))))) (Let q (Seq (Comm (Seq (Ref p)) (Seq (Ref p))))) (Apply (Seq (Comm (Seq (Ref q)) (Seq (Ref q))))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 4,
+     "col": 1,
+     "message": "This line would expand to 256,000 moves. The limit is 100,000 per line."
+    }
+   ],
+   "applies": [
+    {
+     "line": 4,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "R22",
+   "source": "apply R22",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R22",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R22)))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 7,
+     "message": "R22 is unusual. Did you mean R2?"
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R2",
+     "optimized": "R2"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUDUUDUUDRRRRRRRRRFFBFFBFFBDDUDDUDDULLLLLLLLLBBFBBFBBF"
+  },
+  {
+   "name": "R3",
+   "source": "apply R3",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R3",
+     1,
+     7
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R3)))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 7,
+     "message": "R3 is unusual. Did you mean R'?"
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R'",
+     "optimized": "R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUBUUBUUBRRRRRRRRRFFUFFUFFUDDFDDFDDFLLLLLLLLLBBDBBDBBD"
+  },
+  {
+   "name": "R''",
+   "source": "apply R''",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     7
+    ],
+    [
+     "PRIME",
+     "'",
+     1,
+     9
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Inverse R'))))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 9,
+     "message": "R'' is the same as R."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R",
+     "optimized": "R"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLBBUBBUBBU"
+  },
+  {
+   "name": "empty brackets",
+   "source": "apply ()",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Group (Seq)))))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 7,
+     "message": "Empty brackets do nothing."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "empty side of a commutator",
+   "source": "apply [R, ]",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LBRACK",
+     "[",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "COMMA",
+     ",",
+     1,
+     9
+    ],
+    [
+     "RBRACK",
+     "]",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Comm (Seq R) (Seq)))))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 1,
+     "col": 1,
+     "message": "All 2 moves cancel out, so this line does nothing."
+    },
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 7,
+     "message": "One side of this commutator is empty, so it does nothing useful."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "mergeable moves",
+   "source": "apply R R R",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R R R)))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 9,
+     "message": "R R R can be written as R'."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R R R",
+     "optimized": "R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUBUUBUUBRRRRRRRRRFFUFFUFFUDDFDDFDDFLLLLLLLLLBBDBBDBBD"
+  },
+  {
+   "name": "moves that cancel",
+   "source": "apply R R'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     9
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R R')))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 1,
+     "col": 1,
+     "message": "All 2 moves cancel out, so this line does nothing."
+    },
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 9,
+     "message": "R R' cancel out. You can delete them."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "R L R' becomes L",
+   "source": "apply R L R'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "L",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R L R')))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R L R'",
+     "optimized": "L"
+    }
+   ],
+   "expects": [],
+   "final_cube": "BUUBUUBUURRRRRRRRRUFFUFFUFFFDDFDDFDDLLLLLLLLLDBBDBBDBB"
+  },
+  {
+   "name": "chained cancelling",
+   "source": "apply R U U' R'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     11
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     14
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U U' R')))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 1,
+     "col": 1,
+     "message": "All 4 moves cancel out, so this line does nothing."
+    },
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 11,
+     "message": "U U' cancel out. You can delete them."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U U' R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "sune then its inverse",
+   "source": "let sune = R U R' U R U2 R'\napply sune sune'",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "sune",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     10
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     12
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     16
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     19
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     21
+    ],
+    [
+     "MOVE",
+     "U2",
+     1,
+     23
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     26
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "sune",
+     2,
+     7
+    ],
+    [
+     "IDENT",
+     "sune",
+     2,
+     12
+    ],
+    [
+     "PRIME",
+     "'",
+     2,
+     16
+    ]
+   ],
+   "tree": "(Program (Let sune (Seq R U R' U R U2 R')) (Apply (Seq (Ref sune) (Inverse (Ref sune)))))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 2,
+     "col": 1,
+     "message": "All 14 moves cancel out, so this line does nothing."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "R U R' U R U2 R' R U2 R' U' R U' R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "conjugate",
+   "source": "apply [R: U]",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LBRACK",
+     "[",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "COLON",
+     ":",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     11
+    ],
+    [
+     "RBRACK",
+     "]",
+     1,
+     12
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Conj (Seq R) (Seq U)))))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R'",
+     "optimized": "R U R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFLUUUUUURRBRRBRRURRUFFUFFFDDRDDDDDDFFDLLLLLLLLBBBBBBB"
+  },
+  {
+   "name": "inverse of a group",
+   "source": "apply (R U R')'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     12
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     14
+    ],
+    [
+     "PRIME",
+     "'",
+     1,
+     15
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Inverse (Group (Seq R U R'))))))",
+   "diagnostics": [],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U' R'",
+     "optimized": "R U' R'"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UURUUUFFURRDRRFRRFLLFFFUFFUDDLDDDDDDUBBLLLLLLRRBBBBBBB"
+  },
+  {
+   "name": "repeats that cancel",
+   "source": "apply (R U)3 (U' R')3",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     11
+    ],
+    [
+     "INT",
+     "3",
+     1,
+     12
+    ],
+    [
+     "LPAREN",
+     "(",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     15
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     18
+    ],
+    [
+     "RPAREN",
+     ")",
+     1,
+     20
+    ],
+    [
+     "INT",
+     "3",
+     1,
+     21
+    ]
+   ],
+   "tree": "(Program (Apply (Seq (Repeat 3 (Group (Seq R U))) (Repeat 3 (Group (Seq U' R'))))))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 1,
+     "col": 1,
+     "message": "All 12 moves cancel out, so this line does nothing."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R U R U U' R' U' R' U' R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "wide and face moves merge",
+   "source": "apply Rw2 r'",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "Rw2",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "r'",
+     1,
+     11
+    ]
+   ],
+   "tree": "(Program (Apply (Seq Rw2 r')))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 11,
+     "message": "Rw2 r' can be written as r."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "r2 r'",
+     "optimized": "r"
+    }
+   ],
+   "expects": [],
+   "final_cube": "UFFUFFUFFRRRRRRRRRFDDFDDFDDDBBDBBDBBLLLLLLLLLBUUBUUBUU"
+  },
+  {
+   "name": "sexy move 6 times",
+   "source": "let sexy = [R, U]\napply (sexy)6\nexpect solved",
+   "tokens": [
+    [
+     "let",
+     "let",
+     1,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy",
+     1,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     1,
+     10
+    ],
+    [
+     "LBRACK",
+     "[",
+     1,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     13
+    ],
+    [
+     "COMMA",
+     ",",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     16
+    ],
+    [
+     "RBRACK",
+     "]",
+     1,
+     17
+    ],
+    [
+     "apply",
+     "apply",
+     2,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     2,
+     7
+    ],
+    [
+     "IDENT",
+     "sexy",
+     2,
+     8
+    ],
+    [
+     "RPAREN",
+     ")",
+     2,
+     12
+    ],
+    [
+     "INT",
+     "6",
+     2,
+     13
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     3,
+     8
+    ]
+   ],
+   "tree": "(Program (Let sexy (Seq (Comm (Seq R) (Seq U)))) (Apply (Seq (Repeat 6 (Group (Seq (Ref sexy)))))) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    }
+   ],
+   "applies": [
+    {
+     "line": 2,
+     "raw": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'",
+     "optimized": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 3,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "sune fails oll",
+   "source": "apply R U R' U R U2 R'\nexpect f2l\nexpect oll",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     11
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     16
+    ],
+    [
+     "MOVE",
+     "U2",
+     1,
+     18
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     21
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "f2l",
+     "f2l",
+     2,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "oll",
+     "oll",
+     3,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R' U R U2 R')) (Expect f2l) (Expect oll))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect f2l holds: first two layers solved."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect oll failed: 3 stickers are not where they should be (first two layers solved and top face one colour)."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R' U R U2 R'",
+     "optimized": "R U R' U R U2 R'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "f2l",
+     "pass": true
+    },
+    {
+     "line": 3,
+     "state": "oll",
+     "pass": false
+    }
+   ],
+   "final_cube": "RUBUUUFUULLURRRRRRUFLFFFFFFDDDDDDDDDUBBLLLLLLRRFBBBBBB"
+  },
+  {
+   "name": "rotation is still solved",
+   "source": "apply x y z\nexpect solved",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "x",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "y",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "z",
+     1,
+     11
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     2,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq x y z)) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "x y z",
+     "optimized": "x y z"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "DDDDDDDDDFFFFFFFFFRRRRRRRRRUUUUUUUUUBBBBBBBBBLLLLLLLLL"
+  },
+  {
+   "name": "M breaks solved",
+   "source": "apply M\nexpect solved",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "M",
+     1,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     2,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq M)) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect solved failed: 24 stickers are not on their face (solved)."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "M",
+     "optimized": "M"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "solved",
+     "pass": false
+    }
+   ],
+   "final_cube": "UBUUBUUBURRRRRRRRRFUFFUFFUFDFDDFDDFDLLLLLLLLLBDBBDBBDB"
+  },
+  {
+   "name": "M keeps the Roux block",
+   "source": "apply M\nexpect first_block",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "M",
+     1,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "first_block",
+     "first_block",
+     2,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq M)) (Expect first_block))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect first_block holds: the left 1×2×3 block is built."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "M",
+     "optimized": "M"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "first_block",
+     "pass": true
+    }
+   ],
+   "final_cube": "UBUUBUUBURRRRRRRRRFUFFUFFUFDFDDFDDFDLLLLLLLLLBDBBDBBDB"
+  },
+  {
+   "name": "T-perm keeps oll",
+   "source": "apply R U R' U' R' F R2 U' R' U' R U R' F'\nexpect oll\nexpect f2l\nexpect cross\nexpect solved",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     11
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     14
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     17
+    ],
+    [
+     "MOVE",
+     "F",
+     1,
+     20
+    ],
+    [
+     "MOVE",
+     "R2",
+     1,
+     22
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     25
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     28
+    ],
+    [
+     "MOVE",
+     "U'",
+     1,
+     31
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     34
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     36
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     38
+    ],
+    [
+     "MOVE",
+     "F'",
+     1,
+     41
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "oll",
+     "oll",
+     2,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "f2l",
+     "f2l",
+     3,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     4,
+     1
+    ],
+    [
+     "cross",
+     "cross",
+     4,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     5,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     5,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R' U' R' F R2 U' R' U' R U R' F')) (Expect oll) (Expect f2l) (Expect cross) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect oll holds: first two layers solved and top face one colour."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect f2l holds: first two layers solved."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 4,
+     "col": 1,
+     "message": "expect cross holds: the cross on the bottom face is solved."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 5,
+     "col": 1,
+     "message": "expect solved failed: 6 stickers are not on their face (solved)."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R' U' R' F R2 U' R' U' R U R' F'",
+     "optimized": "R U R' U' R' F R2 U' R' U' R U R' F'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "oll",
+     "pass": true
+    },
+    {
+     "line": 3,
+     "state": "f2l",
+     "pass": true
+    },
+    {
+     "line": 4,
+     "state": "cross",
+     "pass": true
+    },
+    {
+     "line": 5,
+     "state": "solved",
+     "pass": false
+    }
+   ],
+   "final_cube": "UUUUUUUUUFLBRRRRRRFFRFFFFFFDDDDDDDDDLRLLLLLLLBBRBBBBBB"
+  },
+  {
+   "name": "reset",
+   "source": "apply R U\nreset\nexpect solved",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "reset",
+     "reset",
+     2,
+     1
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     3,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U)) (Reset) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U",
+     "optimized": "R U"
+    }
+   ],
+   "expects": [
+    {
+     "line": 3,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "edge orientation",
+   "source": "apply F\nexpect eo\nreset\napply R U R' U'\nexpect eo",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "F",
+     1,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "eo",
+     "eo",
+     2,
+     8
+    ],
+    [
+     "reset",
+     "reset",
+     3,
+     1
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     4,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     4,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     4,
+     11
+    ],
+    [
+     "MOVE",
+     "U'",
+     4,
+     14
+    ],
+    [
+     "expect",
+     "expect",
+     5,
+     1
+    ],
+    [
+     "eo",
+     "eo",
+     5,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq F)) (Expect eo) (Reset) (Apply (Seq R U R' U')) (Expect eo))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect eo failed: 4 edges are flipped the wrong way (every edge is oriented)."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 5,
+     "col": 1,
+     "message": "expect eo holds: every edge is oriented."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "F",
+     "optimized": "F"
+    },
+    {
+     "line": 4,
+     "raw": "R U R' U'",
+     "optimized": "R U R' U'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "eo",
+     "pass": false
+    },
+    {
+     "line": 5,
+     "state": "eo",
+     "pass": true
+    }
+   ],
+   "final_cube": "UUFUUFUULURRRRBRRUFFDFFUFFFDDRDDDDDDBLLLLLLLLRRBBBBBBB"
+  },
+  {
+   "name": "petrus blocks",
+   "source": "apply R U R'\nexpect block_222\nexpect block_223",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     1,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     1,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     1,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     1,
+     11
+    ],
+    [
+     "expect",
+     "expect",
+     2,
+     1
+    ],
+    [
+     "block_222",
+     "block_222",
+     2,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     3,
+     1
+    ],
+    [
+     "block_223",
+     "block_223",
+     3,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R')) (Expect block_222) (Expect block_223))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 2,
+     "col": 1,
+     "message": "expect block_222 holds: the 2×2×2 block at the back-left-bottom is built."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 3,
+     "col": 1,
+     "message": "expect block_223 holds: the 2×2×3 block on the left-bottom is built."
+    }
+   ],
+   "applies": [
+    {
+     "line": 1,
+     "raw": "R U R'",
+     "optimized": "R U R'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 2,
+     "state": "block_222",
+     "pass": true
+    },
+    {
+     "line": 3,
+     "state": "block_223",
+     "pass": true
+    }
+   ],
+   "final_cube": "FFLUUUUUURRBRRBRRURRUFFUFFFDDRDDDDDDFFDLLLLLLLLBBBBBBB"
+  },
+  {
+   "name": "empty program",
+   "source": "",
+   "tokens": [],
+   "tree": "(Program)",
+   "diagnostics": [],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "only a comment",
+   "source": "// nothing here",
+   "tokens": [],
+   "tree": "(Program)",
+   "diagnostics": [],
+   "applies": [],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "example: 1. Start here: a quick tour",
+   "source": "// Welcome to Kubus. Lines starting with // are notes.\n// Click a line, then open \"Step by step\" to see what happens.\n\n// \"let\" gives a set of moves a name so we can reuse it.\nlet sexy = [R, U]                 // means R U R' U'\nlet sune = R U R' U R U2 R'       // a famous speedcubing algorithm\n\n// 1. sune' means \"sune backwards\", so these cancel out completely\napply sune sune'\nexpect solved                     // check: is the cube solved here?\n\n// 2. Doing \"sexy\" 6 times (24 moves) brings the cube back to solved\napply (sexy)6\nexpect solved\n\n// 3. A T-perm only swaps pieces in the top layer\nlet t_perm = R U R' U' R' F R2 U' R' U' R U R' F'\napply t_perm\nexpect oll                        // bottom two layers and top colour still done\nreset                             // back to a solved cube\n\n// 4. Scramble the cube. Press Play on the right to watch it.\napply F2 D' L2 U R2 D2 B2 U' F2 R' B D L' B' U2 R F' L U2 F\n",
+   "tokens": [
+    [
+     "let",
+     "let",
+     5,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy",
+     5,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     5,
+     10
+    ],
+    [
+     "LBRACK",
+     "[",
+     5,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     5,
+     13
+    ],
+    [
+     "COMMA",
+     ",",
+     5,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     5,
+     16
+    ],
+    [
+     "RBRACK",
+     "]",
+     5,
+     17
+    ],
+    [
+     "let",
+     "let",
+     6,
+     1
+    ],
+    [
+     "IDENT",
+     "sune",
+     6,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     6,
+     10
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     12
+    ],
+    [
+     "MOVE",
+     "U",
+     6,
+     14
+    ],
+    [
+     "MOVE",
+     "R'",
+     6,
+     16
+    ],
+    [
+     "MOVE",
+     "U",
+     6,
+     19
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     21
+    ],
+    [
+     "MOVE",
+     "U2",
+     6,
+     23
+    ],
+    [
+     "MOVE",
+     "R'",
+     6,
+     26
+    ],
+    [
+     "apply",
+     "apply",
+     9,
+     1
+    ],
+    [
+     "IDENT",
+     "sune",
+     9,
+     7
+    ],
+    [
+     "IDENT",
+     "sune",
+     9,
+     12
+    ],
+    [
+     "PRIME",
+     "'",
+     9,
+     16
+    ],
+    [
+     "expect",
+     "expect",
+     10,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     10,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     13,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     13,
+     7
+    ],
+    [
+     "IDENT",
+     "sexy",
+     13,
+     8
+    ],
+    [
+     "RPAREN",
+     ")",
+     13,
+     12
+    ],
+    [
+     "INT",
+     "6",
+     13,
+     13
+    ],
+    [
+     "expect",
+     "expect",
+     14,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     14,
+     8
+    ],
+    [
+     "let",
+     "let",
+     17,
+     1
+    ],
+    [
+     "IDENT",
+     "t_perm",
+     17,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     17,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     17,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     17,
+     16
+    ],
+    [
+     "MOVE",
+     "R'",
+     17,
+     18
+    ],
+    [
+     "MOVE",
+     "U'",
+     17,
+     21
+    ],
+    [
+     "MOVE",
+     "R'",
+     17,
+     24
+    ],
+    [
+     "MOVE",
+     "F",
+     17,
+     27
+    ],
+    [
+     "MOVE",
+     "R2",
+     17,
+     29
+    ],
+    [
+     "MOVE",
+     "U'",
+     17,
+     32
+    ],
+    [
+     "MOVE",
+     "R'",
+     17,
+     35
+    ],
+    [
+     "MOVE",
+     "U'",
+     17,
+     38
+    ],
+    [
+     "MOVE",
+     "R",
+     17,
+     41
+    ],
+    [
+     "MOVE",
+     "U",
+     17,
+     43
+    ],
+    [
+     "MOVE",
+     "R'",
+     17,
+     45
+    ],
+    [
+     "MOVE",
+     "F'",
+     17,
+     48
+    ],
+    [
+     "apply",
+     "apply",
+     18,
+     1
+    ],
+    [
+     "IDENT",
+     "t_perm",
+     18,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     19,
+     1
+    ],
+    [
+     "oll",
+     "oll",
+     19,
+     8
+    ],
+    [
+     "reset",
+     "reset",
+     20,
+     1
+    ],
+    [
+     "apply",
+     "apply",
+     23,
+     1
+    ],
+    [
+     "MOVE",
+     "F2",
+     23,
+     7
+    ],
+    [
+     "MOVE",
+     "D'",
+     23,
+     10
+    ],
+    [
+     "MOVE",
+     "L2",
+     23,
+     13
+    ],
+    [
+     "MOVE",
+     "U",
+     23,
+     16
+    ],
+    [
+     "MOVE",
+     "R2",
+     23,
+     18
+    ],
+    [
+     "MOVE",
+     "D2",
+     23,
+     21
+    ],
+    [
+     "MOVE",
+     "B2",
+     23,
+     24
+    ],
+    [
+     "MOVE",
+     "U'",
+     23,
+     27
+    ],
+    [
+     "MOVE",
+     "F2",
+     23,
+     30
+    ],
+    [
+     "MOVE",
+     "R'",
+     23,
+     33
+    ],
+    [
+     "MOVE",
+     "B",
+     23,
+     36
+    ],
+    [
+     "MOVE",
+     "D",
+     23,
+     38
+    ],
+    [
+     "MOVE",
+     "L'",
+     23,
+     40
+    ],
+    [
+     "MOVE",
+     "B'",
+     23,
+     43
+    ],
+    [
+     "MOVE",
+     "U2",
+     23,
+     46
+    ],
+    [
+     "MOVE",
+     "R",
+     23,
+     49
+    ],
+    [
+     "MOVE",
+     "F'",
+     23,
+     51
+    ],
+    [
+     "MOVE",
+     "L",
+     23,
+     54
+    ],
+    [
+     "MOVE",
+     "U2",
+     23,
+     56
+    ],
+    [
+     "MOVE",
+     "F",
+     23,
+     59
+    ]
+   ],
+   "tree": "(Program (Let sexy (Seq (Comm (Seq R) (Seq U)))) (Let sune (Seq R U R' U R U2 R')) (Apply (Seq (Ref sune) (Inverse (Ref sune)))) (Expect solved) (Apply (Seq (Repeat 6 (Group (Seq (Ref sexy)))))) (Expect solved) (Let t_perm (Seq R U R' U' R' F R2 U' R' U' R U R' F')) (Apply (Seq (Ref t_perm))) (Expect oll) (Reset) (Apply (Seq F2 D' L2 U R2 D2 B2 U' F2 R' B D L' B' U2 R F' L U2 F)))",
+   "diagnostics": [
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 9,
+     "col": 1,
+     "message": "All 14 moves cancel out, so this line does nothing."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 10,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 14,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 19,
+     "col": 1,
+     "message": "expect oll holds: first two layers solved and top face one colour."
+    }
+   ],
+   "applies": [
+    {
+     "line": 9,
+     "raw": "R U R' U R U2 R' R U2 R' U' R U' R'",
+     "optimized": ""
+    },
+    {
+     "line": 13,
+     "raw": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'",
+     "optimized": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'"
+    },
+    {
+     "line": 18,
+     "raw": "R U R' U' R' F R2 U' R' U' R U R' F'",
+     "optimized": "R U R' U' R' F R2 U' R' U' R U R' F'"
+    },
+    {
+     "line": 23,
+     "raw": "F2 D' L2 U R2 D2 B2 U' F2 R' B D L' B' U2 R F' L U2 F",
+     "optimized": "F2 D' L2 U R2 D2 B2 U' F2 R' B D L' B' U2 R F' L U2 F"
+    }
+   ],
+   "expects": [
+    {
+     "line": 10,
+     "state": "solved",
+     "pass": true
+    },
+    {
+     "line": 14,
+     "state": "solved",
+     "pass": true
+    },
+    {
+     "line": 19,
+     "state": "oll",
+     "pass": true
+    }
+   ],
+   "final_cube": "LRUUULBFDLBRRRDLLBFFFLFLBBUDURDDUDUFURDDLFRRRLDBBBBFFU"
+  },
+  {
+   "name": "example: 2. How the optimizer saves moves",
+   "source": "// Each line shows one thing the optimizer does.\n// Open the \"Moves\" tab to compare what you wrote with what runs.\napply R R R          // three quarter turns: R'\napply U U2           // U'\napply R L R'         // R and L turn the same axis, so R and R' still cancel: L\napply [R: U]         // conjugate [A: B] = A B A': R U R'\napply (R U R')'      // inverse: R U' R'\napply (R U)3 (U' R')3   // cancels completely\nreset\n",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     3,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     9
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     11
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "MOVE",
+     "U",
+     4,
+     7
+    ],
+    [
+     "MOVE",
+     "U2",
+     4,
+     9
+    ],
+    [
+     "apply",
+     "apply",
+     5,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     5,
+     7
+    ],
+    [
+     "MOVE",
+     "L",
+     5,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     5,
+     11
+    ],
+    [
+     "apply",
+     "apply",
+     6,
+     1
+    ],
+    [
+     "LBRACK",
+     "[",
+     6,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     8
+    ],
+    [
+     "COLON",
+     ":",
+     6,
+     9
+    ],
+    [
+     "MOVE",
+     "U",
+     6,
+     11
+    ],
+    [
+     "RBRACK",
+     "]",
+     6,
+     12
+    ],
+    [
+     "apply",
+     "apply",
+     7,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     7,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     7,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     7,
+     10
+    ],
+    [
+     "MOVE",
+     "R'",
+     7,
+     12
+    ],
+    [
+     "RPAREN",
+     ")",
+     7,
+     14
+    ],
+    [
+     "PRIME",
+     "'",
+     7,
+     15
+    ],
+    [
+     "apply",
+     "apply",
+     8,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     8,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     8,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     8,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     8,
+     11
+    ],
+    [
+     "INT",
+     "3",
+     8,
+     12
+    ],
+    [
+     "LPAREN",
+     "(",
+     8,
+     14
+    ],
+    [
+     "MOVE",
+     "U'",
+     8,
+     15
+    ],
+    [
+     "MOVE",
+     "R'",
+     8,
+     18
+    ],
+    [
+     "RPAREN",
+     ")",
+     8,
+     20
+    ],
+    [
+     "INT",
+     "3",
+     8,
+     21
+    ],
+    [
+     "reset",
+     "reset",
+     9,
+     1
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R R R)) (Apply (Seq U U2)) (Apply (Seq R L R')) (Apply (Seq (Conj (Seq R) (Seq U)))) (Apply (Seq (Inverse (Group (Seq R U R'))))) (Apply (Seq (Repeat 3 (Group (Seq R U))) (Repeat 3 (Group (Seq U' R'))))) (Reset))",
+   "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 3,
+     "col": 9,
+     "message": "R R R can be written as R'."
+    },
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 4,
+     "col": 9,
+     "message": "U U2 can be written as U'."
+    },
+    {
+     "severity": "info",
+     "stage": "optimizer",
+     "line": 8,
+     "col": 1,
+     "message": "All 12 moves cancel out, so this line does nothing."
+    }
+   ],
+   "applies": [
+    {
+     "line": 3,
+     "raw": "R R R",
+     "optimized": "R'"
+    },
+    {
+     "line": 4,
+     "raw": "U U2",
+     "optimized": "U'"
+    },
+    {
+     "line": 5,
+     "raw": "R L R'",
+     "optimized": "L"
+    },
+    {
+     "line": 6,
+     "raw": "R U R'",
+     "optimized": "R U R'"
+    },
+    {
+     "line": 7,
+     "raw": "R U' R'",
+     "optimized": "R U' R'"
+    },
+    {
+     "line": 8,
+     "raw": "R U R U R U U' R' U' R' U' R'",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  },
+  {
+   "name": "example: 3. Checking an algorithm (Sune)",
+   "source": "// Sune keeps the first two layers, so \"expect f2l\" holds.\n// It twists three top corners, so \"expect oll\" fails.\napply R U R' U R U2 R'\nexpect f2l\nexpect oll\n",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     3,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     7
+    ],
+    [
+     "MOVE",
+     "U",
+     3,
+     9
+    ],
+    [
+     "MOVE",
+     "R'",
+     3,
+     11
+    ],
+    [
+     "MOVE",
+     "U",
+     3,
+     14
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     16
+    ],
+    [
+     "MOVE",
+     "U2",
+     3,
+     18
+    ],
+    [
+     "MOVE",
+     "R'",
+     3,
+     21
+    ],
+    [
+     "expect",
+     "expect",
+     4,
+     1
+    ],
+    [
+     "f2l",
+     "f2l",
+     4,
+     8
+    ],
+    [
+     "expect",
+     "expect",
+     5,
+     1
+    ],
+    [
+     "oll",
+     "oll",
+     5,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq R U R' U R U2 R')) (Expect f2l) (Expect oll))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 4,
+     "col": 1,
+     "message": "expect f2l holds: first two layers solved."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 5,
+     "col": 1,
+     "message": "expect oll failed: 3 stickers are not where they should be (first two layers solved and top face one colour)."
+    }
+   ],
+   "applies": [
+    {
+     "line": 3,
+     "raw": "R U R' U R U2 R'",
+     "optimized": "R U R' U R U2 R'"
+    }
+   ],
+   "expects": [
+    {
+     "line": 4,
+     "state": "f2l",
+     "pass": true
+    },
+    {
+     "line": 5,
+     "state": "oll",
+     "pass": false
+    }
+   ],
+   "final_cube": "RUBUUUFUULLURRRRRRUFLFFFFFFDDDDDDDDDUBBLLLLLLRRFBBBBBB"
+  },
+  {
+   "name": "example: 4. The superflip: every edge flipped",
+   "source": "// The superflip flips every edge. It needs 20 moves, the most\n// any position on a 3x3 needs.\nlet superflip = U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2\napply superflip\napply superflip'\nexpect solved\napply superflip\n",
+   "tokens": [
+    [
+     "let",
+     "let",
+     3,
+     1
+    ],
+    [
+     "IDENT",
+     "superflip",
+     3,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     3,
+     15
+    ],
+    [
+     "MOVE",
+     "U",
+     3,
+     17
+    ],
+    [
+     "MOVE",
+     "R2",
+     3,
+     19
+    ],
+    [
+     "MOVE",
+     "F",
+     3,
+     22
+    ],
+    [
+     "MOVE",
+     "B",
+     3,
+     24
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     26
+    ],
+    [
+     "MOVE",
+     "B2",
+     3,
+     28
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     31
+    ],
+    [
+     "MOVE",
+     "U2",
+     3,
+     33
+    ],
+    [
+     "MOVE",
+     "L",
+     3,
+     36
+    ],
+    [
+     "MOVE",
+     "B2",
+     3,
+     38
+    ],
+    [
+     "MOVE",
+     "R",
+     3,
+     41
+    ],
+    [
+     "MOVE",
+     "U'",
+     3,
+     43
+    ],
+    [
+     "MOVE",
+     "D'",
+     3,
+     46
+    ],
+    [
+     "MOVE",
+     "R2",
+     3,
+     49
+    ],
+    [
+     "MOVE",
+     "F",
+     3,
+     52
+    ],
+    [
+     "MOVE",
+     "R'",
+     3,
+     54
+    ],
+    [
+     "MOVE",
+     "L",
+     3,
+     57
+    ],
+    [
+     "MOVE",
+     "B2",
+     3,
+     59
+    ],
+    [
+     "MOVE",
+     "U2",
+     3,
+     62
+    ],
+    [
+     "MOVE",
+     "F2",
+     3,
+     65
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "IDENT",
+     "superflip",
+     4,
+     7
+    ],
+    [
+     "apply",
+     "apply",
+     5,
+     1
+    ],
+    [
+     "IDENT",
+     "superflip",
+     5,
+     7
+    ],
+    [
+     "PRIME",
+     "'",
+     5,
+     16
+    ],
+    [
+     "expect",
+     "expect",
+     6,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     6,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     7,
+     1
+    ],
+    [
+     "IDENT",
+     "superflip",
+     7,
+     7
+    ]
+   ],
+   "tree": "(Program (Let superflip (Seq U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2)) (Apply (Seq (Ref superflip))) (Apply (Seq (Inverse (Ref superflip)))) (Expect solved) (Apply (Seq (Ref superflip))))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 6,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    }
+   ],
+   "applies": [
+    {
+     "line": 4,
+     "raw": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2",
+     "optimized": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"
+    },
+    {
+     "line": 5,
+     "raw": "F2 U2 B2 L' R F' R2 D U R' B2 L' U2 R' B2 R' B' F' R2 U'",
+     "optimized": "F2 U2 B2 L' R F' R2 D U R' B2 L' U2 R' B2 R' B' F' R2 U'"
+    },
+    {
+     "line": 7,
+     "raw": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2",
+     "optimized": "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"
+    }
+   ],
+   "expects": [
+    {
+     "line": 6,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "UFULURUBURURBRFRDRFUFLFRFDFDFDLDRDBDLULBLFLDLBUBLBRBDB"
+  },
+  {
+   "name": "example: 5. Mistakes the compiler catches",
+   "source": "// One mistake for each compiler stage\nlet sexy = [R, U\napply sexy\napply R Q U          // lexer: Q is not a move\napply sexyy          // checker: unknown name\napply (R U)0         // checker: repeats zero times\nexpect sovled        // parser: not a known state\n",
+   "tokens": [
+    [
+     "let",
+     "let",
+     2,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy",
+     2,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     2,
+     10
+    ],
+    [
+     "LBRACK",
+     "[",
+     2,
+     12
+    ],
+    [
+     "MOVE",
+     "R",
+     2,
+     13
+    ],
+    [
+     "COMMA",
+     ",",
+     2,
+     14
+    ],
+    [
+     "MOVE",
+     "U",
+     2,
+     16
+    ],
+    [
+     "apply",
+     "apply",
+     3,
+     1
+    ],
+    [
+     "IDENT",
+     "sexy",
+     3,
+     7
+    ],
+    [
+     "apply",
+     "apply",
+     4,
+     1
+    ],
+    [
+     "MOVE",
+     "R",
+     4,
+     7
+    ],
+    [
+     "BADMOVE",
+     "Q",
+     4,
+     9
+    ],
+    [
+     "MOVE",
+     "U",
+     4,
+     11
+    ],
+    [
+     "apply",
+     "apply",
+     5,
+     1
+    ],
+    [
+     "IDENT",
+     "sexyy",
+     5,
+     7
+    ],
+    [
+     "apply",
+     "apply",
+     6,
+     1
+    ],
+    [
+     "LPAREN",
+     "(",
+     6,
+     7
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     8
+    ],
+    [
+     "MOVE",
+     "U",
+     6,
+     10
+    ],
+    [
+     "RPAREN",
+     ")",
+     6,
+     11
+    ],
+    [
+     "INT",
+     "0",
+     6,
+     12
+    ],
+    [
+     "expect",
+     "expect",
+     7,
+     1
+    ],
+    [
+     "IDENT",
+     "sovled",
+     7,
+     8
+    ]
+   ],
+   "tree": "(Program (Let sexy broken) (Apply (Seq (Ref sexy))) (Apply (Seq R (Bad) U)) (Apply (Seq (Ref sexyy))) (Apply (Seq (Repeat 0 (Group (Seq R U))))))",
+   "diagnostics": [
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 3,
+     "col": 1,
+     "message": "Expected \"]\" to close the \"[\" on line 2, but found \"apply\"."
+    },
+    {
+     "severity": "error",
+     "stage": "lexer",
+     "line": 4,
+     "col": 9,
+     "message": "\"Q\" is not a move. Moves are U D L R F B, M E S, wide moves like Rw or r, and rotations x y z."
+    },
+    {
+     "severity": "error",
+     "stage": "checker",
+     "line": 5,
+     "col": 7,
+     "message": "Unknown name sexyy. Did you mean sexy?"
+    },
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 6,
+     "col": 12,
+     "message": "Repeating 0 times does nothing."
+    },
+    {
+     "severity": "error",
+     "stage": "parser",
+     "line": 7,
+     "col": 8,
+     "message": "Unknown state \"sovled\". Did you mean solved?"
+    }
+   ],
+   "applies": [
+    {
+     "line": 3,
+     "raw": "",
+     "optimized": ""
+    },
+    {
+     "line": 4,
+     "raw": "R U",
+     "optimized": "R U"
+    },
+    {
+     "line": 5,
+     "raw": "",
+     "optimized": ""
+    },
+    {
+     "line": 6,
+     "raw": "",
+     "optimized": ""
+    }
+   ],
+   "expects": [],
+   "final_cube": "FFFUUUUUUBBURRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLBBUBBU"
+  },
+  {
+   "name": "example: 6. A Roux solve, checked step by step",
+   "source": "// A competition scramble, solved with the Roux method in 37 turns.\n// Each step is a named recipe, and each expect proves that step worked.\napply D2 F2 U' B2 R2 U F2 D' L2 U2 F' L' D R' B' U2 F R2 D' F\n\nlet left_block = U B2 D2 B' D B' D2 L'         // a 1x2x3 block on the left\nlet right_block = U' M2 U' R r U' R U' R2      // the same on the right: only R, r, U, M\nlet top_corners = L' U R U' L U R' U2          // CMLL: the four top corners\nlet last_six_edges = M U M2 U M U2 M' U M U M' U2   // only M and U turns\n\napply left_block\nexpect first_block\napply right_block\nexpect two_blocks\napply top_corners\nexpect cmll\napply last_six_edges\nexpect solved\n",
+   "tokens": [
+    [
+     "apply",
+     "apply",
+     3,
+     1
+    ],
+    [
+     "MOVE",
+     "D2",
+     3,
+     7
+    ],
+    [
+     "MOVE",
+     "F2",
+     3,
+     10
+    ],
+    [
+     "MOVE",
+     "U'",
+     3,
+     13
+    ],
+    [
+     "MOVE",
+     "B2",
+     3,
+     16
+    ],
+    [
+     "MOVE",
+     "R2",
+     3,
+     19
+    ],
+    [
+     "MOVE",
+     "U",
+     3,
+     22
+    ],
+    [
+     "MOVE",
+     "F2",
+     3,
+     24
+    ],
+    [
+     "MOVE",
+     "D'",
+     3,
+     27
+    ],
+    [
+     "MOVE",
+     "L2",
+     3,
+     30
+    ],
+    [
+     "MOVE",
+     "U2",
+     3,
+     33
+    ],
+    [
+     "MOVE",
+     "F'",
+     3,
+     36
+    ],
+    [
+     "MOVE",
+     "L'",
+     3,
+     39
+    ],
+    [
+     "MOVE",
+     "D",
+     3,
+     42
+    ],
+    [
+     "MOVE",
+     "R'",
+     3,
+     44
+    ],
+    [
+     "MOVE",
+     "B'",
+     3,
+     47
+    ],
+    [
+     "MOVE",
+     "U2",
+     3,
+     50
+    ],
+    [
+     "MOVE",
+     "F",
+     3,
+     53
+    ],
+    [
+     "MOVE",
+     "R2",
+     3,
+     55
+    ],
+    [
+     "MOVE",
+     "D'",
+     3,
+     58
+    ],
+    [
+     "MOVE",
+     "F",
+     3,
+     61
+    ],
+    [
+     "let",
+     "let",
+     5,
+     1
+    ],
+    [
+     "IDENT",
+     "left_block",
+     5,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     5,
+     16
+    ],
+    [
+     "MOVE",
+     "U",
+     5,
+     18
+    ],
+    [
+     "MOVE",
+     "B2",
+     5,
+     20
+    ],
+    [
+     "MOVE",
+     "D2",
+     5,
+     23
+    ],
+    [
+     "MOVE",
+     "B'",
+     5,
+     26
+    ],
+    [
+     "MOVE",
+     "D",
+     5,
+     29
+    ],
+    [
+     "MOVE",
+     "B'",
+     5,
+     31
+    ],
+    [
+     "MOVE",
+     "D2",
+     5,
+     34
+    ],
+    [
+     "MOVE",
+     "L'",
+     5,
+     37
+    ],
+    [
+     "let",
+     "let",
+     6,
+     1
+    ],
+    [
+     "IDENT",
+     "right_block",
+     6,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     6,
+     17
+    ],
+    [
+     "MOVE",
+     "U'",
+     6,
+     19
+    ],
+    [
+     "MOVE",
+     "M2",
+     6,
+     22
+    ],
+    [
+     "MOVE",
+     "U'",
+     6,
+     25
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     28
+    ],
+    [
+     "MOVE",
+     "r",
+     6,
+     30
+    ],
+    [
+     "MOVE",
+     "U'",
+     6,
+     32
+    ],
+    [
+     "MOVE",
+     "R",
+     6,
+     35
+    ],
+    [
+     "MOVE",
+     "U'",
+     6,
+     37
+    ],
+    [
+     "MOVE",
+     "R2",
+     6,
+     40
+    ],
+    [
+     "let",
+     "let",
+     7,
+     1
+    ],
+    [
+     "IDENT",
+     "top_corners",
+     7,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     7,
+     17
+    ],
+    [
+     "MOVE",
+     "L'",
+     7,
+     19
+    ],
+    [
+     "MOVE",
+     "U",
+     7,
+     22
+    ],
+    [
+     "MOVE",
+     "R",
+     7,
+     24
+    ],
+    [
+     "MOVE",
+     "U'",
+     7,
+     26
+    ],
+    [
+     "MOVE",
+     "L",
+     7,
+     29
+    ],
+    [
+     "MOVE",
+     "U",
+     7,
+     31
+    ],
+    [
+     "MOVE",
+     "R'",
+     7,
+     33
+    ],
+    [
+     "MOVE",
+     "U2",
+     7,
+     36
+    ],
+    [
+     "let",
+     "let",
+     8,
+     1
+    ],
+    [
+     "IDENT",
+     "last_six_edges",
+     8,
+     5
+    ],
+    [
+     "ASSIGN",
+     "=",
+     8,
+     20
+    ],
+    [
+     "MOVE",
+     "M",
+     8,
+     22
+    ],
+    [
+     "MOVE",
+     "U",
+     8,
+     24
+    ],
+    [
+     "MOVE",
+     "M2",
+     8,
+     26
+    ],
+    [
+     "MOVE",
+     "U",
+     8,
+     29
+    ],
+    [
+     "MOVE",
+     "M",
+     8,
+     31
+    ],
+    [
+     "MOVE",
+     "U2",
+     8,
+     33
+    ],
+    [
+     "MOVE",
+     "M'",
+     8,
+     36
+    ],
+    [
+     "MOVE",
+     "U",
+     8,
+     39
+    ],
+    [
+     "MOVE",
+     "M",
+     8,
+     41
+    ],
+    [
+     "MOVE",
+     "U",
+     8,
+     43
+    ],
+    [
+     "MOVE",
+     "M'",
+     8,
+     45
+    ],
+    [
+     "MOVE",
+     "U2",
+     8,
+     48
+    ],
+    [
+     "apply",
+     "apply",
+     10,
+     1
+    ],
+    [
+     "IDENT",
+     "left_block",
+     10,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     11,
+     1
+    ],
+    [
+     "first_block",
+     "first_block",
+     11,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     12,
+     1
+    ],
+    [
+     "IDENT",
+     "right_block",
+     12,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     13,
+     1
+    ],
+    [
+     "two_blocks",
+     "two_blocks",
+     13,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     14,
+     1
+    ],
+    [
+     "IDENT",
+     "top_corners",
+     14,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     15,
+     1
+    ],
+    [
+     "cmll",
+     "cmll",
+     15,
+     8
+    ],
+    [
+     "apply",
+     "apply",
+     16,
+     1
+    ],
+    [
+     "IDENT",
+     "last_six_edges",
+     16,
+     7
+    ],
+    [
+     "expect",
+     "expect",
+     17,
+     1
+    ],
+    [
+     "solved",
+     "solved",
+     17,
+     8
+    ]
+   ],
+   "tree": "(Program (Apply (Seq D2 F2 U' B2 R2 U F2 D' L2 U2 F' L' D R' B' U2 F R2 D' F)) (Let left_block (Seq U B2 D2 B' D B' D2 L')) (Let right_block (Seq U' M2 U' R r U' R U' R2)) (Let top_corners (Seq L' U R U' L U R' U2)) (Let last_six_edges (Seq M U M2 U M U2 M' U M U M' U2)) (Apply (Seq (Ref left_block))) (Expect first_block) (Apply (Seq (Ref right_block))) (Expect two_blocks) (Apply (Seq (Ref top_corners))) (Expect cmll) (Apply (Seq (Ref last_six_edges))) (Expect solved))",
+   "diagnostics": [
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 11,
+     "col": 1,
+     "message": "expect first_block holds: the left 1×2×3 block is built."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 13,
+     "col": 1,
+     "message": "expect two_blocks holds: both 1×2×3 side blocks are built."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 15,
+     "col": 1,
+     "message": "expect cmll holds: both side blocks and the four top corners are solved."
+    },
+    {
+     "severity": "pass",
+     "stage": "checker",
+     "line": 17,
+     "col": 1,
+     "message": "expect solved holds: solved."
+    }
+   ],
+   "applies": [
+    {
+     "line": 3,
+     "raw": "D2 F2 U' B2 R2 U F2 D' L2 U2 F' L' D R' B' U2 F R2 D' F",
+     "optimized": "D2 F2 U' B2 R2 U F2 D' L2 U2 F' L' D R' B' U2 F R2 D' F"
+    },
+    {
+     "line": 10,
+     "raw": "U B2 D2 B' D B' D2 L'",
+     "optimized": "U B2 D2 B' D B' D2 L'"
+    },
+    {
+     "line": 12,
+     "raw": "U' M2 U' R r U' R U' R2",
+     "optimized": "U' M2 U' R r U' R U' R2"
+    },
+    {
+     "line": 14,
+     "raw": "L' U R U' L U R' U2",
+     "optimized": "L' U R U' L U R' U2"
+    },
+    {
+     "line": 16,
+     "raw": "M U M2 U M U2 M' U M U M' U2",
+     "optimized": "M U M2 U M U2 M' U M U M' U2"
+    }
+   ],
+   "expects": [
+    {
+     "line": 11,
+     "state": "first_block",
+     "pass": true
+    },
+    {
+     "line": 13,
+     "state": "two_blocks",
+     "pass": true
+    },
+    {
+     "line": 15,
+     "state": "cmll",
+     "pass": true
+    },
+    {
+     "line": 17,
+     "state": "solved",
+     "pass": true
+    }
+   ],
+   "final_cube": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  }
+ ],
+ "alg_check": {
+  "input": "// name | class | algorithm     (class: PLL, OLL, ZBLL, COLL or ID)\n// The full sets (2,702 algorithms) are in the data folder: paste one in here.\n// Edit freely. One of these has a typo on purpose.\nT     | PLL | R U R' U' R' F R2 U' R' U' R U R' F'\nJb    | PLL | R U R' F' R U R' U' R' F R2 U' R'\nJa    | PLL | L' U' L F L' U' L U L F' L2 U L\nRa    | PLL | R U' R' U' R U R D R' U' R D' R' U2 R'\nRb    | PLL | R2 F R U R U' R' F' R U2 R' U2 R\nAa    | PLL | x R' U R' D2 R U' R' D2 R2 x'\nAb    | PLL | x R2 D2 R U R' D2 R U' R x'\nUa    | PLL | M2 U M U2 M' U M2\nUb    | PLL | M2 U' M U2 M' U' M2\nH     | PLL | M2 U M2 U2 M2 U M2\nZ     | PLL | M' U M2 U M2 U M' U2 M2\nY     | PLL | F R U' R' U' R U R' F' R U R' U' R' F R F'\nF     | PLL | R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R\nV     | PLL | R' U R' U' y R' F' R2 U' R' U R' F R F\nE     | PLL | x' L' U L D' L' U' L D L' U' L D' L' U L D x\nNa    | PLL | R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'\nNb    | PLL | R' U R U' R' F' U' F R U R' F R' F' R U' R\nGb    | PLL | R' U' R U D' R2 U R' U R U' R U' R2 D\nSune  | OLL | R U R' U R U2 R'\nAnti  | OLL | R U2 R' U' R U' R'\nT-OLL | OLL | R U R' U' R' F R F'\nJb-x  | PLL | R U R' F' R U R' U' R' F R2 U' R U'\nSexy6 | ID  | (R U R' U')6\n\nE no final x | PLL | U x' L' U L D' L' U' L D L' U' L D' L' U L D\nT as OLL | OLL | R U R' U' R' F R2 U' R' U' R U R' F'\nT-OLL as COLL | COLL | R U R' U' R' F R F'\nSune as ZBLL | ZBLL | R U R' U R U2 R'\nSpin | ID | x y z\nBig | ID | [[((R U)500)50, U], R]\nOdd | XYZ | R U\nMissing parts | PLL",
+  "results": [
+   {
+    "line": 4,
+    "name": "T",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 14,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 5,
+    "name": "Jb",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 13,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 6,
+    "name": "Ja",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 13,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 7,
+    "name": "Ra",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 15,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 8,
+    "name": "Rb",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 13,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 9,
+    "name": "Aa",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 9,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 10,
+    "name": "Ab",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 9,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 11,
+    "name": "Ua",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 11,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 12,
+    "name": "Ub",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 11,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 13,
+    "name": "H",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 11,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 14,
+    "name": "Z",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 14,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 15,
+    "name": "Y",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 17,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 16,
+    "name": "F",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 18,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 17,
+    "name": "V",
+    "class": "PLL",
+    "ok": true,
+    "turned": "y'",
+    "htm": 14,
+    "reason": "Keeps the first two layers and the top colour. Note: it ends with the whole cube turned, so add y' at the end to hold it the usual way."
+   },
+   {
+    "line": 18,
+    "name": "E",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 16,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 19,
+    "name": "Na",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 21,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 20,
+    "name": "Nb",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 17,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 21,
+    "name": "Gb",
+    "class": "PLL",
+    "ok": true,
+    "turned": "",
+    "htm": 15,
+    "reason": "Keeps the first two layers and the top colour."
+   },
+   {
+    "line": 22,
+    "name": "Sune",
+    "class": "OLL",
+    "ok": true,
+    "turned": "",
+    "htm": 7,
+    "reason": "Keeps the first two layers and changes the top."
+   },
+   {
+    "line": 23,
+    "name": "Anti",
+    "class": "OLL",
+    "ok": true,
+    "turned": "",
+    "htm": 7,
+    "reason": "Keeps the first two layers and changes the top."
+   },
+   {
+    "line": 24,
+    "name": "T-OLL",
+    "class": "OLL",
+    "ok": true,
+    "turned": "",
+    "htm": 8,
+    "reason": "Keeps the first two layers and changes the top."
+   },
+   {
+    "line": 25,
+    "name": "Jb-x",
+    "class": "PLL",
+    "ok": false,
+    "turned": "",
+    "htm": 14,
+    "reason": "Breaks the first two layers: 9 stickers out of place."
+   },
+   {
+    "line": 26,
+    "name": "Sexy6",
+    "class": "ID",
+    "ok": true,
+    "turned": "",
+    "htm": 24,
+    "reason": "Returns to solved."
+   },
+   {
+    "line": 28,
+    "name": "E no final x",
+    "class": "PLL",
+    "ok": true,
+    "turned": "x",
+    "htm": 17,
+    "reason": "Keeps the first two layers and the top colour. Note: it ends with the whole cube turned, so add x at the end to hold it the usual way."
+   },
+   {
+    "line": 29,
+    "name": "T as OLL",
+    "class": "OLL",
+    "ok": false,
+    "turned": "",
+    "htm": 14,
+    "reason": "Keeps the top colour, so it is a PLL, not an OLL."
+   },
+   {
+    "line": 30,
+    "name": "T-OLL as COLL",
+    "class": "COLL",
+    "ok": false,
+    "turned": "",
+    "htm": 8,
+    "reason": "Flips 2 edges, but a COLL algorithm must keep every edge oriented."
+   },
+   {
+    "line": 31,
+    "name": "Sune as ZBLL",
+    "class": "ZBLL",
+    "ok": true,
+    "turned": "",
+    "htm": 7,
+    "reason": "Keeps the first two layers and every edge oriented."
+   },
+   {
+    "line": 32,
+    "name": "Spin",
+    "class": "ID",
+    "ok": true,
+    "turned": "x2 y",
+    "htm": 0,
+    "reason": "Returns to solved. Note: it ends with the whole cube turned, so add x2 y at the end to hold it the usual way."
+   },
+   {
+    "line": 33,
+    "name": "Big",
+    "class": "ID",
+    "ok": false,
+    "turned": "",
+    "htm": null,
+    "reason": "This algorithm would expand to more than 100,000 moves."
+   },
+   {
+    "line": 34,
+    "name": "Odd",
+    "class": "XYZ",
+    "ok": false,
+    "turned": "",
+    "htm": 2,
+    "reason": "Unknown class \"XYZ\". Use PLL, OLL, ZBLL, COLL or ID."
+   },
+   {
+    "line": 35,
+    "name": "Missing parts | PLL",
+    "class": "",
+    "ok": false,
+    "turned": "",
+    "htm": null,
+    "reason": "Write each line as: name | PLL, OLL, ZBLL, COLL or ID | moves"
+   }
+  ]
+ }
+}

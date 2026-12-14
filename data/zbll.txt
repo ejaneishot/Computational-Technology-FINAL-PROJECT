@@ -1,0 +1,2204 @@
+// ZBLL algorithms: 2198 algorithms for 472 cases.
+// Source: SpeedCubeDB (https://speedcubedb.com), as collected in the npm package
+// @moishy/algsets v0.3.5 (MIT licence). Imported with tools/import_algsets.py.
+// Format: name | class | algorithm. The name is the case, then # and the variant number.
+// Check them with: node tools/evaluate.js, or paste into the Check algorithms tab.
+
+ZBLL T 1 #1 | ZBLL | L' U L U2' R' L' U L U R U R' U R
+ZBLL T 1 #2 | ZBLL | U' R' U R U2 R' L' U R U L U r' F r
+ZBLL T 1 #3 | ZBLL | U' S R B' U' R2 U B U' R2 U R' S'
+ZBLL T 1 #4 | ZBLL | U L' U R' U' L R U2 R' U R U R' U R
+ZBLL T 1 #5 | ZBLL | R' F' R U2 R U2 R' F R' U' R2 U' R2 U2 R
+ZBLL T 2 #1 | ZBLL | L' U R' U' L U' R' U2' R' U R' U' R U2' R2'
+ZBLL T 2 #2 | ZBLL | U2 F' R U2 R' U2 R' F U2 R U R U' R2 U2 R
+ZBLL T 2 #3 | ZBLL | U M U M' F' L F L' U' L' U l U' M'
+ZBLL T 2 #4 | ZBLL | U R' D U R' U2 R U' R' U' R D' R U R' U2 R
+ZBLL T 2 #5 | ZBLL | U2 F R U2 R' F' S R' F R S' U2 R' F' R
+ZBLL T 3 #1 | ZBLL | R' U' R U R' F2' R U2' R' U2' R' F2' R2'
+ZBLL T 3 #2 | ZBLL | U' R2 D' r U2 r' R U R' D R U R
+ZBLL T 3 #3 | ZBLL | U' r U2 r' U2 r' F2 r F2 L' U L U' L' U2 L
+ZBLL T 3 #4 | ZBLL | U' R2 D' r U2 M U R' D R U R
+ZBLL T 3 #5 | ZBLL | U' R' U' R U R' F2 R U2 R' U2 R' F2 R2
+ZBLL T 4 #1 | ZBLL | R' D R' U R D' R' U R2' U' R2' U' R2'
+ZBLL T 4 #2 | ZBLL | R' D R' U R D' R' U R2 U' R2 U' R2
+ZBLL T 4 #3 | ZBLL | U R U R' U R' D' r U2 r' D R2 U' R' U R U' R'
+ZBLL T 4 #4 | ZBLL | U S' R' U' R f R' F' U R U R U' R'
+ZBLL T 4 #5 | ZBLL | R D' R2 U R U' R' U R U R' U' R2 D R'
+ZBLL T 5 #1 | ZBLL | R U L' U R' U' L U' R U R' U2' R U2' R'
+ZBLL T 5 #2 | ZBLL | U R U R' U R U' R' U R U' R' U R2 D R' U2 R D' R2
+ZBLL T 5 #3 | ZBLL | F R' F' R U R U' R' F U R U' R' U R U' R' F'
+ZBLL T 5 #4 | ZBLL | U' R U r' F R' F' r U' R U R' U2 R U2 R'
+ZBLL T 5 #5 | ZBLL | U' R U L' U R' U' L U' R U R' U2 R U2 R'
+ZBLL T 6 #1 | ZBLL | F' r U R' U' L' U l
+ZBLL T 6 #2 | ZBLL | U2 F' r U R' U' r' F R
+ZBLL T 6 #3 | ZBLL | U' R2 D' R U' R' D R U R
+ZBLL T 6 #4 | ZBLL | x' U' R U L' U' R' U r
+ZBLL T 6 #5 | ZBLL | r U R U' L' U R' U' x'
+ZBLL T 7 #1 | ZBLL | R' U' R F U' R' U' R U F' R' U2' R
+ZBLL T 7 #2 | ZBLL | U R' U' R U2 R' F' R U R' U' R' F R2 U R' U2 R
+ZBLL T 7 #3 | ZBLL | U R' U' R F U' R' U' R U F' R' U2 R
+ZBLL T 7 #4 | ZBLL | U2 R U2 R' U2 D R' U R' U' R' U R2 D'
+ZBLL T 7 #5 | ZBLL | U2 D' R U2 R' U2 D R' U R' U' R' U R2
+ZBLL T 8 #1 | ZBLL | L' R' U R U' L R' U' R U' R' U R
+ZBLL T 8 #2 | ZBLL | U' R' F R U R U' R' F' U R U R' U R U' R'
+ZBLL T 8 #3 | ZBLL | U R' L' U R U' L R' U' R U' R' U R
+ZBLL T 8 #4 | ZBLL | U R' F R U R' U' F' U R F' U' L' U L F
+ZBLL T 8 #5 | ZBLL | U R' L' U R U' R' L U' R U' R' U R
+ZBLL T 9 #1 | ZBLL | F R U' R' U' R U2' R' U' F'
+ZBLL T 9 #2 | ZBLL | U' F R U' R' U' R U2 R' U' F'
+ZBLL T 9 #3 | ZBLL | U L' U' L F U R U2 R' U' F'
+ZBLL T 9 #4 | ZBLL | U' R' U' R F U' R' U2 R U F'
+ZBLL T 10 #1 | ZBLL | F' R U2' R' U2' R' F R U R U' R'
+ZBLL T 10 #2 | ZBLL | U2 F' R U2 R' U2 R' F R U R U' R'
+ZBLL T 10 #3 | ZBLL | U2 F' L' U' L U L F L' U2 L' U2 L
+ZBLL T 10 #4 | ZBLL | U2 R U2 R' U' R U R D R' U' R D' R' U' R'
+ZBLL T 11 #1 | ZBLL | R' U' R U' R' U R U L U' R' U M x
+ZBLL T 11 #2 | ZBLL | U R U R' U R' D' R U2 R' D R2 U' R' U R U' R'
+ZBLL T 11 #3 | ZBLL | U R' U' R U' R' U R F R' U R U' F'
+ZBLL T 11 #4 | ZBLL | U R' U' R U' R' U R U L U' R' U M x
+ZBLL T 11 #5 | ZBLL | U' L' U' L U' L' U L U R U' L' U M' x'
+ZBLL T 12 #1 | ZBLL | R' U' R' D' R U2' R' D R U R U' R' U' R
+ZBLL T 12 #2 | ZBLL | R' U' R' D' R U2 R' D R U R U' R' U' R
+ZBLL T 12 #3 | ZBLL | U2 F B' R2 U R2 U' R2 F' U' B
+ZBLL T 12 #4 | ZBLL | U2 S' R U2 R' S U2 F' U' F
+ZBLL T 12 #5 | ZBLL | S U2 R U2 R' U2 f' U' F
+ZBLL T 13 #1 | ZBLL | R U R' U' R B2' R' U2' R U2' R B2' R2'
+ZBLL T 13 #2 | ZBLL | R2 D' R U2 R' D R2 U R2 F' R U R U' R' F R
+ZBLL T 13 #3 | ZBLL | U2 R2 D r' U2 r R' U' R D' R' U' R'
+ZBLL T 13 #4 | ZBLL | R2 U R' U' R' U R' D U' R' U R D'
+ZBLL T 13 #5 | ZBLL | R' F2 R U2 R U2 R' F2 R U' R' U R U2 R'
+ZBLL T 14 #1 | ZBLL | R D' R U2' R2' U R2' U R2' U' R D R'
+ZBLL T 14 #2 | ZBLL | U R U' R' U R U' R' U' R U R2 D' R U' R' D R
+ZBLL T 14 #3 | ZBLL | S' R U R' F' U f U' R' U' R' U R
+ZBLL T 14 #4 | ZBLL | U R' D R2 U' R' U R U' R' U' R U R2 D' R
+ZBLL T 14 #5 | ZBLL | U' R' D' R U2 R' D R2 U' R' U R U' R' U' R U R'
+ZBLL T 15 #1 | ZBLL | L U' R U R' L' U2' R U' R' U' R U' R'
+ZBLL T 15 #2 | ZBLL | L U' R U R' L' U2 R U' R' U' R U' R'
+ZBLL T 15 #3 | ZBLL | R' U2 R F U' R' U2 R U F' U' R' U R
+ZBLL T 15 #4 | ZBLL | U R2 U R U R D' R U' R' D U' R' U2 R'
+ZBLL T 15 #5 | ZBLL | U R U R' U' R U R2 D' R U R' D R2 U R' U' R U R' U' R U' R'
+ZBLL T 16 #1 | ZBLL | R' U2' R2' U R' U' R' U2' F R U R U' R' F'
+ZBLL T 16 #2 | ZBLL | R' U2 R2 U R' U' R' U2 F R U R U' R' F'
+ZBLL T 16 #3 | ZBLL | R' U' R' D' R U' R' U' D R' U' R2 U R U R2
+ZBLL T 16 #4 | ZBLL | L U' R U L' U R U2 R U' R U R' U2 R2
+ZBLL T 16 #5 | ZBLL | U2 M U' M' F R' F' R U R U' r' U M'
+ZBLL T 17 #1 | ZBLL | F R' F' r U R U' r'
+ZBLL T 17 #2 | ZBLL | U F R' F' r U R U' r'
+ZBLL T 17 #3 | ZBLL | x' R U' R' D R U R' D' x
+ZBLL T 17 #4 | ZBLL | U2 R2 D R' U R D' R' U' R'
+ZBLL T 17 #5 | ZBLL | U2 x' U' R' D' R U R' D R x
+ZBLL T 18 #1 | ZBLL | R' U' L U' R U L' U R' U' R U2' R' U2' R
+ZBLL T 18 #2 | ZBLL | R' U' R U' R' U R U' R' U R U' R2 D' R U2 R' D R2
+ZBLL T 18 #3 | ZBLL | R' U2 R U R' U' F' R U R' U' R' F R2 U R' U R
+ZBLL T 18 #4 | ZBLL | R' F R U R' U' F' R' F R F' R' F R F' U R
+ZBLL T 18 #5 | ZBLL | U S R F R2 F' R U2 S U' R2 S2 U' R2
+ZBLL T 19 #1 | ZBLL | R U R' B' U R U R' U' B R U2' R'
+ZBLL T 19 #2 | ZBLL | U' R' U2 R U2 D' R U' R U R U' R2 D
+ZBLL T 19 #3 | ZBLL | R U R' U R U R' U' R U R D R' U2 R D' R' U' R'
+ZBLL T 19 #4 | ZBLL | U2 x' r U r' D' F r U r' F' D r U2 L'
+ZBLL T 19 #5 | ZBLL | R U R' B' U R U R' U' f D R2 D' z'
+ZBLL T 20 #1 | ZBLL | L R U' R' U L' R U R' U R U' R'
+ZBLL T 20 #2 | ZBLL | R U R' F' U' F U R U2 R' f R U R' U' f'
+ZBLL T 20 #3 | ZBLL | R F U' R' U R U R' U R U' F' R'
+ZBLL T 20 #4 | ZBLL | L R U' R' U R L' U R' U R U' R'
+ZBLL T 21 #1 | ZBLL | F R U R' U' R' F' R U2' R U2' R'
+ZBLL T 21 #2 | ZBLL | U F R U R' U' R' F' R U2 R U2 R'
+ZBLL T 21 #3 | ZBLL | U' x' M' U L' U2 R U2 L U' L' U' R' U R
+ZBLL T 21 #4 | ZBLL | U F R' F' r U2 R' U' R2 U' r' U R' U R
+ZBLL T 21 #5 | ZBLL | R U' R' U2 R U' R' F' U F U2 F' U F
+ZBLL T 22 #1 | ZBLL | F' L' U L U L' U2' L U F
+ZBLL T 22 #2 | ZBLL | U' R' F' R U R' U' R' F R U' R U R' U R
+ZBLL T 22 #3 | ZBLL | U2 R U R' F' U' r' F2 r U F
+ZBLL T 22 #4 | ZBLL | U2 R U R' U' R' F R F' l' U2 L U L' U l
+ZBLL T 22 #5 | ZBLL | F' r' F r U r' F2 r U F
+ZBLL T 23 #1 | ZBLL | R U R D R' U2' R D' R' U' R' U R U R'
+ZBLL T 23 #2 | ZBLL | U R U R D R' U2 R D' R' U' R' U R U R'
+ZBLL T 23 #3 | ZBLL | U S U2 R' U2 R U2 F R f'
+ZBLL T 23 #4 | ZBLL | U' U M' U2 y R' U2 R U2 F l U' z'
+ZBLL T 23 #5 | ZBLL | U' S' R' U2 R S U2 f R f'
+ZBLL T 24 #1 | ZBLL | R U R' U R U' R' U' L' U R U' L R'
+ZBLL T 24 #2 | ZBLL | R U R' U R U' R' U' L' U R U' R' L
+ZBLL T 24 #3 | ZBLL | U R U' R' U' R' D' r U2 r' D R U' R U R'
+ZBLL T 24 #4 | ZBLL | R U R' U R U' R' U' r' F R F' M'
+ZBLL T 24 #5 | ZBLL | R' U' R U' R D R' U2 R D' R2 U R U' R' U R
+ZBLL T 25 #1 | ZBLL | L' U R' U' R L U2' R' U' R
+ZBLL T 25 #2 | ZBLL | R' U R U2 L' R' U R U' L
+ZBLL T 25 #3 | ZBLL | R' U' R' U' R U R' F' R U R' U' R' F R'
+ZBLL T 25 #4 | ZBLL | R' U R U2 r' R' F R F' r
+ZBLL T 25 #5 | ZBLL | U2 L' U R' U' L R U2 R' U' R
+ZBLL T 26 #1 | ZBLL | R U R' U R U2' R D R' U R D' R' U' R'
+ZBLL T 26 #2 | ZBLL | U R U R2 F R F' R U' R' F' U F
+ZBLL T 26 #3 | ZBLL | U' R U R D R' U' R D' R' U2 R' U' R U' R'
+ZBLL T 26 #4 | ZBLL | L' U2 L U L' U L U' L' U R U' L U R'
+ZBLL T 26 #5 | ZBLL | R U R' U R U2 R D R' U R D' R' U' R'
+ZBLL T 27 #1 | ZBLL | L U' R U R' L' U2' R U R'
+ZBLL T 27 #2 | ZBLL | U2 R U' R' U2 L R U' R' U L'
+ZBLL T 27 #3 | ZBLL | U2 R' F R U R' U' R' F' R2 U' R' U2 R
+ZBLL T 27 #4 | ZBLL | r U R2 F R F' R U2 r' U r U r'
+ZBLL T 27 #5 | ZBLL | R' U2 R U R2 F R U R U' R' F' R
+ZBLL T 28 #1 | ZBLL | R' U' R U' R' U2' R' D' R U' R' D R U R
+ZBLL T 28 #2 | ZBLL | U' R' U' R' D' R U R' D R U2 R U R' U R
+ZBLL T 28 #3 | ZBLL | R U2 R' U' R' F R2 U' R' U' R U R' F' R U' R'
+ZBLL T 28 #4 | ZBLL | U R' F R' F' R2 U' R' U R f R' f'
+ZBLL T 28 #5 | ZBLL | U f R f' R' U' R U R2 F R F' R
+ZBLL T 29 #1 | ZBLL | R' U2' R U R' U R F U R U2' R' U R U R' F'
+ZBLL T 29 #2 | ZBLL | R' U2 R U R' U R F U R U2 R' U R U R' F'
+ZBLL T 29 #3 | ZBLL | r' U2 R U R2 F2 R F R' F2 R U r
+ZBLL T 29 #4 | ZBLL | U2 F R U R' U' R' F' R U' R' D' R U' R' D R U' R U' R'
+ZBLL T 29 #5 | ZBLL | U2 L F R U2 R' U R U2 R2 F R F2 L'
+ZBLL T 30 #1 | ZBLL | F R U' R' U' R U2' R' U' F' R' U' R U' R' U2' R
+ZBLL T 30 #2 | ZBLL | F R U' R' U' R U2 R' U' F' R' U' R U' R' U2 R
+ZBLL T 30 #3 | ZBLL | U' R U R' U R' D' R U R' D R U R' F R U R U' R' F'
+ZBLL T 30 #4 | ZBLL | r' U' R' F2 R F' R' F2 R2 U' R' U2 r
+ZBLL T 30 #5 | ZBLL | r' U' l' U2 R U' R' U2 l R U' R' U2 r
+ZBLL T 31 #1 | ZBLL | F' r2' U2' R' F' R U2' r' U r'
+ZBLL T 31 #2 | ZBLL | U2 r U' r U2 R' F R U2 r2 F
+ZBLL T 31 #3 | ZBLL | R' U R U2 R' U' F' R U R' U R U2 R' F R
+ZBLL T 31 #4 | ZBLL | U2 F' r2 U2 R' F' R U2 r' U r'
+ZBLL T 32 #1 | ZBLL | R' U' R U R U R2' F' R U R U' R' F R U' R2' U R
+ZBLL T 32 #2 | ZBLL | U2 R' U' R2 U R' F' R U R' U' R' F R2 U' R' U' R' U R
+ZBLL T 32 #3 | ZBLL | U' r U R' U' r' F R F' U R U R' U' R' F R2 U' R' U' R U R' F'
+ZBLL T 32 #4 | ZBLL | U2 F R U' R' S U' R U f' U R2 F R F' R
+ZBLL T 32 #5 | ZBLL | R U R' U' R' U L' U2 R U' R' U2 L R2 U' R'
+ZBLL T 33 #1 | ZBLL | R U R' D U R2' U2' R2' U R2' U R2' D' R U' R'
+ZBLL T 33 #2 | ZBLL | U2 R' D' R U R' D R U R U' R' U R U' R' U' R U R'
+ZBLL T 33 #3 | ZBLL | F U' R' U2 R U F' R' U' R U R' U R
+ZBLL T 33 #4 | ZBLL | R U2 R' F' R U R' U' R' F R U2 R U' R' U' R U R'
+ZBLL T 33 #5 | ZBLL | U' R U2 L' U2 L U2 R' U' L' U' L U L' U L
+ZBLL T 34 #1 | ZBLL | L' U2' R U2' R' U2' L U R U R' U' R U' R'
+ZBLL T 34 #2 | ZBLL | U L' U2 R U2 R' U2 L U R U R' U' R U' R'
+ZBLL T 34 #3 | ZBLL | R D R' U' R D' R' U' R' U R U' R' U R U R' U' R
+ZBLL T 34 #4 | ZBLL | U2 F' U' L' U2 L U F R U R' U' R U' R'
+ZBLL T 34 #5 | ZBLL | F' U L U2 L' U' F L U L' U' L U' L'
+ZBLL T 35 #1 | ZBLL | R' U' R U' R' U R F U' R' U2' R U F'
+ZBLL T 35 #2 | ZBLL | R U' R' U R U R' U' R U R' U' R' D' R U' R' D R
+ZBLL T 35 #3 | ZBLL | U2 R' U' R U' R' U R F U' R' U2 R U F'
+ZBLL T 35 #4 | ZBLL | U2 R' U' R U' R' U R U L U2 R' U2 R U2 L'
+ZBLL T 36 #1 | ZBLL | R U R' U R U' R' U' L' U2' R U2' R' U2' L
+ZBLL T 36 #2 | ZBLL | R U R' U R U' R' U' L' U2 R U2 R' U2 L
+ZBLL T 36 #3 | ZBLL | R U R' U R U' R' F' U' L' U2 L U F
+ZBLL T 36 #4 | ZBLL | R U R' U R U' R' U' R' F2 R F2 L' U2 L
+ZBLL T 36 #5 | ZBLL | U2 R' U R U' R' U' R U R' U' R U R D R' U R D' R'
+ZBLL T 37 #1 | ZBLL | R U R' U' L' U2' R U R' U2' L R U' R'
+ZBLL T 37 #2 | ZBLL | U2 R U R' U R U R' U2 R U' R2 D' R U' R' D R
+ZBLL T 37 #3 | ZBLL | U2 R U R' U' L' U2 R U R' U2 L R U' R'
+ZBLL T 37 #4 | ZBLL | L U L' F' U L U L' U' F U' L U' L'
+ZBLL T 37 #5 | ZBLL | U2 F U R U' R' S' R U' R' S U R U2 R' U' F'
+ZBLL T 38 #1 | ZBLL | R U2' R' U' R U' R D' R U2' R' D R U2' R
+ZBLL T 38 #2 | ZBLL | R U R' U R U' R' U2 R' D' R U2 R' D R2 U' R'
+ZBLL T 38 #3 | ZBLL | U' R U2 R' U' R U' R D' R U2 R' D R U2 R
+ZBLL T 38 #4 | ZBLL | U f R' f' R' f' R U R' S U' R' F R2
+ZBLL T 38 #5 | ZBLL | R U R' U R U2 R' U' R2 D R' U2 R D' R' U2 R'
+ZBLL T 39 #1 | ZBLL | R' U' R F U' R' U' R U F' U R' U R
+ZBLL T 39 #2 | ZBLL | R' U' R U2 R' F' R U R' U' R' F R2 U2 R' U R
+ZBLL T 39 #3 | ZBLL | R' U' R U' R' U' R U2 R' U R2 D R' U R D' R'
+ZBLL T 39 #4 | ZBLL | R' U' R U L U2 R' U' L' U' L R U2 L'
+ZBLL T 40 #1 | ZBLL | R' U2' R U R' U R' D R' U2' R D' R' U2' R'
+ZBLL T 40 #2 | ZBLL | U R2 D' R U2 R' D R U2 R U R' U' R U' R' U2 R
+ZBLL T 40 #3 | ZBLL | U' R' U2 R U R' U R' D R' U2 R D' R' U2 R'
+ZBLL T 40 #4 | ZBLL | U2 R' U' R U' R' U2 R U R2 D' R U2 R' D R U2 R
+ZBLL T 40 #5 | ZBLL | U2 R' U' R U' R' U R U2 R D R' U2 R D' R2 U R
+ZBLL T 41 #1 | ZBLL | x R2' D2' R U2' R' D2' R U2' l
+ZBLL T 41 #2 | ZBLL | U2 x R2 D2 R U2 R' D2 R U2 R x'
+ZBLL T 41 #3 | ZBLL | U2 R' F2 R U2 R U2 R' F2 R U2 R'
+ZBLL T 41 #4 | ZBLL | R' U D R D R' U2 R D' R' U D' R
+ZBLL T 41 #5 | ZBLL | U R U R2 U' R' F R U R2 U' R' F'
+ZBLL T 42 #1 | ZBLL | x' R2' D2' R' U2' R D2' R' U2' l'
+ZBLL T 42 #2 | ZBLL | x' R2 D2 R' U2 R D2 R' U2 R' x
+ZBLL T 42 #3 | ZBLL | U2 R U' D' R' D' R U2 R' D R U' D R'
+ZBLL T 42 #4 | ZBLL | R U R' U' R U R' U' R U R' U' R' F R F' R' F R F' R' F R F'
+ZBLL T 43 #1 | ZBLL | F R U' R' U R U R' U R U' R' F'
+ZBLL T 43 #2 | ZBLL | R U R' U' R' F2 R2 U' R' U' R U R' F2
+ZBLL T 43 #3 | ZBLL | R' U' R f R' U R U' R U R' U' f'
+ZBLL T 44 #1 | ZBLL | L' R' U R U' L R' U' R U2' R U R2' U R2' U2' R'
+ZBLL T 44 #2 | ZBLL | U2 R U' R2 F R U R U' R2 F' R U' F' U F
+ZBLL T 44 #3 | ZBLL | U F' R U R' U' R' F R2 U R' U2 R U R' U2 R U' R'
+ZBLL T 44 #4 | ZBLL | U R U2 F R U R U' R U R2 U' F' U2 R'
+ZBLL T 44 #5 | ZBLL | U' R U' R' U R' D' R U' R' D F R f' R U R' S
+ZBLL T 45 #1 | ZBLL | R' U2' R U R' U R' D' R U' R' D R U R
+ZBLL T 45 #2 | ZBLL | R' U2 R U R' U R' D' R U' R' D R U R
+ZBLL T 45 #3 | ZBLL | R' U2 R U R D R' U' R D' R' U R' U R
+ZBLL T 45 #4 | ZBLL | R' U2 R U R' U R U' F' r U R' U' r' F R
+ZBLL T 45 #5 | ZBLL | U2 R U2 r' F R' F' r U2 r' F R F' M'
+ZBLL T 46 #1 | ZBLL | R U' R' U' R U2' R' U2' R' D' R U' R' D R
+ZBLL T 46 #2 | ZBLL | U2 R U2 R' U' R U' R D R' U R D' R' U' R'
+ZBLL T 46 #3 | ZBLL | R F U' R' U' R U2 R' U' R F' R'
+ZBLL T 46 #4 | ZBLL | L U2 L' U' L U' L' R U R' U' R' F R U R U' R' F'
+ZBLL T 46 #5 | ZBLL | U2 R U2 R' U' R U' R' U' F R' F' r U R U' r'
+ZBLL T 47 #1 | ZBLL | x M U' L U2' R' U R U2' R' U L' U L
+ZBLL T 47 #2 | ZBLL | R U R' U R' D' R U2 R' D R2 U' R' U2 R U2 R'
+ZBLL T 47 #3 | ZBLL | U' R' U2 R U R' U R' D r' U2 r D' R' U2 R'
+ZBLL T 47 #4 | ZBLL | U' R' U R U R' U R U' R D R' U' R D' R2 U' R
+ZBLL T 47 #5 | ZBLL | U R' U' R U' R' U2 R F l' U' L U R U' r'
+ZBLL T 48 #1 | ZBLL | R U' R' U' R U' R' U R' D' R U R' D R2' U R'
+ZBLL T 48 #2 | ZBLL | U' R U' R' U' R U' R' U R' D' R U R' D R2 U R'
+ZBLL T 48 #3 | ZBLL | U F' r U R' U' r' F R2 U R' U R U2 R'
+ZBLL T 48 #4 | ZBLL | U R U R' U R U2 R' U' R2 D' R U' R' D R U R
+ZBLL T 48 #5 | ZBLL | U' R U2 R' U' R U' R D' r U2 r' D R U2 R
+ZBLL T 49 #1 | ZBLL | R' U' R U2' R D R' U' R D' R2' U R U' R' U R
+ZBLL T 49 #2 | ZBLL | R' U' R U2 R D R' U' R D' R2 U R U' R' U R
+ZBLL T 49 #3 | ZBLL | U2 R2 U' R D R' U' R D' R U R2 U R2
+ZBLL T 49 #4 | ZBLL | R' U2 R U2 R2 D' R U2 R' D R2 U' R' U R
+ZBLL T 49 #5 | ZBLL | U F U' R U R2 D' r U2 r' D R U' F'
+ZBLL T 50 #1 | ZBLL | R2' U R U2' R' U R D' R U2' R' D U' R
+ZBLL T 50 #2 | ZBLL | U R' D' R U' R' D R U' R U' R' U R U' R' U' R U R'
+ZBLL T 50 #3 | ZBLL | U' R2 U R U2 R' U R D' R U2 R' D U' R
+ZBLL T 50 #4 | ZBLL | U2 R' U R U' R' U' R U R' U' R U' R D R' U' R D' R'
+ZBLL T 50 #5 | ZBLL | F R U2 R' U R2 U2 R' U' R U' R2 U F'
+ZBLL T 51 #1 | ZBLL | R U R' U R U R2' D' r U2' r' D R2' U R'
+ZBLL T 51 #2 | ZBLL | U2 R U R' F' R U R' U' R' F R U' R' F R U R U' R' F'
+ZBLL T 51 #3 | ZBLL | U R U R' U R U R2 D' r U2 r' D R2 U R'
+ZBLL T 51 #4 | ZBLL | U R' U R2 D r' U2 r D' R2 U R U R' U R
+ZBLL T 51 #5 | ZBLL | U' R U R' U2 R' D' R U R' D R2 U' R' U2 R U2 R'
+ZBLL T 52 #1 | ZBLL | R2' U R2' U R D' R U' R' D R U' R2'
+ZBLL T 52 #2 | ZBLL | U R U R' U' R U R2 D' R U' R' D R U2 R U' R'
+ZBLL T 52 #3 | ZBLL | U2 R U R' U' R2 D R' U2 R D' R2 U2 R U2 R'
+ZBLL T 52 #4 | ZBLL | U' R2 U' R U F' U2 R' U2 R F U' R
+ZBLL T 52 #5 | ZBLL | L U L' U' L2 D L' U2 L D' L2 U2 L U2 L'
+ZBLL T 53 #1 | ZBLL | F R' F' r U R U' F R' F' r U R U' r2'
+ZBLL T 53 #2 | ZBLL | U2 r2 U R' U' r' F R F' U R' U' r' F R F'
+ZBLL T 53 #3 | ZBLL | U R U R D R' U R D' R' U L' U R' U' L
+ZBLL T 53 #4 | ZBLL | U2 F U R' D' R U R' D R U' R' D' R U' R' D R F'
+ZBLL T 53 #5 | ZBLL | U2 R2 D' R U' R' D R U R U R' U2 R' D' R U2 R' D R2
+ZBLL T 54 #1 | ZBLL | R' U2' R' U2' R2' U R F R U R U' R' F' R2'
+ZBLL T 54 #2 | ZBLL | U2 R2 F R U R' U' R' F' R' U' R2 U2 R U2 R
+ZBLL T 54 #3 | ZBLL | U r U r' R U R' U' R U R' U' r U' r' F R U R' U' F'
+ZBLL T 54 #4 | ZBLL | f' U' F R' D' R U2 R' D R U' f R' F' R
+ZBLL T 54 #5 | ZBLL | R U R' U R U' R' U R L' U L U2 R' U' L' U2 L
+ZBLL T 55 #1 | ZBLL | R U' R2' D' r U2' r' D R2' U R'
+ZBLL T 55 #2 | ZBLL | U2 R U' R2 D' r U2 r' D R2 U R'
+ZBLL T 55 #3 | ZBLL | R U R' U R U' R' L' U2 R U R' U2 L
+ZBLL T 55 #4 | ZBLL | U R U R' U' R2 D R' U2 R D' R2 U R U' R'
+ZBLL T 55 #5 | ZBLL | L' U2 R U' R' U2 L R U R' U' R U' R'
+ZBLL T 56 #1 | ZBLL | R' U R2' D r' U2' r D' R2' U' R
+ZBLL T 56 #2 | ZBLL | R' U R2 D r' U2 r D' R2 U' R
+ZBLL T 56 #3 | ZBLL | U R' U' R U R2 D' R U2 R' D R2 U' R' U R
+ZBLL T 56 #4 | ZBLL | U2 R' U' R U' R' U R U R' F' R U R' U' R' F R2
+ZBLL T 56 #5 | ZBLL | L' U' L U' L' U L R U2 L' U' L U2 R'
+ZBLL T 57 #1 | ZBLL | R2' U' R2' U' R' D R' U R D' R' U R2'
+ZBLL T 57 #2 | ZBLL | U R' U' R U R' U' R2 D R' U R D' R' U2 R' U R
+ZBLL T 57 #3 | ZBLL | R' U' R U R2 D' R U2 R' D R2 U2 R' U2 R
+ZBLL T 57 #4 | ZBLL | U' R2 U2 R U2 R' U L' R U R' U' R2 L
+ZBLL T 57 #5 | ZBLL | F U R' D' r U2 r' D R2 U' R' U F'
+ZBLL T 58 #1 | ZBLL | R2' F2' R U2' R U2' R' F' R U R' U' R' F' R2'
+ZBLL T 58 #2 | ZBLL | R U' R' U R U R' U' R U R' U R' D' R U R' D R
+ZBLL T 58 #3 | ZBLL | R' U D' R U2 R' D R' U' R U2 R' U' R2
+ZBLL T 58 #4 | ZBLL | F U' R2 U R' U R U2 R2 U' R U2 R' F'
+ZBLL T 58 #5 | ZBLL | U R D R' U R D' R' U R' U R U' R' U R U R' U' R
+ZBLL T 59 #1 | ZBLL | R U R' U2' R' D' R U R' D R2' U' R' U R U' R'
+ZBLL T 59 #2 | ZBLL | U2 R U R' U2 R' D' R U R' D R2 U' R' U R U' R'
+ZBLL T 59 #3 | ZBLL | R2 U R' D' R U R' D R' U' R2 U' R2
+ZBLL T 59 #4 | ZBLL | U2 R' U F' R' U2 R U2 F U' R' U R2
+ZBLL T 59 #5 | ZBLL | f R2 D R' U R D' R U' R' f' R' U R
+ZBLL T 60 #1 | ZBLL | F R U R' U' R' F' R U R' F' R U R U' R' F R U' R'
+ZBLL T 60 #2 | ZBLL | U R U' R2 D' r U2 r' D R2 U' R' U' R U' R'
+ZBLL T 60 #3 | ZBLL | U R' U' R U' R' U' R2 D r' U2 r D' R2 U' R
+ZBLL T 60 #4 | ZBLL | U2 R U2 R' U2 R U R2 D' R U' R' D R U2 R U' R'
+ZBLL T 60 #5 | ZBLL | R U R' U' R' U R D R' U' R2 D' R D R2 D' R
+ZBLL T 61 #1 | ZBLL | R' U' R U' R' U2' R U' R' U2' R U R' U R
+ZBLL T 61 #2 | ZBLL | U' R U R' U' R U' R' U2 R U' R' U2 R U R'
+ZBLL T 61 #3 | ZBLL | R' U' R U' R' U2 R U' R' U2 R U R' U R
+ZBLL T 61 #4 | ZBLL | U2 L' U' L U' L' U2 L U' L' U2 L U L' U L
+ZBLL T 62 #1 | ZBLL | R U R' U R U2' R' U R U2' R' U' R U' R'
+ZBLL T 62 #2 | ZBLL | U' R' U' R U R' U R U2 R' U R U2 R' U' R
+ZBLL T 62 #3 | ZBLL | U2 R U R' U R U2 R' U R U2 R' U' R U' R'
+ZBLL T 62 #4 | ZBLL | L U L' U L U2 L' U L U2 L' U' L U' L'
+ZBLL T 63 #1 | ZBLL | R' U2' R2' U R2' U R U' R U R' U' R U' R'
+ZBLL T 63 #2 | ZBLL | U R' U2 R2 U R2 U R U' R U R' U' R U' R'
+ZBLL T 63 #3 | ZBLL | U' r' F2 r2 U' r' F r' F U' F U r
+ZBLL T 63 #4 | ZBLL | U2 R' U' R U R U' R' U' R U' R' U R' U R2 U R'
+ZBLL T 64 #1 | ZBLL | R U2' R' U' R U' R' U' R U R' U R U2' R'
+ZBLL T 64 #2 | ZBLL | U R U2 R' U' R U' R' U' R U R' U R U2 R'
+ZBLL T 64 #3 | ZBLL | U R2 U R U' R' U' R U R U' R' U2 R U R2 U' R2
+ZBLL T 64 #4 | ZBLL | R U' R' U R' U2 R U R' U R2 U R' U2 R U' R'
+ZBLL T 65 #1 | ZBLL | R U2' R2' U' R2' U' R' U R' U' R U R' U R
+ZBLL T 65 #2 | ZBLL | U R U2 R2 U' R2 U' R' U R' U' R U R' U R
+ZBLL T 65 #3 | ZBLL | U' L U2 L2 U' L2 U' L' U L' U' L U L' U L
+ZBLL T 65 #4 | ZBLL | U R U2 R2 F R F' R U' B U' B' R'
+ZBLL T 65 #5 | ZBLL | U R' U R U' R' U R U' R' U R' U' R2 U' R2 U2 R2
+ZBLL T 66 #1 | ZBLL | R' U2' R U R' U R U R' U' R U' R' U2' R
+ZBLL T 66 #2 | ZBLL | U R' U2 R U R' U R U R' U' R U' R' U2 R
+ZBLL T 66 #3 | ZBLL | U' L' U2 L U L' U L U' R' U' R U' R' U2 R
+ZBLL T 66 #4 | ZBLL | U' L' U2 L U L' U L U L' U' L U' L' U2 L
+ZBLL T 67 #1 | ZBLL | R' U' R U' R U2' R2' U' R2' U' R2' U R
+ZBLL T 67 #2 | ZBLL | R' U' R U' R U2 R2 U' R2 U' R2 U R
+ZBLL T 67 #3 | ZBLL | R' U' R U' R U R' U' R' U2 R U2 R U2 R'
+ZBLL T 67 #4 | ZBLL | R' U' R U' R U R' U R U2 R' U2 R' U2 R
+ZBLL T 67 #5 | ZBLL | U2 L' U' L U' L U L' U L U2 L' U2 L' U2 L
+ZBLL T 68 #1 | ZBLL | R U R' U R' U2' R2' U R2' U R2' U' R'
+ZBLL T 68 #2 | ZBLL | U2 R U R' U R' U2 R2 U R2 U R2 U' R'
+ZBLL T 68 #3 | ZBLL | U2 R U R' U R' U' R U' R' U2 R U2 R U2 R'
+ZBLL T 68 #4 | ZBLL | U2 L R U R' U R U2 R' L' U2 L U2 L' U' L U L'
+ZBLL T 68 #5 | ZBLL | U2 R U R' U R' U' R U R U2 R' U2 R' U2 R
+ZBLL T 69 #1 | ZBLL | R' U' R U' R' U2' R2' U R' U R U2' R'
+ZBLL T 69 #2 | ZBLL | R' U' R U' R' U2 R2 U R' U R U2 R'
+ZBLL T 69 #3 | ZBLL | U2 L' U' L U' L' U2 L U2 R U R' U R U2 R'
+ZBLL T 69 #4 | ZBLL | U2 L' U' L U' L' U2 L2 U L' U L U2 L'
+ZBLL T 70 #1 | ZBLL | R U R' U R U2' R2' U' R U' R' U2' R
+ZBLL T 70 #2 | ZBLL | U2 R U R' U R U2 R2 U' R U' R' U2 R
+ZBLL T 70 #3 | ZBLL | L U L' U L U2 L2 U' L U' L' U2 L
+ZBLL T 70 #4 | ZBLL | R U R' U' R U' R' U2 R U' R' U2 R U' R' U' R U' R'
+ZBLL T 71 #1 | ZBLL | R U R' U' R' U R U R U' R' U R' U R U2' R' U' R
+ZBLL T 71 #2 | ZBLL | R U R' U' R U' R U2 R2 U' R U R' U' R2 U' R2
+ZBLL T 71 #3 | ZBLL | x' R2 D2 R' U' R D2 R2 D R U R' D' x
+ZBLL T 71 #4 | ZBLL | U2 R' U2 R U R' U R U2 R U2 R2 U' R2 U' R2 U2 R
+ZBLL T 71 #5 | ZBLL | U2 R' U' R U R U' R' U' R' U R U' R U' R' U2 R U R'
+ZBLL T 72 #1 | ZBLL | R' U2' R U R' U R U2' R U2' R' U' R U' R'
+ZBLL T 72 #2 | ZBLL | U R U2 R' U' R U' R' L' U2 L U L' U L
+ZBLL T 72 #3 | ZBLL | U R U2 R' U' R U' R' U2 R' U2 R U R' U R
+ZBLL T 72 #4 | ZBLL | U R' F' R U R' U' R' F D' R U R' D R2
+ZBLL T 72 #5 | ZBLL | F R' F' r U R U' R' U R U' r' F R' F' R
+ZBLL U 1 #1 | ZBLL | L' U R U' L U R2' U2' R U R' U R
+ZBLL U 1 #2 | ZBLL | R' D' R U2 R' D R U R U2 R' U R U R'
+ZBLL U 1 #3 | ZBLL | U2 L' U R U' L U R2 U2 R U R' U R
+ZBLL U 1 #4 | ZBLL | f R U R2 U' S' R' F' U F R F'
+ZBLL U 1 #5 | ZBLL | U' R U' R' F2 U2 F2 D R' U R U' R D'
+ZBLL U 2 #1 | ZBLL | R U R' U R U2' R D R' U2' R D' R' U2' R'
+ZBLL U 2 #2 | ZBLL | U2 R U R' U R U2 R D R' U2 R D' R' U2 R'
+ZBLL U 2 #3 | ZBLL | R2 D R' U2 R D' R' U2 R2 U2 R U R' U R
+ZBLL U 2 #4 | ZBLL | U S R U R' U' F' U2 F U R U R' S'
+ZBLL U 2 #5 | ZBLL | x' M' U L' U L U2 L' U' L U' R U L'
+ZBLL U 3 #1 | ZBLL | R U2' R D r' U2' r D' R2'
+ZBLL U 3 #2 | ZBLL | R' F' R U R' U' R' F R2 U' R' U2 R
+ZBLL U 3 #3 | ZBLL | U R U2 R D r' U2 r D' R2
+ZBLL U 3 #4 | ZBLL | U2 R' U M' U' R U' R' U' R U2 r' F R' F' R U' R
+ZBLL U 3 #5 | ZBLL | F' R U R2 F' R U R U' R' F R U' R' F
+ZBLL U 4 #1 | ZBLL | R U2' R' U' R2' D R' U' R D' R2'
+ZBLL U 4 #2 | ZBLL | U2 R U2 R' U' R2 D R' U' R D' R2
+ZBLL U 4 #3 | ZBLL | U2 R U2 R2 D' R U' R' D R2 U' R'
+ZBLL U 4 #4 | ZBLL | U2 F R U R' U' R' F' R U R U R' U' R U' R'
+ZBLL U 4 #5 | ZBLL | U2 R U R' U' R U R2 D' R U R' D R2 U' R'
+ZBLL U 5 #1 | ZBLL | R U2' R' U2' R U R2' D' R U2' R' D R2' U2' R'
+ZBLL U 5 #2 | ZBLL | U R U2 R' U2 R U R2 D' R U2 R' D R2 U2 R'
+ZBLL U 5 #3 | ZBLL | U2 l x' U L' U' z' R U L' U' R' U L2 z L U' l2
+ZBLL U 5 #4 | ZBLL | U F R' F' r U' R' D' R U' R' D R U' R U' r'
+ZBLL U 5 #5 | ZBLL | U2 S' r U2 R2 U' R2 U' r' S U2 f R f'
+ZBLL U 6 #1 | ZBLL | R U2' R D R' U2' R D' R2'
+ZBLL U 6 #2 | ZBLL | U R U2 R D R' U2 R D' R2
+ZBLL U 6 #3 | ZBLL | U' x' R U R' D R U2 R' D' R U R' x
+ZBLL U 6 #4 | ZBLL | U' L U2 L D L' U2 L D' L2
+ZBLL U 7 #1 | ZBLL | D R' U' R U2' R' U' R D' U' R U2' R' U R U R'
+ZBLL U 7 #2 | ZBLL | U2 R U R' U R U R' U2 R' D' r U2 r' D R
+ZBLL U 7 #3 | ZBLL | U2 R U R' U R U' R2 D' R U' R' D R2 U' R' U R U' R'
+ZBLL U 7 #4 | ZBLL | U R' U' R U2 R' U' R D' U' R U2 R' U R U R' D
+ZBLL U 7 #5 | ZBLL | U R u R' U R U' R u' R2 U R f R' f'
+ZBLL U 8 #1 | ZBLL | F R U R' U' R' F' U' R U R U' R' U' R' U R
+ZBLL U 8 #2 | ZBLL | U2 F R U R' U' R' F' U' R U R U' R' U' R' U R
+ZBLL U 8 #3 | ZBLL | R' U2 R' U' R' U R2 D' R U' R' D R' U' R
+ZBLL U 8 #4 | ZBLL | U2 R U R' U2 R U R2 D' r U2 r' D R2 U' R'
+ZBLL U 8 #5 | ZBLL | U R u2 R' F' R u2 R2 F' R U2 R' F R
+ZBLL U 9 #1 | ZBLL | R' U' R U R' U R U' L U' R' U L' U R
+ZBLL U 9 #2 | ZBLL | U2 R' F' R U2 R U2 R' F U' R U R' U' R U' R'
+ZBLL U 9 #3 | ZBLL | U R' U' R U R' U R U2 F R' U R U' F' U R' U R
+ZBLL U 9 #4 | ZBLL | R2 D' R2 U R' D R2 U' D r2 D2 r2 D' R'
+ZBLL U 9 #5 | ZBLL | U R' U' R U R' U R U' L U' R' U L' U R
+ZBLL U 10 #1 | ZBLL | R' U R' D' R U R' U2' R U R' D U R U' R
+ZBLL U 10 #2 | ZBLL | U R' U R U2 R' U' R U2 R' U' R U' R2 D' R U R' D R2
+ZBLL U 10 #3 | ZBLL | U R' U R' D' R U R' U2 R U R' U D R U' R
+ZBLL U 10 #4 | ZBLL | U2 R U R2 D' r U2 r' D R2 U' R' U' R U2 R'
+ZBLL U 10 #5 | ZBLL | F2 U' F R2 u R' U R U' R u' R2 F
+ZBLL U 11 #1 | ZBLL | L U2' L' U R' U2' L U2' R U L' U R' U R
+ZBLL U 11 #2 | ZBLL | U' R' F' R U R' U' R' F D' R U' R' D R2 U R' U R
+ZBLL U 11 #3 | ZBLL | U' F U' R U R' U R' U2 R U R' U R2 U' R' U F'
+ZBLL U 11 #4 | ZBLL | U2 L' R U R' U' L U R U R' U' R U R' U' R U' R'
+ZBLL U 11 #5 | ZBLL | U2 M F R' F' r U R U R' U' R U R' U' R U' R'
+ZBLL U 12 #1 | ZBLL | R U' R2' D' R U' R' D R U2' R U' R' U' R U R'
+ZBLL U 12 #2 | ZBLL | U R U' R2 D' R U' R' D R U2 R U' R' U' R U R'
+ZBLL U 12 #3 | ZBLL | U2 S R' U' F R' F' R2 U F R F' U2 S'
+ZBLL U 12 #4 | ZBLL | U L U' R U L' U' R' U R U' R' U R U' R' U' R U R'
+ZBLL U 12 #5 | ZBLL | L U D' L U2 L' U2 D L2 U2 L U L2 U L
+ZBLL U 13 #1 | ZBLL | R' U2' R' D' r U2' r' D R2'
+ZBLL U 13 #2 | ZBLL | R' U2 R' D' r U2 r' D R2
+ZBLL U 13 #3 | ZBLL | U2 R U' R' F' U F R U R2 F R2 U R' U' F'
+ZBLL U 13 #4 | ZBLL | R U R' U2 L U' R U L' U R'
+ZBLL U 14 #1 | ZBLL | R' U2' R U R2' D' R U R' D R2'
+ZBLL U 14 #2 | ZBLL | U' R' U2 R U R2 D' R U R' D R2
+ZBLL U 14 #3 | ZBLL | U R D r' U2 r D' R' U2 R' U' R
+ZBLL U 14 #4 | ZBLL | R U2 R' U' R U' R' U' R2 D' R U2 R' D R U2 R
+ZBLL U 14 #5 | ZBLL | U' R' U2 R2 D R' U R D' R2 U R
+ZBLL U 15 #1 | ZBLL | R D R' U2' R D' R' U' R' U2' R U' R' U' R
+ZBLL U 15 #2 | ZBLL | U R D R' U2 R D' R' U' R' U2 R U' R' U' R
+ZBLL U 15 #3 | ZBLL | U' L U' R' U L' U' R2 U2 R' U' R U' R'
+ZBLL U 15 #4 | ZBLL | U2 L' U' L U' L' U2 L U R U' L' U R' U' L
+ZBLL U 15 #5 | ZBLL | R' U' R U' R' U2 R U' R U' r' F R' F' r
+ZBLL U 16 #1 | ZBLL | R' U' R U' R' U2' R' D' R U2' R' D R U2' R
+ZBLL U 16 #2 | ZBLL | U' R' U' R U' R' U2 R' D' R U2 R' D R U2 R
+ZBLL U 16 #3 | ZBLL | S R' U' R U f R2 f' U' R' U' R S'
+ZBLL U 16 #4 | ZBLL | U F' R U R' U' R' F R2 U' R' U' R U' R' U R U R'
+ZBLL U 16 #5 | ZBLL | U r' F' r U' r' F2 r' U' r F2 r' U r F2 r
+ZBLL U 17 #1 | ZBLL | R' U2' R' D' R U2' R' D R2'
+ZBLL U 17 #2 | ZBLL | R' U2 R' D' R U2 R' D R2
+ZBLL U 17 #3 | ZBLL | U2 x R' U' R D' R' U2 R D R' U' R x'
+ZBLL U 18 #1 | ZBLL | R' U2' R U2' R' U' R2' D R' U2' R D' R2' U2' R
+ZBLL U 18 #2 | ZBLL | R' U2 R U2 R' U' R2 D R' U2 R D' R2 U2 R
+ZBLL U 18 #3 | ZBLL | U2 F' r U R2 D R U R' D' R U2 r' F R
+ZBLL U 18 #4 | ZBLL | R U2 R2 U2 R D' R U2 R' D S R2 S'
+ZBLL U 18 #5 | ZBLL | U' R' D' L U' D R' D R U R' D2 L' D R2
+ZBLL U 19 #1 | ZBLL | D' R U R' U2' R U R' D U R' U2' R U' R' U' R
+ZBLL U 19 #2 | ZBLL | U' R' U' R U' R' U' R U2 R D r' U2 r D' R'
+ZBLL U 19 #3 | ZBLL | R U R' U2 R U R' U2 F' U2 y' R U' R' U' R
+ZBLL U 19 #4 | ZBLL | R U R' U2 R U R' U D R' U2 R U' R' U' R D'
+ZBLL U 19 #5 | ZBLL | U' R' U' R U' R' U R2 D R' U R D' R2 U R U' R' U R
+ZBLL U 20 #1 | ZBLL | R U2' R U R U' R2' D R' U R D' R U R'
+ZBLL U 20 #2 | ZBLL | U' F R U' R' U R U R2 D' R U R' D R2 U' R' F'
+ZBLL U 20 #3 | ZBLL | U' F R U' R' U R2 D R' U R D' R2 U R U' R' F'
+ZBLL U 20 #4 | ZBLL | U R U2 R U R U' R2 D R' U R D' R U R'
+ZBLL U 20 #5 | ZBLL | U R U2 R' F U2 F' U' R F U' F' U2 R'
+ZBLL U 21 #1 | ZBLL | R2' U R U R2' U2' R2' D R' U R D' R U R'
+ZBLL U 21 #2 | ZBLL | U' R' U' R2 D r' U2 r D' R2 U R U R' U2 R
+ZBLL U 21 #3 | ZBLL | R' U2 R' D' R' F2 R2 U2 R2 F2 R D R2
+ZBLL U 21 #4 | ZBLL | R2 U' R' U' R2 U R U D' R U2 R' D R2
+ZBLL U 21 #5 | ZBLL | R U' R D R' U' R U2 R' U' R D' U' R' U R'
+ZBLL U 22 #1 | ZBLL | L U L' U' L U' L' U R' U L U' R U' L'
+ZBLL U 22 #2 | ZBLL | R' U R U' R' U F' R U2 R' U2 R' F R2
+ZBLL U 22 #3 | ZBLL | U' R' U2 R U R2 D' R U' R' r U2 r' D R2
+ZBLL U 22 #4 | ZBLL | R U R' U' R U' R' U L' U R U' L U' R'
+ZBLL U 22 #5 | ZBLL | U' L2 D' R' B2 R' D2 L' D R2 D2 L'
+ZBLL U 23 #1 | ZBLL | R' U R2' D R' U R D' R' U2' R' U R U R' U' R
+ZBLL U 23 #2 | ZBLL | R' U R2 D R' U R D' R' U2 R' U R U R' U' R
+ZBLL U 23 #3 | ZBLL | R' U R U' R' U R U R' U' R U' R D R' U2 R D' R'
+ZBLL U 23 #4 | ZBLL | U2 f U' R2 U' R' F R' F' U' R U' R' U' f'
+ZBLL U 23 #5 | ZBLL | U' R' U2 R F U' R' U R U F' R' U' R U R' U R
+ZBLL U 24 #1 | ZBLL | R U' R2' F2' R U2' R U2' R' F2' U2' R U' R'
+ZBLL U 24 #2 | ZBLL | U' F R U' R' U' R2 D R' U R D' R' U R' U' F'
+ZBLL U 24 #3 | ZBLL | U' R U' R2 F2 R U2 R U2 R' F2 U2 R U' R'
+ZBLL U 24 #4 | ZBLL | U2 F U R' U' R F' R' U' R U R' U' R U R' U R
+ZBLL U 24 #5 | ZBLL | U' F U R U' R' F' R B' R' U' R B R' f' L f
+ZBLL U 25 #1 | ZBLL | R' F R' F' R U R U' R' F R U' R' U R U R' F' R
+ZBLL U 25 #2 | ZBLL | R' F R U' R' U' R U R' F' R U R' U' R' F R F' R
+ZBLL U 25 #3 | ZBLL | R U' R2 U' R2 U R2 D' R2 U R2 U' R2 D R'
+ZBLL U 25 #4 | ZBLL | R U' R2 U' R2 U R' F' R U R2 U' R' F R2
+ZBLL U 25 #5 | ZBLL | R U' R' U F' r U' r' F2 R' F R F'
+ZBLL U 26 #1 | ZBLL | R U2' R D r' U2' r D' R2' U R' U2' R U R' U R
+ZBLL U 26 #2 | ZBLL | r2 F2 r U2 r U' L' U R' U R U' L
+ZBLL U 26 #3 | ZBLL | U2 R' U' R U' R' U2 R U' R2 D r' U2 r D' R' U2 R'
+ZBLL U 26 #4 | ZBLL | R2 D' R U2 R' D R U2 R' F R U R U' R' F' R U2 R' U2 R
+ZBLL U 26 #5 | ZBLL | R' L' U2 L U2 R U' L' U R' U R U' L
+ZBLL U 27 #1 | ZBLL | F2' R' F' R U R U' R' F R U' R' U R U R' F2'
+ZBLL U 27 #2 | ZBLL | U' F2 R U' R' U' R U R' F' R U R' U' R' F R F2
+ZBLL U 27 #3 | ZBLL | U R U R' U R U2 R2 F' R U R' U' R' F R2 U' R' U2 R
+ZBLL U 27 #4 | ZBLL | U2 R' U R U' x' U L' U L U2 R U' R' U x
+ZBLL U 27 #5 | ZBLL | U' F2 R U r U2 R2 F R F' R U2 r' R' F2
+ZBLL U 28 #1 | ZBLL | x' R2' U2' R' U2' l' U R U' L U' L' U R'
+ZBLL U 28 #2 | ZBLL | R2 B2 R' B2 R' U R U' L U' L' U R'
+ZBLL U 28 #3 | ZBLL | R2 D' R U2 R' D R U2 R2 U R' F' R U R' U' R' F R2 U' R'
+ZBLL U 28 #4 | ZBLL | R U R' U R U2 R' U R2 D' r U2 r' D R U2 R
+ZBLL U 29 #1 | ZBLL | R' U' R F R2' D' R U R' D R2' U' F'
+ZBLL U 29 #2 | ZBLL | U' R' U' R F R2 D' R U R' D R2 U' F'
+ZBLL U 29 #3 | ZBLL | U' B' U' R2 D R' U R D' R2 B R U' R'
+ZBLL U 29 #4 | ZBLL | U l' U' L U l F' L' F R U R' U' R' F R U R U' R' F'
+ZBLL U 29 #5 | ZBLL | U' R' U' R F R' U R U' R' F' r U R U' r'
+ZBLL U 30 #1 | ZBLL | F U R2' D' R U' R' D R2' F' R' U R
+ZBLL U 30 #2 | ZBLL | U' F U R2 D' R U' R' D R2 F' R' U R
+ZBLL U 30 #3 | ZBLL | U' R U R' B' R2 D R' U' R D' R2 U B
+ZBLL U 30 #4 | ZBLL | R U R D R' U' R D' R2 U' R2 D' R U' R' D R U R
+ZBLL U 30 #5 | ZBLL | R U R' U R U2 R' U2 R' U' R2 D R' U' R D' R2 U2 R
+ZBLL U 31 #1 | ZBLL | R' U2' R U R' U2' R U R2' F' R U R U' R' F R U' R' U' R
+ZBLL U 31 #2 | ZBLL | U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R' U2 R
+ZBLL U 31 #3 | ZBLL | F U R U' R' S U f' R' f R U' R' f' R
+ZBLL U 31 #4 | ZBLL | R' U2 F' R U R' U' R' F R2 F U' R' U' R U F'
+ZBLL U 31 #5 | ZBLL | r2 U' r U r2 F2 R U R' F2 r F' U r2
+ZBLL U 32 #1 | ZBLL | R' U' R U' R2' U2' R U R2' F' R U R U' R' F R2'
+ZBLL U 32 #2 | ZBLL | U' R2 F' R U R' U' R' F R2 U' R' U2 R2 U R' U R
+ZBLL U 32 #3 | ZBLL | R U' R' U R U' L U L' U x' U2 R U2 R2 x
+ZBLL U 32 #4 | ZBLL | U R' B2 R2 U R' U R U' R2 B2 R U2 R U R'
+ZBLL U 32 #5 | ZBLL | R2 D' R U2 R' D R U2 R2 U R' U' R' F R2 U' R' U' R U R' F'
+ZBLL U 33 #1 | ZBLL | R2' D' R U2' R' D R U2' R U R' U2' R U R' U R
+ZBLL U 33 #2 | ZBLL | U' r U R' U' r' F R2 U' R' U' R U2 R' U' F'
+ZBLL U 33 #3 | ZBLL | L U L' F U' R U2 L U2 L' U2 R' U F'
+ZBLL U 33 #4 | ZBLL | U' R2 F R F' R U R2 F' U' F U R U2 R
+ZBLL U 33 #5 | ZBLL | U' R2 D' R U2 R' D R U2 R U R' U2 R U R' U R
+ZBLL U 34 #1 | ZBLL | R2' D R' U2' R D' R' U2' R' U' R U2' R' U' R U' R'
+ZBLL U 34 #2 | ZBLL | R2 F R U R U' R' F' R U' R2 D' R U R' D R2
+ZBLL U 34 #3 | ZBLL | U F U R U2 R' U R U2 R' U' R' F' R U2 R U2 R'
+ZBLL U 34 #4 | ZBLL | U' R2 D R' U2 R D' R' U2 R' U' R U2 R' U' R U' R'
+ZBLL U 34 #5 | ZBLL | U' S' U F R' F' R2 U' R' U2 R B U2 B' R' S
+ZBLL U 35 #1 | ZBLL | F U R U2' R' U R U R2' F' r U R U' r'
+ZBLL U 35 #2 | ZBLL | U F U R U2 R' U R U R2 F' r U R U' r'
+ZBLL U 35 #3 | ZBLL | U R' U' R U' R' U2 R U' R' U2 R' D' R U2 R' D R2
+ZBLL U 35 #4 | ZBLL | U' R' U2 R2 L U2 L' U' L U2 R2 U L' R
+ZBLL U 35 #5 | ZBLL | U' R' U2 R' U' F' U F R2 U' R' F R' F' R2
+ZBLL U 36 #1 | ZBLL | R U R' U R U2' R' U R U2' R D R' U2' R D' R2'
+ZBLL U 36 #2 | ZBLL | U R U R' U R U2 R' U R U2 R D R' U2 R D' R2
+ZBLL U 36 #3 | ZBLL | U' R U2 R' U2 R' F R U R U2 R' U' R U2 R' U' F'
+ZBLL U 36 #4 | ZBLL | U2 F R2 U R' D R2 D' R U' R2 F' R U' R'
+ZBLL U 36 #5 | ZBLL | U R2 D' R U' R' D R2 U R' F R U R' U' R' F' R2
+ZBLL U 37 #1 | ZBLL | R U R' L' U2' R U' R' U2' L U R U' R'
+ZBLL U 37 #2 | ZBLL | R' D' R U R' D R2 U R' U2 R U' R' U' R U' R'
+ZBLL U 37 #3 | ZBLL | U R U R' L' U2 R U' R' U2 L U R U' R'
+ZBLL U 37 #4 | ZBLL | U2 F U F' U2 R F R' U' R F' R' U' F U' F'
+ZBLL U 37 #5 | ZBLL | U S2 R U R' S' U R' U' F R' f' R2 U R
+ZBLL U 38 #1 | ZBLL | R' U2' R' D' R U2' R' D R' U R' U R U2' R'
+ZBLL U 38 #2 | ZBLL | U' R U R2 D' R U2 R' D R U2 R U R' U' R U' R'
+ZBLL U 38 #3 | ZBLL | R' U2 R' D' R U2 R' D R' U R' U R U2 R'
+ZBLL U 38 #4 | ZBLL | U' R2 F' R U S' R U' R' f R f R f'
+ZBLL U 39 #1 | ZBLL | R' U' R U' F U' R' U R U F' R' U R
+ZBLL U 39 #2 | ZBLL | U R' U' R U' F U' R' U R U F' R' U R
+ZBLL U 39 #3 | ZBLL | U2 R D R' U' R D' R2 U' R U2 R' U R U R' U R
+ZBLL U 39 #4 | ZBLL | U R D' R2 U' R U2 R' U R U R' U R U' R D R'
+ZBLL U 39 #5 | ZBLL | U R' U' R U2 R2 F' R U R U' R' F R U2 R' U R
+ZBLL U 40 #1 | ZBLL | R U2' R D R' U2' R D' R U' R U' R' U2' R
+ZBLL U 40 #2 | ZBLL | R' U2 R' D' R U2 R' D R2 U' R' U2 R U R' U R
+ZBLL U 40 #3 | ZBLL | U2 R U2 R D R' U2 R D' R U' R U' R' U2 R
+ZBLL U 40 #4 | ZBLL | U' R' F2 R U' R2 F2 R2 U' R' U2 R' F2 R2
+ZBLL U 40 #5 | ZBLL | F R U R' U' F' R U R' U R U' R' U' R' F R F'
+ZBLL U 41 #1 | ZBLL | x' R U2' R D2' R' U2' R D2' R2' x
+ZBLL U 41 #2 | ZBLL | U' l U2 R D2 R' U2 R D2 R2 x
+ZBLL U 41 #3 | ZBLL | U' x' R U2 R D2 R' U2 R D2 R2 x
+ZBLL U 41 #4 | ZBLL | R' U2 R U' R' F R U R' U' R' F' R U' R
+ZBLL U 41 #5 | ZBLL | R' U2 R U' R' U' R y R U R' U2 R U R'
+ZBLL U 42 #1 | ZBLL | x R' U2' R' D2' R U2' R' D2' R2' x'
+ZBLL U 42 #2 | ZBLL | U' l' U2 R' D2 R U2 R' D2 R2 x'
+ZBLL U 42 #3 | ZBLL | U' x R' U2 R' D2 R U2 R' D2 R2 x'
+ZBLL U 42 #4 | ZBLL | U2 R U2 R' U R U R' y' R' U' R U2 R' U' R
+ZBLL U 42 #5 | ZBLL | U' l' U2 R' D2 R U2 R' D2 l2
+ZBLL U 43 #1 | ZBLL | F R U R' U' R U' R' U' R U R' F'
+ZBLL U 43 #2 | ZBLL | U2 F R U R' U' R U' R' U' R U R' F'
+ZBLL U 43 #3 | ZBLL | f U R U' R' U R' U' R f' R' U R
+ZBLL U 43 #4 | ZBLL | U R' F' U' F U R F R' F' R U R U' R'
+ZBLL U 44 #1 | ZBLL | F' U' F U R' F R2' U R' U' R' F' R2' U R'
+ZBLL U 44 #2 | ZBLL | U' R U R' U2 R U' R' U2 R U' R2 F' R U R U' R' F
+ZBLL U 44 #3 | ZBLL | F' U' F U R' F R2 U R' U' R' F' R2 U R'
+ZBLL U 44 #4 | ZBLL | U R U R' U2 R D' R U' R' U' R U2 R' U D R'
+ZBLL U 44 #5 | ZBLL | r U2 R2 F R F' U2 r' F R U R U' R' F'
+ZBLL U 45 #1 | ZBLL | R' U R2' D R' U R D' R' U R' U' R U' R' U' R
+ZBLL U 45 #2 | ZBLL | r U R' U' r' F R F' R' U2 R U R' U R
+ZBLL U 45 #3 | ZBLL | R' U R2 D R' U R D' R' U R' U' R U' R' U' R
+ZBLL U 45 #4 | ZBLL | U f R' F' R U2 R' F R F' R U2 R' S'
+ZBLL U 45 #5 | ZBLL | M' f' U' f r' U' R U' R U R' U R
+ZBLL U 46 #1 | ZBLL | R U' R2' D' R U' R' D R U' R U R' U R U R'
+ZBLL U 46 #2 | ZBLL | U2 R U2 R' U' R U' R2 F' r U R U' r' F
+ZBLL U 46 #3 | ZBLL | U2 R U' R2 D' R U' R' D R U' R U R' U R U R'
+ZBLL U 46 #4 | ZBLL | U2 F R U R' U' R' F' R U F' R U R' U' R' F R2 U' R'
+ZBLL U 46 #5 | ZBLL | U2 M F R F' r U R' U R' U' R U' R'
+ZBLL U 47 #1 | ZBLL | R' U' R' D' R U R' D R U' R U' R' U2' R
+ZBLL U 47 #2 | ZBLL | U R' U' R' D' R U R' D R U' R U' R' U2 R
+ZBLL U 47 #3 | ZBLL | U2 r' D' r U' r' F2 r U' r' F' D r
+ZBLL U 47 #4 | ZBLL | U2 F U' R' U2 R' U2 R U' R' U' R U R U F'
+ZBLL U 48 #1 | ZBLL | R F R' U R U2' R' U R U F' R'
+ZBLL U 48 #2 | ZBLL | U R U R' U R' D' R U' R' D R U R U2 R'
+ZBLL U 48 #3 | ZBLL | U2 R F R' U R U2 R' U R U F' R'
+ZBLL U 48 #4 | ZBLL | U R U R D R' U' R D' R' U R' U R U2 R'
+ZBLL U 48 #5 | ZBLL | R' D' R U R' D R U2 R U2 R' U R U R'
+ZBLL U 49 #1 | ZBLL | R2' D R' U' R D' R' U' R' U R U R'
+ZBLL U 49 #2 | ZBLL | U' R' D' R U' R' D R2 U2 R' U R U R'
+ZBLL U 49 #3 | ZBLL | U2 R2 D R' U' R D' R' U' R' U R U R'
+ZBLL U 49 #4 | ZBLL | U2 R' D R2 U2 R' U R U R2 D' R
+ZBLL U 49 #5 | ZBLL | L U2 L' F' U L U L' U' F
+ZBLL U 50 #1 | ZBLL | R' U' F' U F R U F U R U' R' U R U' R' F'
+ZBLL U 50 #2 | ZBLL | M' U R' U' F' U F R2 U R' U R U2 r'
+ZBLL U 50 #3 | ZBLL | F U R U2 R2 U2 R U R' U R U2 R U R' F'
+ZBLL U 50 #4 | ZBLL | M U' M' F R U R' U' F' M U M'
+ZBLL U 50 #5 | ZBLL | U F' U' L' U L F2 U R U' R' U R U' R' F'
+ZBLL U 51 #1 | ZBLL | L' R U R' U R U R' U2' L R U' R'
+ZBLL U 51 #2 | ZBLL | U2 R' U' F' U F U' R S' R' U R S
+ZBLL U 51 #3 | ZBLL | U2 L' R U R' U R U R' U2 R L U' R'
+ZBLL U 51 #4 | ZBLL | U2 R' U' R U' F U' R' U R U R' U R U' F'
+ZBLL U 51 #5 | ZBLL | L' U' L R U2 L' U L U L' U L R'
+ZBLL U 52 #1 | ZBLL | F U' R' U R U F' R' U2' R
+ZBLL U 52 #2 | ZBLL | U2 R' U R U R' U' R' D' R U' R' D R2
+ZBLL U 52 #3 | ZBLL | U' F U' R' U R U F' R' U2 R
+ZBLL U 52 #4 | ZBLL | U2 R' U R U R' U2 R2 D R' U' R D' R'
+ZBLL U 52 #5 | ZBLL | L' U L U L' U2 L2 D L' U' L D' L'
+ZBLL U 53 #1 | ZBLL | F U R U2' R' U R U R' U R U2' R' U R U R' F'
+ZBLL U 53 #2 | ZBLL | F U R U2 R' U R U R' U R U2 R' U R U R' F'
+ZBLL U 53 #3 | ZBLL | F R U' R' U' R U2 R' U' R U' R' U' R U2 R' U' F'
+ZBLL U 53 #4 | ZBLL | U2 f U2 R2 U2 R2 U' S R2 S' U' R2 f'
+ZBLL U 53 #5 | ZBLL | U2 F U2 R2 U2 R2 U' S R2 S' U' R2 F'
+ZBLL U 54 #1 | ZBLL | F U R U' R' F' R U R' U' M' U R U' r'
+ZBLL U 54 #2 | ZBLL | U' r U R' U' M U R U' R' F R U R' U' F'
+ZBLL U 54 #3 | ZBLL | R' F' M U' M' F M U r
+ZBLL U 54 #4 | ZBLL | R' F' U' F U F R S R' F' R S'
+ZBLL U 54 #5 | ZBLL | S' R U R' S R U' R2 F' U' F U R
+ZBLL U 55 #1 | ZBLL | M' U' R U R' U M F R' F' R2' U2' R'
+ZBLL U 55 #2 | ZBLL | U' r U2 R2 F R F' U2 r' R U R U' R'
+ZBLL U 55 #3 | ZBLL | U R U R' U' M' U R2 B' R' B U' r'
+ZBLL U 55 #4 | ZBLL | U' R U2 R2 F R F' M' U' R U' R' U M
+ZBLL U 55 #5 | ZBLL | U' F R U R' U' f' R U R' S R U' R'
+ZBLL U 56 #1 | ZBLL | L' U' L U' L' R U' R' U2' L R U' R'
+ZBLL U 56 #2 | ZBLL | U' R' U2 R F U' R' U R U R' U R U' F'
+ZBLL U 56 #3 | ZBLL | U R' D R2 U' R' U R U2 R' U' R U R2 D' R
+ZBLL U 56 #4 | ZBLL | U R' U' R U' R' L U' R U R' L' U2 R
+ZBLL U 56 #5 | ZBLL | U' R' U' F R' F' R2 S' R' U R S
+ZBLL U 57 #1 | ZBLL | F' U L U' L' U' F L U2' L'
+ZBLL U 57 #2 | ZBLL | R U' R' U' R U R D R' U R D' R2
+ZBLL U 57 #3 | ZBLL | U F' U L U' L' U' F L U2 L'
+ZBLL U 57 #4 | ZBLL | R U' R' U' R U2 R2 D' R U R' D R
+ZBLL U 57 #5 | ZBLL | R' D R2 U' R' U' R U2 R2 D' R
+ZBLL U 58 #1 | ZBLL | R B' R2' F R2' B R2' F' R F U R U' R' F'
+ZBLL U 58 #2 | ZBLL | U' F R U R' U' R U R' U' F' U' R' F' U' F U R
+ZBLL U 58 #3 | ZBLL | U' R U2 R2 D' R U' R' D R U' R' F R U R U' R' F'
+ZBLL U 58 #4 | ZBLL | U S' R' U R S R' U2 R' F R F' U R
+ZBLL U 58 #5 | ZBLL | U2 M U' M' F U R U' R' F' M U M'
+ZBLL U 59 #1 | ZBLL | R' U2' R U L U2' R' U' R U2' L'
+ZBLL U 59 #2 | ZBLL | R2 D' R U R' D R U R U' R' U' R
+ZBLL U 59 #3 | ZBLL | R' U2 R F U' R' U' R U F'
+ZBLL U 59 #4 | ZBLL | R' U2 R U2 R' F' R U R' U' R' F R2
+ZBLL U 60 #1 | ZBLL | R U R' U L' U R U' R' L U' R U' R'
+ZBLL U 60 #2 | ZBLL | R U R' L' U2 R U' R' U' R U' R' L
+ZBLL U 60 #3 | ZBLL | R U R' U R' F R F' U' S' R U' R' S
+ZBLL U 60 #4 | ZBLL | S' R' U' R S R' U F' U' F U R
+ZBLL U 61 #1 | ZBLL | R U R' U R U2' R' U' R U2' R' U' R U' R'
+ZBLL U 61 #2 | ZBLL | U' R U R' U R U2 R' U' R U2 R' U' R U' R'
+ZBLL U 61 #3 | ZBLL | R' U R U2 R' U' R U2 R' U' R U' R' U R
+ZBLL U 61 #4 | ZBLL | U2 L' U L U2 L' U' L U2 L' U' L U' L' U L
+ZBLL U 61 #5 | ZBLL | U L U L' U L U2 L' U' L U2 L' U' L U' L'
+ZBLL U 62 #1 | ZBLL | R U' R' U2' R U R' U2' R U R' U R U' R'
+ZBLL U 62 #2 | ZBLL | U2 R U' R' U2 R U R' U2 R U R' U R U' R'
+ZBLL U 62 #3 | ZBLL | U' R' U' R U' R' U2 R U R' U2 R U R' U R
+ZBLL U 62 #4 | ZBLL | U' r U R' U' r' F R F' R2 x F R F' R U2 r' U r U2 x'
+ZBLL U 62 #5 | ZBLL | L U' L' U2 L U L' U2 L U L' U L U' L'
+ZBLL U 63 #1 | ZBLL | R U2' R' U' R U' R' U R U R' U R U2' R'
+ZBLL U 63 #2 | ZBLL | R U2 R' U' R U' R' U R U R' U R U2 R'
+ZBLL U 63 #3 | ZBLL | U2 L U2 L' U' L U' L' U L U L' U L U2 L'
+ZBLL U 63 #4 | ZBLL | U' R U R' f' z F' R U R' U' R' F R2 U' R' f z'
+ZBLL U 64 #1 | ZBLL | R U R' U R U' R' U R' U' R2' U' R2' U2' R
+ZBLL U 64 #2 | ZBLL | U' R U R' U R U' R' U R' U' R2 U' R2 U2 R
+ZBLL U 64 #3 | ZBLL | R U' R U2 R U2 R' U R U R' U' R' U R'
+ZBLL U 64 #4 | ZBLL | U R' U R U2 R' U' R U' R U R' U' R' U' R U2 R U2 R'
+ZBLL U 64 #5 | ZBLL | U R' F' U' F U' R U R2 F R F' U R
+ZBLL U 65 #1 | ZBLL | R' U2' R U R' U R U' R' U' R U' R' U2' R
+ZBLL U 65 #2 | ZBLL | U2 R' U2 R U R' U R U' R' U' R U' R' U2 R
+ZBLL U 65 #3 | ZBLL | L' U2 L U L' U L U' L' U' L U' L' U2 L
+ZBLL U 65 #4 | ZBLL | U2 R' U2 R U R' U R U L' U' L U' L' U2 L
+ZBLL U 65 #5 | ZBLL | R U2 R2 U R' U2 R2 U R U' R U' R U' R2
+ZBLL U 66 #1 | ZBLL | R' U' R U' R' U R U' R U R2' U R2' U2' R'
+ZBLL U 66 #2 | ZBLL | U' R' U' R U' R' U R U' R U R2 U R2 U2 R'
+ZBLL U 66 #3 | ZBLL | R' U R2 U R' U R' U' R U' R' U' R U R U' R'
+ZBLL U 66 #4 | ZBLL | U L' U' L U' L' U L U' L U L2 U L2 U2 L'
+ZBLL U 66 #5 | ZBLL | U z D R' U R' D' R U' R U' R D R' U D' z'
+ZBLL U 67 #1 | ZBLL | R U R2' U' R2' U' R2' U2' R U' R U' R'
+ZBLL U 67 #2 | ZBLL | U' R U R2 U' R2 U' R2 U2 R U' R U' R'
+ZBLL U 67 #3 | ZBLL | U2 R' U2 R U2 R U2 R' U' R' U R U' R U' R'
+ZBLL U 67 #4 | ZBLL | R U' R2 F R F' R U' B U' B' U' R'
+ZBLL U 67 #5 | ZBLL | R U2 R' U2 R' U' F U R U' R U R' U' F'
+ZBLL U 68 #1 | ZBLL | R' U' R2' U R2' U R2' U2' R' U R' U R
+ZBLL U 68 #2 | ZBLL | U' R' U' R2 U R2 U R2 U2 R' U R' U R
+ZBLL U 68 #3 | ZBLL | R U2 R' U2 R' U2 R U R U' R' U R' U R
+ZBLL U 68 #4 | ZBLL | L' U L2 F' L' F r' F U' F U F r
+ZBLL U 68 #5 | ZBLL | U L' U' L2 U L2 U L2 U2 L' U L' U L
+ZBLL U 69 #1 | ZBLL | R U2' R' U' R U' R2' U2' R U R' U R
+ZBLL U 69 #2 | ZBLL | R U2 R' U' R U' R2 U2 R U R' U R
+ZBLL U 69 #3 | ZBLL | U2 L U2 L' U' L U' L2 U2 L U L' U L
+ZBLL U 69 #4 | ZBLL | R U2 R' U' R U' R' U2 L' U2 L U L' U L
+ZBLL U 69 #5 | ZBLL | U' R' U R2 U R' U R U2 R' U' R U R' U R U2 R2 U R
+ZBLL U 70 #1 | ZBLL | R' U2' R U R' U R2' U2' R' U' R U' R'
+ZBLL U 70 #2 | ZBLL | U2 R' U2 R U R' U R2 U2 R' U' R U' R'
+ZBLL U 70 #3 | ZBLL | L' U2 L U L' U L2 U2 L' U' L U' L'
+ZBLL U 70 #4 | ZBLL | L' U2 L U L' U L U2 R U2 R' U' R U' R'
+ZBLL U 71 #1 | ZBLL | R2' U R2' U R U' R' U R2' U2' R' U R' U R U' R'
+ZBLL U 71 #2 | ZBLL | R' U R U2 R' U' R U' R U R' U' R' U' R U R U' R'
+ZBLL U 71 #3 | ZBLL | x D' R' U R D R2 D2 R U' R' D2 R l
+ZBLL U 71 #4 | ZBLL | U R2 U R2 U R U' R' U R2 U2 R' U R' U R U' R'
+ZBLL U 71 #5 | ZBLL | U' R U R' U R U' R2 U' R' U' R U R' U' R2 U2 R
+ZBLL U 72 #1 | ZBLL | R' U' R U' R' U2' R U2' R U R' U R U2' R'
+ZBLL U 72 #2 | ZBLL | U' R U R' U R U2 R' U2 R' U' R U' R' U2 R
+ZBLL U 72 #3 | ZBLL | U' R U R' U R U2 R' L' U' L U' L' U2 L
+ZBLL U 72 #4 | ZBLL | U L' U' L U' L' U2 L R U R' U R U2 R'
+ZBLL U 72 #5 | ZBLL | U2 R U R' U' R' F D' R U R' D R2 U' R' F'
+ZBLL L 1 #1 | ZBLL | R U R' U R U2' R2' U2' R' D' R U2' R' D R2'
+ZBLL L 1 #2 | ZBLL | U' R' U2 R' D' R U2 R' D R U2 R U R' U R
+ZBLL L 1 #3 | ZBLL | R U' R' U' R U R' U R U R2 F' R U R U' R' F
+ZBLL L 1 #4 | ZBLL | U2 L' U R U' L U R' L U L' U L U2 L'
+ZBLL L 1 #5 | ZBLL | R' U L U' R U L' R U R' U R U2 R'
+ZBLL L 2 #1 | ZBLL | R' U R U R' U2' R U R D R' U2' R D' R'
+ZBLL L 2 #2 | ZBLL | U2 R' U R U R' U2 R U R D R' U2 R D' R'
+ZBLL L 2 #3 | ZBLL | L U L' U L U2 L2 U R U' L U R'
+ZBLL L 2 #4 | ZBLL | U2 R U R' U R U2 R2 U L U' R U L'
+ZBLL L 2 #5 | ZBLL | U2 R' F R U R' F' M U' F2 U F r
+ZBLL L 3 #1 | ZBLL | R' U' R2' D R' U' R D' R2' U2' R
+ZBLL L 3 #2 | ZBLL | U R2 D' R U' R' D R2 U' R' U2 R
+ZBLL L 3 #3 | ZBLL | R' U R U2 R D r' U2 r D' R'
+ZBLL L 3 #4 | ZBLL | U R' U' R2 D R' U' R D' R2 U2 R
+ZBLL L 3 #5 | ZBLL | R2 F' R U R' U' R' F R2 U' R' U2 R U2 R
+ZBLL L 4 #1 | ZBLL | R2' D' r U2' r' D R U2' R
+ZBLL L 4 #2 | ZBLL | R2 D' r U2 r' D R U2 R
+ZBLL L 4 #3 | ZBLL | U F U R U' R2 F' R2 U' R' F' U' F R U R'
+ZBLL L 4 #4 | ZBLL | R2 D' L F2 L' D R U2 R
+ZBLL L 4 #5 | ZBLL | R U R' U2 F U' F' U' R U' R' F U' F'
+ZBLL L 5 #1 | ZBLL | R' U2' R2' D R' U2' R D' R2' U R U2' R' U2' R
+ZBLL L 5 #2 | ZBLL | U' R' U2 R2 D R' U2 R D' R2 U R U2 R' U2 R
+ZBLL L 5 #3 | ZBLL | R' F' r U2 R' D R U' R' D' R2 U' r' F
+ZBLL L 5 #4 | ZBLL | S R2 S' D' R U2 R' D R' U2 R2 U2 R'
+ZBLL L 5 #5 | ZBLL | U F U R U2 R' U R U2 R2 F R F' R U' R' F'
+ZBLL L 6 #1 | ZBLL | R2' D' R U2' R' D R U2' R
+ZBLL L 6 #2 | ZBLL | R2 D' R U2 R' D R U2 R
+ZBLL L 6 #3 | ZBLL | U' F x R2 D2 R U R' D2 R U' R x' F'
+ZBLL L 6 #4 | ZBLL | U2 L2 D' L U2 L' D L U2 L
+ZBLL L 7 #1 | ZBLL | R' U R U R' U2' R y U2' R U' R' U2' R U' R'
+ZBLL L 7 #2 | ZBLL | U' R' U R U R' U2 R y U2 R U' R' U2 R U' R'
+ZBLL L 7 #3 | ZBLL | R D r' U2 r D' R' U2 R' U R U R' U R
+ZBLL L 7 #4 | ZBLL | U' R' U R U R' U2 R U' D' R U' R' U2 R U' R' D
+ZBLL L 7 #5 | ZBLL | U' R' U R U R' U2 R D' U' R U' R' U2 R U' R' D
+ZBLL L 8 #1 | ZBLL | R U2' F U F' R' U F U2' F' R U2' R'
+ZBLL L 8 #2 | ZBLL | U2 F R U R' U' R2 D R' U' R D' R2 U' R U R' F'
+ZBLL L 8 #3 | ZBLL | U R B R' U2 R B' R2 D2 r U' r' D2 R
+ZBLL L 8 #4 | ZBLL | U2 F R U R2 D' R U' R' D R2 U' R' U' R U R' F'
+ZBLL L 8 #5 | ZBLL | R U' R2 U' R2 F' R U R' U' R' F U2 R'
+ZBLL L 9 #1 | ZBLL | R U' R U D R' U R U2' R' U R D' R' U R'
+ZBLL L 9 #2 | ZBLL | R2 D' R U2 R' U' D R' U' R2 U R U R2
+ZBLL L 9 #3 | ZBLL | U' R2 D R' U R D' R2 U' R U' R' U2 R U' R' U2 R U R'
+ZBLL L 9 #4 | ZBLL | R' U2 F U F' R F U2 R' U' R U F'
+ZBLL L 9 #5 | ZBLL | R' U2 R U' R' U' R2 D r' U2 r D' R2 U R
+ZBLL L 10 #1 | ZBLL | R U L' U R' U' L U' R U R' U R U' R'
+ZBLL L 10 #2 | ZBLL | U' R2 F' R U2 R U2 R' F U' R U R' U' R
+ZBLL L 10 #3 | ZBLL | U R U L' U R' U' L U' R U R' U R U' R'
+ZBLL L 10 #4 | ZBLL | R2 D' R U2 R' D R U' R' U' R' U' R' U R U R2
+ZBLL L 10 #5 | ZBLL | r' B r U' r2 U R B2 R U R2 U r2
+ZBLL L 11 #1 | ZBLL | R' U R U' R' U' R U2' R D R' U' R D' R2' U' R
+ZBLL L 11 #2 | ZBLL | U' R' U R U' R' U' R U2 R D R' U' R D' R2 U' R
+ZBLL L 11 #3 | ZBLL | U R' U' R U' R' U R F U' R' U' R U F' R' U2 R
+ZBLL L 11 #4 | ZBLL | R D R' U2 R D' R' U R' U R U' R' U' R U R' U' R
+ZBLL L 11 #5 | ZBLL | U2 f U2 r F' R U R' U' R' F M U2 f'
+ZBLL L 12 #1 | ZBLL | R U R' U2' F2' R U2' R' U2' R' F2' R2' U R'
+ZBLL L 12 #2 | ZBLL | F U R U' R D R' U' R D' R2 U R U R' F'
+ZBLL L 12 #3 | ZBLL | U R2 U' R2 U' R U2 D' R U' R' U' D R U R2
+ZBLL L 12 #4 | ZBLL | U' R U R' U2 F2 R U2 R' U2 R' F2 R2 U R'
+ZBLL L 12 #5 | ZBLL | U R' U' R U' R' U R U' R' U R U L U' R' U R L'
+ZBLL L 13 #1 | ZBLL | R2' B2' R' U2' R' U2' R B2' R' U R U' R'
+ZBLL L 13 #2 | ZBLL | U2 R' U' R U D' R U' R U R U' R2 D
+ZBLL L 13 #3 | ZBLL | R U R D R' U R r' U2 r D' R2
+ZBLL L 13 #4 | ZBLL | U2 R2 B2 R' U2 R' U2 R B2 R' U R U' R'
+ZBLL L 13 #5 | ZBLL | R U R D R' U M U2 r D' R2
+ZBLL L 14 #1 | ZBLL | R' D' R U R' D R2' U' R' U R U R' U' R U R'
+ZBLL L 14 #2 | ZBLL | U' R' D' R U R' D R2 U' R' U R U R' U' R U R'
+ZBLL L 14 #3 | ZBLL | R' D R2 U' R' U R U R' U' R U R2 D' R
+ZBLL L 14 #4 | ZBLL | U2 R' U' R U R U f' U' F R U' R' S
+ZBLL L 14 #5 | ZBLL | R D' R' U R2 U' R2 U' R2 U2 R' D R'
+ZBLL L 15 #1 | ZBLL | R U R' U R U R' U2' L R U' R' U L'
+ZBLL L 15 #2 | ZBLL | U R U R' U R U R' U2 L R U' R' U L'
+ZBLL L 15 #3 | ZBLL | U2 R' U' R U F U' R' U2 R U F' R' U2 R
+ZBLL L 15 #4 | ZBLL | U' L U L' U L U L' U2 L R U' L' U R'
+ZBLL L 15 #5 | ZBLL | S R' U R2 U' F U R2 U' F' R S'
+ZBLL L 16 #1 | ZBLL | F R U R' U' R' F' U2' R U R U' R2' U2' R
+ZBLL L 16 #2 | ZBLL | U2 F R U R' U' R' F' U2 R U R U' R2 U2 R
+ZBLL L 16 #3 | ZBLL | M U' r U R' U' R' F R F' M U M'
+ZBLL L 16 #4 | ZBLL | U' F U2 F' U F U' R U' R' U' R U2 R' U2 F'
+ZBLL L 16 #5 | ZBLL | L2 U2 L U' L' U L' U2 L' U' R U' L' U R'
+ZBLL L 17 #1 | ZBLL | R L U2' L' U' R' U2' R' L U L' U' R2' U2' R'
+ZBLL L 17 #2 | ZBLL | R' U' R U' R2 F' R U R U' R' F U R U' R' U2 R
+ZBLL L 17 #3 | ZBLL | R2 D' R U2 R' D R U R U' R' U R U' R' U R U' R' U2 R
+ZBLL L 17 #4 | ZBLL | U' R F R' U R U' R' U R U' F' R2 F' R U R U' R' F
+ZBLL L 17 #5 | ZBLL | R U R D R' U' R D' r2 U' M2 U2 M2 U' M2
+ZBLL L 18 #1 | ZBLL | x' D R U' R' D' R U R' x
+ZBLL L 18 #2 | ZBLL | U' r U R' U' r' F R F'
+ZBLL L 18 #3 | ZBLL | R U R D R' U' R D' R2
+ZBLL L 18 #4 | ZBLL | R' F' R U R' U' R' F R U R
+ZBLL L 18 #5 | ZBLL | x R' U' R D' R' U R D x'
+ZBLL L 19 #1 | ZBLL | D' R2' U R' U' R' U R' D U2' R' U2' R
+ZBLL L 19 #2 | ZBLL | U2 R U R D R' U2 R D' R' U' R' U R U' R' U' R U' R'
+ZBLL L 19 #3 | ZBLL | U R2 U R' U' R' U R' U2 D R' U2 R D'
+ZBLL L 19 #4 | ZBLL | L U2 r' D' F r U' r' F' D r U' L'
+ZBLL L 19 #5 | ZBLL | U2 R U2 R' f' L U L' U' L' f R U' R'
+ZBLL L 20 #1 | ZBLL | R F U R' U' R U' R' U' R U F' R'
+ZBLL L 20 #2 | ZBLL | U' R U R' U' R U' R' L U' R U R' L'
+ZBLL L 20 #3 | ZBLL | U' R U S' R' U' R S R2 F R F'
+ZBLL L 20 #4 | ZBLL | U2 x' D R U' R' U R' U' D R' U R D2 x
+ZBLL L 20 #5 | ZBLL | F U R' F2 R U' F' U' R U2 R' r U r'
+ZBLL L 21 #1 | ZBLL | R U' R' U' R U R D R' U2' R D' R' U' R'
+ZBLL L 21 #2 | ZBLL | U' R U' R' U' R U R D R' U2 R D' R' U' R'
+ZBLL L 21 #3 | ZBLL | U2 f R' F' U2 R' U2 R U2 S'
+ZBLL L 21 #4 | ZBLL | F U' B' R2 U' R2 U R2 F' B
+ZBLL L 21 #5 | ZBLL | U' R U' r' U2 F' U2 F U2 M'
+ZBLL L 22 #1 | ZBLL | x M U R' U' L U R U R' U' R U' R'
+ZBLL L 22 #2 | ZBLL | U2 R L' U R' U' L U R U R' U' R U' R'
+ZBLL L 22 #3 | ZBLL | U R' U' R U R' U' R2 D R' U2 R D' R' U R' U R
+ZBLL L 22 #4 | ZBLL | S' R U R' S R U' R' U' R U R' U' R' F R F'
+ZBLL L 22 #5 | ZBLL | U' f' L' U L U' f R U R' U' R U' R'
+ZBLL L 23 #1 | ZBLL | R U2' R' U2' R' F R U R U' R' F'
+ZBLL L 23 #2 | ZBLL | U' R U2 R' U2 R' F R U R U' R' F'
+ZBLL L 23 #3 | ZBLL | U R' U' R U2 R' F R U R' U' R' F' R U' R
+ZBLL L 23 #4 | ZBLL | U R' U' R U2 R' U' R y R U R' U2 R U R'
+ZBLL L 23 #5 | ZBLL | U' L' U' L U L F L' U2 L' U2 L F'
+ZBLL L 24 #1 | ZBLL | F' U' r' F2' r U' r' F' r F
+ZBLL L 24 #2 | ZBLL | U' F' U' r' F2 r U F R U' R'
+ZBLL L 24 #3 | ZBLL | U' F' U' L' U2 L U' L' U' L F
+ZBLL L 24 #4 | ZBLL | U2 R' U' R U' R' U R' F' R U R U' R' F R
+ZBLL L 24 #5 | ZBLL | U B' U' R' U2 R U' R' U' R B
+ZBLL L 25 #1 | ZBLL | R2' F2' R U2' R U2' R' F2' R U' R' U R
+ZBLL L 25 #2 | ZBLL | U2 R' U' R' D' R U' M' U2 r' D R2
+ZBLL L 25 #3 | ZBLL | R2 F2 R U2 R U2 R' F2 R U' R' U R
+ZBLL L 25 #4 | ZBLL | R U R' U' D R' U R' U' R' U R2 D'
+ZBLL L 25 #5 | ZBLL | U2 R' U' R' D' R U' R' r U2 r' D R2
+ZBLL L 26 #1 | ZBLL | L' U' L U' L' U' L U2' R' L' U L U' R
+ZBLL L 26 #2 | ZBLL | U R' U' R U' R' U' R U2 L' R' U R U' L
+ZBLL L 26 #3 | ZBLL | U2 S R U' R2 U B' U' R2 U B R' S'
+ZBLL L 26 #4 | ZBLL | U' R' U2 R' U' D R' U' R D' R U R U R2
+ZBLL L 26 #5 | ZBLL | U R' U2 R2 U R2 U R F' R U2 R' U2 R' F R
+ZBLL L 27 #1 | ZBLL | R D R' U' R D' R2' U R U' R' U' R U R' U' R
+ZBLL L 27 #2 | ZBLL | U2 F R2 D R' U' R D' R2 U' R U2 R' U' F'
+ZBLL L 27 #3 | ZBLL | U' R D R' U' R D' R2 U R U' R' U' R U R' U' R
+ZBLL L 27 #4 | ZBLL | R U R' U' R' U' F R f' R' U R S
+ZBLL L 27 #5 | ZBLL | U R2 U R2 U R2 U' R D R' U' R D' R
+ZBLL L 28 #1 | ZBLL | R' U2' R2' U R' U' R' U2' F' R U2' R U2' R' F
+ZBLL L 28 #2 | ZBLL | U R' U2 R2 U R' U' R' U2 F' R U2 R U2 R' F
+ZBLL L 28 #3 | ZBLL | R' U2 R U' R' D R' U R U R' U2 R U' D' R
+ZBLL L 28 #4 | ZBLL | M U R' F' r U r U' r' F M U' M'
+ZBLL L 28 #5 | ZBLL | R2 U2 R' U R U' R U2 R U L' U R U' L
+ZBLL L 29 #1 | ZBLL | R' F' r U R U' r' F
+ZBLL L 29 #2 | ZBLL | U2 R' U' R' D' R U R' D R2
+ZBLL L 29 #3 | ZBLL | U' F R F' r U R' U' r'
+ZBLL L 29 #4 | ZBLL | U R' F' r U R U' r' F
+ZBLL L 29 #5 | ZBLL | U l' U' L U R U' r' F
+ZBLL L 30 #1 | ZBLL | R U2' R' U2' R U' R' U L' U R U' L U' R'
+ZBLL L 30 #2 | ZBLL | U F R U R' U' R U R' U' F' R U R' U' R' F R F'
+ZBLL L 30 #3 | ZBLL | U' R U2 R' U2 R U' R' U r' F R F' r U' R'
+ZBLL L 30 #4 | ZBLL | U' R U2 R' U2 R U' R' U L' U R U' L U' R'
+ZBLL L 30 #5 | ZBLL | U r' D' r U' r' F r U' r' F D r2 U r' U' r' F r F'
+ZBLL L 31 #1 | ZBLL | R' U' R U R' U L' R U R' U' L R
+ZBLL L 31 #2 | ZBLL | U' R' U' R U R' U R L' U R' U' R L
+ZBLL L 31 #3 | ZBLL | R U R' U' R U' R' U' F R U R' U' R' F' R
+ZBLL L 31 #4 | ZBLL | R' F' U' F U R U R' U' F U R U' R' F' R
+ZBLL L 31 #5 | ZBLL | U' R' U' R U R' U R r' F R' F' r R
+ZBLL L 32 #1 | ZBLL | R' U2' R F U' R' U R U F' R' U R
+ZBLL L 32 #2 | ZBLL | R' U2 R F U' R' U R U F' R' U R
+ZBLL L 32 #3 | ZBLL | R U2 D' R U' R U R U' R2 D U' R'
+ZBLL L 32 #4 | ZBLL | R' U2 R U' R2 F' R U R U' R' F R U2 R' U R
+ZBLL L 32 #5 | ZBLL | R' U' R' D' R U2 R' D R U R U' R' U R U R' U R
+ZBLL L 33 #1 | ZBLL | R U R' U' R' F' R U2' R U2' R' F
+ZBLL L 33 #2 | ZBLL | U R U R' U' R' F' R U2 R U2 R' F
+ZBLL L 33 #3 | ZBLL | U L' U2 L U2 L F' L' U' L' U L F
+ZBLL L 33 #4 | ZBLL | U r' F2 r U2 r U' r' U' r' F r F
+ZBLL L 33 #5 | ZBLL | U R U R' U2 R U R' y' R' U' R U2 R' U' R
+ZBLL L 34 #1 | ZBLL | R U R' U' R U R2' D' R U2' R' D R U' R U' R'
+ZBLL L 34 #2 | ZBLL | U' F U R' U' R F' R' U' R U R' U R
+ZBLL L 34 #3 | ZBLL | U R U R' U' R U R2 D' R U2 R' D R U' R U' R'
+ZBLL L 34 #4 | ZBLL | x' M' U' R U L' U' R' U' R U R' U R
+ZBLL L 34 #5 | ZBLL | L R' U' R U L' U' R' U' R U R' U R
+ZBLL L 35 #1 | ZBLL | R' U R U R' U' R' D' R U2' R' D R U R
+ZBLL L 35 #2 | ZBLL | U' R' U R U R' U' R' D' R U2 R' D R U R
+ZBLL L 35 #3 | ZBLL | F' U f U2 R U2 R' U2 S'
+ZBLL L 35 #4 | ZBLL | U r' F R U2 F U2 F' U2 M'
+ZBLL L 35 #5 | ZBLL | U' R' U r U2 B U2 B' U2 M
+ZBLL L 36 #1 | ZBLL | F U R U2' R' U R U R' F'
+ZBLL L 36 #2 | ZBLL | U F U R U2 R' U R U R' F'
+ZBLL L 36 #3 | ZBLL | L U2 R' U2 R U2 L' U' R' U R
+ZBLL L 36 #4 | ZBLL | U2 R U2 r' F2 r U2 R' U' L' U L
+ZBLL L 37 #1 | ZBLL | R U2' R D R' U2' R D' R' U2' R' U' R U' R'
+ZBLL L 37 #2 | ZBLL | U' R U2 R D R' U2 R D' R' U2 R' U' R U' R'
+ZBLL L 37 #3 | ZBLL | z U R' D' R U' R' D U' R' U R' U' R2 U z'
+ZBLL L 37 #4 | ZBLL | U2 R U' L' U R' U' L R' U' R U' R' U2 R
+ZBLL L 37 #5 | ZBLL | U2 S R U' R' U' F' U2 F U R U' R' S'
+ZBLL L 38 #1 | ZBLL | R2' D R' U R D' R2' U R U2' R'
+ZBLL L 38 #2 | ZBLL | U R U R2 D' R U R' D R2 U2 R'
+ZBLL L 38 #3 | ZBLL | U R U R' U R U' R' U' R' F R U R U' R' F'
+ZBLL L 38 #4 | ZBLL | U R2 D R' U R D' R2 U R U2 R'
+ZBLL L 39 #1 | ZBLL | R U' R' U' R U2' R' U' R' D' R U2' R' D R
+ZBLL L 39 #2 | ZBLL | R U' R' U' R U2 R' U' R' D' R U2 R' D R
+ZBLL L 39 #3 | ZBLL | R' U' R U' R' U2 R2 U' L' U R' U' L
+ZBLL L 39 #4 | ZBLL | U F R' F' U' F R S U R2 U' R' f'
+ZBLL L 39 #5 | ZBLL | R' U' R U' R' U2 R2 U' r' F R' F' r
+ZBLL L 40 #1 | ZBLL | R2' D r' U2' r D' R' U2' R'
+ZBLL L 40 #2 | ZBLL | U2 R2 D r' U2 r D' R' U2 R'
+ZBLL L 40 #3 | ZBLL | R' U r' F R F' r U2 R' U R
+ZBLL L 40 #4 | ZBLL | R' U2 R U R2 F' R U R U' R' F R
+ZBLL L 40 #5 | ZBLL | U F' R U R' F' R U R' U' R' F R2 U' R' F
+ZBLL L 41 #1 | ZBLL | R2' D R' U2' R D' R' U2' R'
+ZBLL L 41 #2 | ZBLL | U2 R2 D R' U2 R D' R' U2 R'
+ZBLL L 41 #3 | ZBLL | L2 D L' U2 L D' L' U2 L'
+ZBLL L 41 #4 | ZBLL | U' R U R' U2 R' D' R U2 R' D R2 U' R'
+ZBLL L 42 #1 | ZBLL | R U2' R2' D' R U2' R' D R2' U' R' U2' R U2' R'
+ZBLL L 42 #2 | ZBLL | U' R U2 R2 D' R U2 R' D R2 U' R' U2 R U2 R'
+ZBLL L 42 #3 | ZBLL | r U R' U R' D' R U R' D R U r' F R F'
+ZBLL L 42 #4 | ZBLL | U2 S R2 S' D R' U2 R D' R U2 R2 U2 R
+ZBLL L 42 #5 | ZBLL | U R U' r2 B2 r U r' B2 r U' F R' F' r
+ZBLL L 43 #1 | ZBLL | R' U' R U R U R' U' R' U F R U R U' R' F'
+ZBLL L 43 #2 | ZBLL | U R' F' R U2 R' F R2 D2 r' U r D2 R'
+ZBLL L 43 #3 | ZBLL | U R' F' R U2 R' F R2 u2 R' F R u2 R'
+ZBLL L 43 #4 | ZBLL | U2 R' U R D' R U R' D R2 U' R U R U2 R
+ZBLL L 44 #1 | ZBLL | R U2' R2' U' R F' U' R' U2' R U F R U' R'
+ZBLL L 44 #2 | ZBLL | U2 R' D' r U2 r' D R U2 R U' R' U' R U' R'
+ZBLL L 44 #3 | ZBLL | R U R' U' R U R2 D' R U R' D R2 U R' U' R U' R'
+ZBLL L 44 #4 | ZBLL | R U R' F' U' F2 D R' U R' U' R D' F'
+ZBLL L 44 #5 | ZBLL | U' R U' R' U' R U2 R' U D R' U R U2 R' U R D'
+ZBLL L 45 #1 | ZBLL | R U' R' U R U R' U2' R' D' R U R' D R2' U R'
+ZBLL L 45 #2 | ZBLL | U' R U' R' U R U R' U2 R' D' R U R' D R2 U R'
+ZBLL L 45 #3 | ZBLL | R' U2 R U F' R' D U' R U R' D' U R F
+ZBLL L 45 #4 | ZBLL | R F2 U' R2 U' R U2 R' U' R U' R U F2 R'
+ZBLL L 45 #5 | ZBLL | U2 F U R F R' F R D R' D' F2 U' R' F'
+ZBLL L 46 #1 | ZBLL | R' U' L U' R U L' U R' U' R U' R' U R
+ZBLL L 46 #2 | ZBLL | U' R U R' U R U' R' U F' R U2 R' U2 R' F R
+ZBLL L 46 #3 | ZBLL | U2 R2 F2 R2 U R U2 R' U' R U R F2 R' U2 R'
+ZBLL L 46 #4 | ZBLL | R D' R' U R2 D' r' D2 r' U' r2 D' R2
+ZBLL L 46 #5 | ZBLL | U R U B2 U2 B2 R2 D' R U' R2 D R2
+ZBLL L 47 #1 | ZBLL | R' U R' D' U' R U' R' U2' R U' R' D R U' R
+ZBLL L 47 #2 | ZBLL | U' R2 D' R U' R' D R2 U R' U R U2 R' U R U2 R' U' R
+ZBLL L 47 #3 | ZBLL | U R2 U F' R2 U' R2 U' R2 U2 R2 U' F U' R2
+ZBLL L 47 #4 | ZBLL | U R' U R' U' D' R U' R' U2 R U' R' D R U' R
+ZBLL L 47 #5 | ZBLL | U2 R U2 R' U R U R2 D' r U2 r' D R2 U' R'
+ZBLL L 48 #1 | ZBLL | L' U' L U2' F2' L' U2' L U2' L F2' L2' U' L
+ZBLL L 48 #2 | ZBLL | U R U R' U R U' R' U R U' R' U' L' U R U' R' L
+ZBLL L 48 #3 | ZBLL | U R U R' U R U' R' U R U2 R' r U R' U' r' F R F'
+ZBLL L 48 #4 | ZBLL | U R U R' U R U' R' U R U' R' U' r' F R F' M'
+ZBLL L 48 #5 | ZBLL | U R' F R F' U R' D' r U' r' D U' F' U F R
+ZBLL L 49 #1 | ZBLL | r U2' R r2' F R' F' r2' U2' r'
+ZBLL L 49 #2 | ZBLL | r U2 R r2 F R' F' r2 U2 r'
+ZBLL L 49 #3 | ZBLL | r U2 r2 R F R' F' r2 U2 r'
+ZBLL L 49 #4 | ZBLL | U2 R' U2 R U R2 F R F' R' F R F' R' F R F' U R
+ZBLL L 49 #5 | ZBLL | U' R' F2 R2 r' F' r U R2 F2 R
+ZBLL L 50 #1 | ZBLL | L' U' L U' x M U' R' U2' L U R U2' R'
+ZBLL L 50 #2 | ZBLL | R' U R U' R' U R U R' U' R U2 R D R' U' R D' R'
+ZBLL L 50 #3 | ZBLL | R' D' R U' R' D R U2 R U' R' U R U R' U' R U R'
+ZBLL L 50 #4 | ZBLL | U' R' U' R U' R' U' F U' F' U' R F U2 F'
+ZBLL L 50 #5 | ZBLL | U' L' U2 L U R U2 L' U' M' x' U' R U' R'
+ZBLL L 51 #1 | ZBLL | R U R' U x M U L U2' R' U' L' U2' L
+ZBLL L 51 #2 | ZBLL | U R U' R' U R U' R' U' R U R' U2 R' D' R U R' D R
+ZBLL L 51 #3 | ZBLL | R U2 R' U' L' U2 R U M' x' U L' U L
+ZBLL L 51 #4 | ZBLL | U2 R U R' U R U' R' F2 R U2 R' U2 R' F2 R2 U' R'
+ZBLL L 51 #5 | ZBLL | U F R U R' M' S R' F R f' R U' r' F'
+ZBLL L 52 #1 | ZBLL | r U2' r2' F R F' r2' R' U2' r'
+ZBLL L 52 #2 | ZBLL | U r U2 r2 F R F' r2 R' U2 r'
+ZBLL L 52 #3 | ZBLL | U2 R' F2 R2 U' r' F R' M' F2 R
+ZBLL L 52 #4 | ZBLL | U r U2 r2 F R F' R' r2 U2 r'
+ZBLL L 52 #5 | ZBLL | U2 R' F2 R2 U' L' U R2 r U2 R x'
+ZBLL L 53 #1 | ZBLL | F R U R' U' F' r U r' U R U' M' U' r'
+ZBLL L 53 #2 | ZBLL | r U R2 D' R U2 R' D R U r' F R F'
+ZBLL L 53 #3 | ZBLL | U F R U R' U' F' r U r' U R U' R' r U' r'
+ZBLL L 53 #4 | ZBLL | U L' U R2 D' R' U2 R D R' U L U R'
+ZBLL L 54 #1 | ZBLL | r U M U R' U' r U' r' F U R U' R' F'
+ZBLL L 54 #2 | ZBLL | U2 F' r U R' U R' D R U' R' D' R U' r' F R
+ZBLL L 54 #3 | ZBLL | r U r' R U R' U' r U' r' F U R U' R' F'
+ZBLL L 54 #4 | ZBLL | U R U2 R2 F R F2 r' U' F2 U r F
+ZBLL L 54 #5 | ZBLL | U R U2 R2 x U R U2 r' B' U2 B r U x'
+ZBLL L 55 #1 | ZBLL | F2' R U' R' U R U R2' F' R U R U' R' F'
+ZBLL L 55 #2 | ZBLL | U R' U R U' R' U' R U' R' U2 R' D' R U' R' D R2
+ZBLL L 55 #3 | ZBLL | U2 x' r2 U' r U2 R' F R U2 r2 F L'
+ZBLL L 55 #4 | ZBLL | U' F R U R' U' R' F R2 U' R' U' R U R' F2
+ZBLL L 55 #5 | ZBLL | R D R' U R D' R2 U' R U R' U R U R' U' R
+ZBLL L 56 #1 | ZBLL | R' U' F R U' R' U R U R2' F' R U R U' R' U R
+ZBLL L 56 #2 | ZBLL | U2 B' R U R' U' R' F R2 U' R' U' R U R' S z'
+ZBLL L 56 #3 | ZBLL | R U' R' U R U R' U R U' R2 D' R U R' D R
+ZBLL L 56 #4 | ZBLL | U M' U' r U2 R' F R U2 r2 F R
+ZBLL L 56 #5 | ZBLL | U R' F' r2 U2 R' F' R U2 r' U M
+ZBLL L 57 #1 | ZBLL | R2' F' R U R U' R' F R U' R' U R
+ZBLL L 57 #2 | ZBLL | U' R' U' R U R' F' R U R' U' R' F R2
+ZBLL L 57 #3 | ZBLL | U r U2 R2 F R F' R U2 r'
+ZBLL L 57 #4 | ZBLL | R U2 L' U R' U' L R U2 R'
+ZBLL L 57 #5 | ZBLL | U2 B' R U R' F' R U R' U' R' F R2 U' R' U' B
+ZBLL L 58 #1 | ZBLL | F U R U2' R' U2' R U R' U R U' R' F'
+ZBLL L 58 #2 | ZBLL | U F R U R2 F R F' R U' R' F'
+ZBLL L 58 #3 | ZBLL | F R U R' U' R U' R' U2 R U2 R' U' F'
+ZBLL L 58 #4 | ZBLL | F R U R' U' R2 x' U' R' U R' D' x
+ZBLL L 58 #5 | ZBLL | F R U R' F R' F' R2 U' R' F'
+ZBLL L 59 #1 | ZBLL | R U R' L' U2' R U R' U2' L
+ZBLL L 59 #2 | ZBLL | U' L' U2 R U' R' U2 L R U' R'
+ZBLL L 59 #3 | ZBLL | r' U2 R2 B' R' B R' U2 r
+ZBLL L 59 #4 | ZBLL | U F R U R' U' F' r U R' U R U2 r'
+ZBLL L 59 #5 | ZBLL | L U L' U' L F L' U' L U L F' L2
+ZBLL L 60 #1 | ZBLL | F U R U2' R D R' U R D' R' U' R' U R U R' F'
+ZBLL L 60 #2 | ZBLL | U2 R U R' U F' R U2 R' U' R' U' R' F R U R
+ZBLL L 60 #3 | ZBLL | U F U' R' U R D R' U R U D' F' R' U R
+ZBLL L 60 #4 | ZBLL | R' U2 R2 U R' F' R U R' U' R' F R2 U' R' U' R' U2 R
+ZBLL L 60 #5 | ZBLL | U' F R U' R' U' R U R' U R' D' R U' R' D R2 U R' U' F'
+ZBLL L 61 #1 | ZBLL | R U2' R2' U2' R' U R' U' R U2' R U2' R U2' R'
+ZBLL L 61 #2 | ZBLL | R2 U R' U' R' U R U R' U R U' R U' R2
+ZBLL L 61 #3 | ZBLL | U' R U2 R' U' R U' R2 U2 R U R' U' R U R' U R
+ZBLL L 61 #4 | ZBLL | U2 R' U2 R' U' R2 U' R U R' U' R U2 R U' R
+ZBLL L 61 #5 | ZBLL | U2 R U2 R2 U2 R' U R' U' R U2 R U2 R U2 R'
+ZBLL L 62 #1 | ZBLL | R' U' R U' R' U2' R U' R U R' U R U2' R'
+ZBLL L 62 #2 | ZBLL | R' U' R U' R' U2 R U' R U R' U R U2 R'
+ZBLL L 62 #3 | ZBLL | U2 L' U' L U' L' U2 L U R U R' U R U2 R'
+ZBLL L 63 #1 | ZBLL | R' U2' R U R' U R U' R U2' R' U' R U' R'
+ZBLL L 63 #2 | ZBLL | R' U2 R U R' U R U' R U2 R' U' R U' R'
+ZBLL L 63 #3 | ZBLL | U2 L' U2 L U L' U L U' L U2 L' U' L U' L'
+ZBLL L 64 #1 | ZBLL | R2' U' R U' R U R' U R U R' U' R' U R2'
+ZBLL L 64 #2 | ZBLL | U2 R2 U' R U' R U R' U R U R' U' R' U R2
+ZBLL L 64 #3 | ZBLL | U2 R U R' U R U' R' U R U2 R2 U' R U' R' U2 R
+ZBLL L 64 #4 | ZBLL | U' F' R U2 R' U2 R' F2 R2 U R' U' R U R' U' F'
+ZBLL L 64 #5 | ZBLL | U2 R' U' R U' R' U2 R U' R U2 R' U' R U R' U' R U' R'
+ZBLL L 65 #1 | ZBLL | R U R' U R U2' R' U R' U' R U' R' U2' R
+ZBLL L 65 #2 | ZBLL | U R U R' U R U2 R' U R' U' R U' R' U2 R
+ZBLL L 66 #1 | ZBLL | R2' U' R U R U' R' U' R U' R' U R' U R2'
+ZBLL L 66 #2 | ZBLL | U R2 U' R U R U' R' U' R U' R' U R' U R2
+ZBLL L 66 #3 | ZBLL | U2 R' U2 R U R' U R2 U2 R' U' R U R' U' R U' R'
+ZBLL L 66 #4 | ZBLL | U' r U r' U R U' R' U R U' R' M' U R U2 r'
+ZBLL L 66 #5 | ZBLL | U' R' U2 R2 U2 R U' R U R' U2 R' U2 R' U2 R
+ZBLL L 67 #1 | ZBLL | R U2' R' U' R U' R' U R' U2' R U R' U R
+ZBLL L 67 #2 | ZBLL | U R U2 R' U' R U' R' U R' U2 R U R' U R
+ZBLL L 67 #3 | ZBLL | U R U2 R' U' R U' R' y R' U2 R U R' U R
+ZBLL L 68 #1 | ZBLL | R2' U R' U R' U' R U' R' U' R U R U' R2'
+ZBLL L 68 #2 | ZBLL | U' R2 U R' U R' U' R U' R' U' R U R U' R2
+ZBLL L 68 #3 | ZBLL | U' R' U' R U' R' U R U' R' U2 R2 U R' U R U2 R'
+ZBLL L 68 #4 | ZBLL | R U R' U R U' R' U R U2 R' L' U' L U' L' U2 L
+ZBLL L 68 #5 | ZBLL | U' R U R' U R U2 R' U R' U2 R U R' U' R U R' U R
+ZBLL L 69 #1 | ZBLL | R' U2' R U R' U R U2' R' U' R U' R' U2' R
+ZBLL L 69 #2 | ZBLL | U R U2 R' U' R U' R' U2 R U R' U R U2 R'
+ZBLL L 69 #3 | ZBLL | R' U2 R U R' U R L' U' L U' L' U2 L
+ZBLL L 69 #4 | ZBLL | U R U2 R' U' R U' R' L U L' U L U2 L'
+ZBLL L 69 #5 | ZBLL | R' U2 R U R' U R U2 R' U' R U' R' U2 R
+ZBLL L 70 #1 | ZBLL | R' U' R U' R' U2' R U2' R' U2' R U R' U R
+ZBLL L 70 #2 | ZBLL | U R U R' U R U2 R' U2 R U2 R' U' R U' R'
+ZBLL L 70 #3 | ZBLL | R' U' R U' R' U2 R U2 R' U2 R U R' U R
+ZBLL L 70 #4 | ZBLL | U R U R' U R U2 R' L U2 L' U' L U' L'
+ZBLL L 70 #5 | ZBLL | R' U' R U' R' U2 R L' U2 L U L' U L
+ZBLL L 71 #1 | ZBLL | R U2' R' U' R U R' U' R U R' U' R U' R'
+ZBLL L 71 #2 | ZBLL | U' R U R' U R U' R' U R U' R' U R U2 R'
+ZBLL L 71 #3 | ZBLL | U2 R' U' R U' R' U R U' R' U R U' R' U2 R
+ZBLL L 71 #4 | ZBLL | U2 R' U2 R U R' U' R U R' U' R U R' U R
+ZBLL L 71 #5 | ZBLL | U' r U r' U R U' R' U R U' R' U R U' R' r U' r'
+ZBLL L 72 #1 | ZBLL | R U2' R' L' U' L U' L' U2' L R U R'
+ZBLL L 72 #2 | ZBLL | R U R' U R U' R' U R U2 R' U' R U2 R' U' R U' R'
+ZBLL L 72 #3 | ZBLL | R U' R' L' U2 L U L' U L R U2 R'
+ZBLL L 72 #4 | ZBLL | U' R U2 R' U2 R' U' R U R U' R' U2 R' U2 R
+ZBLL L 72 #5 | ZBLL | R' U' R' F D' R U R' D R2 U' R' F' R
+ZBLL PI 1 #1 | ZBLL | L R' U' R U' R' U R U2' L' U R' U2' R
+ZBLL PI 1 #2 | ZBLL | U F' r U R' U' r' F R2 U2 R' U' R U' R'
+ZBLL PI 1 #3 | ZBLL | R U2 R' U' R U' R' F R U' R' U' R U2 R' U' F'
+ZBLL PI 1 #4 | ZBLL | R' F R U R' U' R' F' R U R2 U2 R' U' R U' R'
+ZBLL PI 1 #5 | ZBLL | U R' U' F' U F R U R U R' U' R' F R F'
+ZBLL PI 2 #1 | ZBLL | L' R U R' U R U' R' U2' L U' R U2' R'
+ZBLL PI 2 #2 | ZBLL | U' F R' F' r U R U' r2 F2 r U L' U L
+ZBLL PI 2 #3 | ZBLL | U' R U R' U R U2 R' U' R2 D R' U R D' R' U' R'
+ZBLL PI 2 #4 | ZBLL | U2 L' R U R' U R U' R' U2 L U' R U2 R'
+ZBLL PI 2 #5 | ZBLL | U2 R U R' U' R' F R U R U' R' F' U' R' U2 R U R' U R
+ZBLL PI 3 #1 | ZBLL | R U2' R' U' R U' R D' R U' R' D R U R
+ZBLL PI 3 #2 | ZBLL | U' R U2 R' U' R U R' U2 R' F R2 U' R' U' R U R' F'
+ZBLL PI 3 #3 | ZBLL | U R U R D R' U R' U' R U R2 D' R U' R U' R'
+ZBLL PI 3 #4 | ZBLL | R U2 R' U' R U' R D' R U' R' D R U R
+ZBLL PI 3 #5 | ZBLL | U' R' U2 R2 B' U R2 U R2 U' B U' R'
+ZBLL PI 4 #1 | ZBLL | R' U2' R U R' U R' D R' U R D' R' U' R'
+ZBLL PI 4 #2 | ZBLL | U F' R U2 R' U2 R' F U' R U R U' R' U' R' U R
+ZBLL PI 4 #3 | ZBLL | U2 R' U2 R U R' U R' D R' U R D' R' U' R'
+ZBLL PI 4 #4 | ZBLL | U R' D R2 U' R2 D' R U' R' D R2 U2 R2 D' R
+ZBLL PI 4 #5 | ZBLL | U' R U2 R2 F U' R2 U' R2 U F' U R
+ZBLL PI 5 #1 | ZBLL | R U R2' F' U2' R U R' U R2' U2' R' U F R U' R'
+ZBLL PI 5 #2 | ZBLL | U' R U2 R' U' R U R' U' F' R U R' U' R' F R2 U' R'
+ZBLL PI 5 #3 | ZBLL | U' r U2 R' U' R U' r' U R U2 R' U2 R' F R F'
+ZBLL PI 5 #4 | ZBLL | U R' U2 R U' L U2 R' U2 R U2 L' R' U R
+ZBLL PI 5 #5 | ZBLL | L F L' U' L U L F' D L' U L D' L' U2 L'
+ZBLL PI 6 #1 | ZBLL | R' U2' R2' U R2' U R U2' R' F R U R U' R' F'
+ZBLL PI 6 #2 | ZBLL | U2 R' U2 R2 U R2 U R U2 R' F R U R U' R' F'
+ZBLL PI 6 #3 | ZBLL | R U R' U R U' R' U R U' R2 F' R U R U' R' F R U' R'
+ZBLL PI 6 #4 | ZBLL | R' F' R U R' U' R' F D' R U' R' D R U2 R
+ZBLL PI 6 #5 | ZBLL | U R U2 R' U L' U2 R U2 R' U2 L R U' R'
+ZBLL PI 7 #1 | ZBLL | R' U' R U' R' U R U R' F R U R' U' R' F' R2'
+ZBLL PI 7 #2 | ZBLL | R U R' U R U' R2 F' R U2 R U2 R' F R U' R'
+ZBLL PI 7 #3 | ZBLL | U' F R U R' U' R' F' U2 R U R' U R2 U2 R'
+ZBLL PI 7 #4 | ZBLL | U R' D' R U2 R' D R U R U2 R' U R U' R' U' R U' R'
+ZBLL PI 7 #5 | ZBLL | U2 F R U' R' U' R U2 R' U' F' R U2 R' U' R U' R'
+ZBLL PI 8 #1 | ZBLL | F R U' R' U R U2' R' U' R U R' U' F'
+ZBLL PI 8 #2 | ZBLL | U2 F R U' R' U R U2 R' U' R U R' U' F'
+ZBLL PI 8 #3 | ZBLL | U2 f R U R' U' f' R U R' U' R' F R F'
+ZBLL PI 9 #1 | ZBLL | F' R U2' R' U2' R' F R U R U R' U' R U' R'
+ZBLL PI 9 #2 | ZBLL | U F' R U2 R' U2 R' F R U R U R' U' R U' R'
+ZBLL PI 9 #3 | ZBLL | U2 f R2 S' U' R2 U' R2 U R2 F'
+ZBLL PI 9 #4 | ZBLL | F B' R2 B R2 U' R2 U' R2 U R2 F'
+ZBLL PI 9 #5 | ZBLL | U L U2 L' U2 L2 F L' U' L' U L F' U' L'
+ZBLL PI 10 #1 | ZBLL | F U' R U2' R' U2' R U' R' U' R U R' U F'
+ZBLL PI 10 #2 | ZBLL | F U' R U2 R' U2 R U' R' U' R U R' U F'
+ZBLL PI 10 #3 | ZBLL | U' R D' R U2 R' U2 R U' R' U' R U R' D R'
+ZBLL PI 10 #4 | ZBLL | U f U2 R F R' F' R U2 R U2 R2 U2 f'
+ZBLL PI 10 #5 | ZBLL | L' F' L2 U L2 U L2 U2 L2 U F L
+ZBLL PI 11 #1 | ZBLL | R' U R U R' U' R' D' R U' R' D R U' R' D' R U R' D R2'
+ZBLL PI 11 #2 | ZBLL | U2 F R' F' R2 U2 R' U R U2 R' U R U' R2 F R F'
+ZBLL PI 11 #3 | ZBLL | R F R2 U' R2 U' R2 U2 R2 U' F' R'
+ZBLL PI 11 #4 | ZBLL | U' R' U R D' R U R' U2 R U R' U D R' U' R
+ZBLL PI 11 #5 | ZBLL | R' F R U R' U' F' R U' R' U R' F R F' U R
+ZBLL PI 12 #1 | ZBLL | R' U2' R U2' R2' F' R U R U' R' F U R
+ZBLL PI 12 #2 | ZBLL | U' R' U2 R U2 R2 F' R U R U' R' F U R
+ZBLL PI 12 #3 | ZBLL | U L' U2 M' x' D R2 U R2 u' R2 B
+ZBLL PI 12 #4 | ZBLL | U l F l2 U2 F l U2 l2 U' l2 U2 l' U2 l
+ZBLL PI 12 #5 | ZBLL | F' B L2 B' L2 U L2 U L2 U' L2 F
+ZBLL PI 13 #1 | ZBLL | R2' D' R U' R' D R2' U' R2' D' R U2' R' D R2'
+ZBLL PI 13 #2 | ZBLL | U2 R2 D' R U' R' D R2 U' R2 D' R U2 R' D R2
+ZBLL PI 13 #3 | ZBLL | R' U2 R U R' U R2 y R U' R' U' R U2 R' U' F'
+ZBLL PI 13 #4 | ZBLL | U' R' U L' U' R U2 L U' L' U' L U L' U' L
+ZBLL PI 13 #5 | ZBLL | U L' U R' U' L U2 R U' R' U' R U R' U' R
+ZBLL PI 14 #1 | ZBLL | R2' D R' U R D' R2' U R2' D R' U2' R D' R2'
+ZBLL PI 14 #2 | ZBLL | U' R' U2 R U R' U' F' R U R' U' R' F R U2 R
+ZBLL PI 14 #3 | ZBLL | U2 R2 D R' U R D' R2 U R2 D R' U2 R D' R2
+ZBLL PI 14 #4 | ZBLL | U r U R' U R U2 r2 F' r U' L' U L U L F' L' F
+ZBLL PI 14 #5 | ZBLL | L2 D L' U L D' L2 U L2 D L' U2 L D' L2
+ZBLL PI 15 #1 | ZBLL | R' U2' R U R2' D' R U' R' D R2' U R' U R
+ZBLL PI 15 #2 | ZBLL | U R' U2 R U R2 D' R U' R' D R2 U R' U R
+ZBLL PI 15 #3 | ZBLL | U2 R2 D' R U2 R' D R' U R2 U R2 U2 R'
+ZBLL PI 15 #4 | ZBLL | U' R U2 R2 U' R' D R' U' R D' R U2 R
+ZBLL PI 15 #5 | ZBLL | U L U2 L2 U' L' D L' U' L D' L U2 L
+ZBLL PI 16 #1 | ZBLL | R U2' R' U' R2' D R' U R D' R2' U' R U' R'
+ZBLL PI 16 #2 | ZBLL | U' R U2 R' U' R2 D R' U R D' R2 U' R U' R'
+ZBLL PI 16 #3 | ZBLL | U R' U2 R2 U R D' R U R' D R' U2 R'
+ZBLL PI 16 #4 | ZBLL | U' L' U2 L2 U L D' L U L' D L' U2 L'
+ZBLL PI 16 #5 | ZBLL | U2 R2 D R' U2 R D' R U' R2 U' R2 U2 R
+ZBLL PI 17 #1 | ZBLL | R2' D' R U2' R' D R2' U R' U R U R' U2' R U R' U R
+ZBLL PI 17 #2 | ZBLL | U2 R' U' R U' R' U F' R U R' U' R' F R2 U' R' U R
+ZBLL PI 17 #3 | ZBLL | U2 R' U' R U' R U R2 U R2 U L' U R' U' L
+ZBLL PI 17 #4 | ZBLL | U' R' U' R F D R' U R U' R' U R D' R' U' R F'
+ZBLL PI 17 #5 | ZBLL | R U2 R D R2 D2 R U' R' D2 R U' R D' R2
+ZBLL PI 18 #1 | ZBLL | R' F' R U2' R U2' R' F R' U' R2' U' R' U R' U R
+ZBLL PI 18 #2 | ZBLL | F R' F' R U2 R U2 R' U' R' F2 r U r' F R
+ZBLL PI 18 #3 | ZBLL | U2 R U R' U R' U' R2 U' R2 U' L U' R U L'
+ZBLL PI 18 #4 | ZBLL | U R' D' R U R' D R2 U R' U2 R U2 R' U R U2 R'
+ZBLL PI 18 #5 | ZBLL | R' U2 R' D' R2 D2 R' U R D2 R' U R' D R2
+ZBLL PI 19 #1 | ZBLL | R U R' U R U2' R' F R U' R' U' R U2' R' U' F'
+ZBLL PI 19 #2 | ZBLL | U R U R' U R U2 R' F R U' R' U' R U2 R' U' F'
+ZBLL PI 19 #3 | ZBLL | U2 R2 D' r U2 r' D R' U R2 U R2 U2 R'
+ZBLL PI 19 #4 | ZBLL | U R U' L U L2 R' U2 L U L' U L U L U' L'
+ZBLL PI 19 #5 | ZBLL | U' L U' R U R2 L' U2 R U R' U R U R U' R'
+ZBLL PI 20 #1 | ZBLL | r' F' r U R U2' r' F2' r U' R' U R U2' R'
+ZBLL PI 20 #2 | ZBLL | U' F R U' R' U' R U2 R' U' F' U R U R' U R U2 R'
+ZBLL PI 20 #3 | ZBLL | U' R' U' R f U R U2 R' U2 R' U2 R2 U R' f'
+ZBLL PI 20 #4 | ZBLL | R' U' R D' R U' R' U2 R U2 R U R U' R2 D
+ZBLL PI 20 #5 | ZBLL | U R U R' U' R' U2 R2 D R' U R D' R2 U R2 U2 R'
+ZBLL PI 21 #1 | ZBLL | R U R' U R U L' U R' U' L
+ZBLL PI 21 #2 | ZBLL | R U R' U R U r' F R' F' r
+ZBLL PI 21 #3 | ZBLL | U R' F R U R' U' R' F' R U' R U R' U R
+ZBLL PI 21 #4 | ZBLL | R U R2 D' R U2 R' D R U' R U2 R'
+ZBLL PI 22 #1 | ZBLL | R U R' U R U2' R D' R U' R' D R U R
+ZBLL PI 22 #2 | ZBLL | U R' F R' F' R2 U' r' U r U' r' U' r
+ZBLL PI 22 #3 | ZBLL | U R U' L' U R2 U' R L U2 R' U' R
+ZBLL PI 22 #4 | ZBLL | U R U R' U R U2 R D' R U' R' D R U R
+ZBLL PI 22 #5 | ZBLL | U l' U R' U' x' R2 U' r' U r U' r' U' r
+ZBLL PI 23 #1 | ZBLL | R' U' R U' R' U2' R' D R' U R D' R' U' R'
+ZBLL PI 23 #2 | ZBLL | U' R U R2 F R F' r U' r' U r U r'
+ZBLL PI 23 #3 | ZBLL | U' l U' R U R' l' U r U' r' U r U r'
+ZBLL PI 23 #4 | ZBLL | U R U2 R' U' R U' R' U L' U R U' L U R'
+ZBLL PI 23 #5 | ZBLL | U' R' U' R U' R' U2 R' D R' U R D' R' U' R'
+ZBLL PI 24 #1 | ZBLL | L' U' L U' L' U' R U' L U R'
+ZBLL PI 24 #2 | ZBLL | R' F' R U2 R U2 R' F U' R U' R'
+ZBLL PI 24 #3 | ZBLL | R' U' R U' R' U' L U' R U L'
+ZBLL PI 24 #4 | ZBLL | R' U' R2 D R' U2 R D' R' U R' U2 R
+ZBLL PI 24 #5 | ZBLL | U2 L' U' L U' L' U' R U' L U R'
+ZBLL PI 25 #1 | ZBLL | R' U' R U' R' U R U' R2' D' R U R' D R U R
+ZBLL PI 25 #2 | ZBLL | U' R' U' R U' R' U R U' R2 D' R U R' D R U R
+ZBLL PI 25 #3 | ZBLL | U2 F U R' U' R F' U' R' U R U' R' U2 R
+ZBLL PI 25 #4 | ZBLL | U' R' U R' F R2 U R' U' R U R' U' F' R U2 R' U R
+ZBLL PI 25 #5 | ZBLL | U' R' U' R U' R' U R U2 R D R' U R D' R2 U2 R
+ZBLL PI 26 #1 | ZBLL | F' R U R' U' R' F R U' R U' R' U' R U R' U R U R'
+ZBLL PI 26 #2 | ZBLL | U' R2 F2 R2 U' R U R' U R2 F2 R' U2 R'
+ZBLL PI 26 #3 | ZBLL | R U2 R2 U' R2 U' R' U2 R' F R U R' U' R' F' R2
+ZBLL PI 26 #4 | ZBLL | U F' R U R' U' R' F R U' R U' R' U' R U R' U R U R'
+ZBLL PI 26 #5 | ZBLL | R' U2 R U R U2 R' U2 R' F' R U2 R U2 R' F R' U R
+ZBLL PI 27 #1 | ZBLL | R U2' R' U' R U R' U2' L' U R U' R' L
+ZBLL PI 27 #2 | ZBLL | R U R D R' U R D' R2 U' R U R' U' R U' R'
+ZBLL PI 27 #3 | ZBLL | R U2 R' U' R U R' U2 r' F R F' M'
+ZBLL PI 27 #4 | ZBLL | R U2 R' U' R U R' U2 L' U R U' M' x'
+ZBLL PI 28 #1 | ZBLL | R' F R U R' U' R' F' R2' U' R' U R U' R' U2' R
+ZBLL PI 28 #2 | ZBLL | R' F R U R' U' R' F' R2 U' R' U R U' R' U2 R
+ZBLL PI 28 #3 | ZBLL | U' R U R' U R2 F2 R' U2 R' U2 R2 F2 R2
+ZBLL PI 28 #4 | ZBLL | U F' R U R' U R U' R' U' R' F R U' R U' R' U R U R'
+ZBLL PI 28 #5 | ZBLL | U R' U' F R F2 R2 F R U F' R U' F
+ZBLL PI 29 #1 | ZBLL | R U2' R' U2' R' F R2' U' R' U2' R U2' R' U' F'
+ZBLL PI 29 #2 | ZBLL | U2 R U2 R' U2 R' F R2 U' R' U2 R U2 R' U' F'
+ZBLL PI 29 #3 | ZBLL | U2 R' U' R' D' R U' D R' D' R U2 R' D R D' R' D R2
+ZBLL PI 29 #4 | ZBLL | U2 R U2 R' U2 l' U R' z' R' U' R U' r'
+ZBLL PI 29 #5 | ZBLL | U2 R U2 R' U2 R' F R2 l U' R' U R' D' x
+ZBLL PI 30 #1 | ZBLL | R U R' U' R' F R2' U R' U' R U R' U' F'
+ZBLL PI 30 #2 | ZBLL | R U R' U' R' F R2 U R' U' R U R' U' F'
+ZBLL PI 30 #3 | ZBLL | R U R' U' l' U R2 x' U R' U' R U R' U' F'
+ZBLL PI 31 #1 | ZBLL | x U R' U' R U2' L U L' U x' U' R U' R' U' R U' R'
+ZBLL PI 31 #2 | ZBLL | U R U2 R' U' R U R' U' R' D' R U' R' D R2 U' R' U R U' R'
+ZBLL PI 31 #3 | ZBLL | R U2 R' U R2 D R' U2 R D' R2 U' R U2 R' U' R U R'
+ZBLL PI 31 #4 | ZBLL | U R' U2 R U' D' R2 D R2 U' R' D' R D R' U R2
+ZBLL PI 31 #5 | ZBLL | U' R U R' U R2 F2 U R U R2 U' R' U' F2 R2
+ZBLL PI 32 #1 | ZBLL | r' F' r U r U2' r' F2' U' R U R' U' R U' R'
+ZBLL PI 32 #2 | ZBLL | r' F' r U r U2 r' F2 U' R U R' U' R U' R'
+ZBLL PI 32 #3 | ZBLL | U' F U R U' R' S R' D' R U R' D R2 U' R' f'
+ZBLL PI 32 #4 | ZBLL | U2 R U R' U R U R' U' R U2 R' U2 R' D' R U' R' D R
+ZBLL PI 32 #5 | ZBLL | U' F' U' F R U R' F R' F' R2 U R' U' R U' R'
+ZBLL PI 33 #1 | ZBLL | l U2' l' U2' R' U2' R B2' U R' U R
+ZBLL PI 33 #2 | ZBLL | R U R' U R U2 R' U' R U' L' U R' U' L
+ZBLL PI 33 #3 | ZBLL | R B2 R' U2 R' U2 R B2 U R' U R
+ZBLL PI 33 #4 | ZBLL | U2 R U2 R' U2 R' F2 R F2 U L' U L
+ZBLL PI 33 #5 | ZBLL | l U2 l' U2 R' U2 R B2 U R' U R
+ZBLL PI 34 #1 | ZBLL | R2' D' R U' R' D R U' R U R' U' R U R' U R
+ZBLL PI 34 #2 | ZBLL | U' R' U2 R U R' U R2 U' r' F R' F' r
+ZBLL PI 34 #3 | ZBLL | U' R' U2 R U R' U R2 U' L' U R' U' L
+ZBLL PI 34 #4 | ZBLL | U2 R2 D' R U' R' D R U' R U R' U' R U R' U R
+ZBLL PI 34 #5 | ZBLL | U' R2 B2 R2 U R U R B2 R2 U' R B2 R'
+ZBLL PI 35 #1 | ZBLL | R' F2' R U' R2' F2' R U R U R2' F2' R2'
+ZBLL PI 35 #2 | ZBLL | U R U R' U R U' R' U R U' R D R' U' R D' R2
+ZBLL PI 35 #3 | ZBLL | U' L U' R' U L' U' R2 U R' U R U2 R'
+ZBLL PI 35 #4 | ZBLL | U' R' F2 R U' R2 F2 R U R U R2 F2 R2
+ZBLL PI 35 #5 | ZBLL | U R U' L' U R' U' L U2 R U R' U R U2 R'
+ZBLL PI 36 #1 | ZBLL | R U R' U F2' R U2' R' U2' R' F2' R
+ZBLL PI 36 #2 | ZBLL | U' R U R' U F2 R U2 R' U2 R' F2 R
+ZBLL PI 36 #3 | ZBLL | U2 R U R' U R U' R' U R' D' R U2 R' D R2 U' R' U2 R U2 R'
+ZBLL PI 36 #4 | ZBLL | U' R U R' F' R U' r' F R' F r U F
+ZBLL PI 36 #5 | ZBLL | U R U' L' U R' U' L U R' U2 R U R' U R
+ZBLL PI 37 #1 | ZBLL | R' U2' R U R' U' R U R2' F R U R U' R' F' R
+ZBLL PI 37 #2 | ZBLL | U2 R' U2 R U R' U' R U R2 F R U R U' R' F' R
+ZBLL PI 37 #3 | ZBLL | L' R U2 R2 U' R2 U' R' U' L U R' U2 R
+ZBLL PI 37 #4 | ZBLL | U R2 B2 R2 U R' U' R U' R2 B2 R U2 R
+ZBLL PI 37 #5 | ZBLL | U F' U R' F U' R' F' R2 F2 R' F' U R
+ZBLL PI 38 #1 | ZBLL | R U R' U R U' R' U R2' D R' U' R D' R' U' R'
+ZBLL PI 38 #2 | ZBLL | U R U R' U R U' R' U R2 D R' U' R D' R' U' R'
+ZBLL PI 38 #3 | ZBLL | U L' R U R' U' L U2 R U' R' U R U2 R'
+ZBLL PI 38 #4 | ZBLL | U M F R' F' r U2 R U' R' U R U2 R'
+ZBLL PI 38 #5 | ZBLL | F' U' L U L' F U L U' L' U L U2 L'
+ZBLL PI 39 #1 | ZBLL | R U2' R' U L U' R' U' R2' U' R2' U2' R L'
+ZBLL PI 39 #2 | ZBLL | R U' R' U' R U' R' U R U R' U R' F' R U R U' R' F
+ZBLL PI 39 #3 | ZBLL | U R2 F R U R U' R' F' R U2 R U R2 U R2 U2 R'
+ZBLL PI 39 #4 | ZBLL | U' R U2 R' U L U' R' U' R2 U' R2 U2 R L'
+ZBLL PI 39 #5 | ZBLL | U' R U2 R F2 R2 U' R U' R' U R2 F2 R2
+ZBLL PI 40 #1 | ZBLL | R' U' R' D' R U' R' D R2' U R' U' R U R' U R
+ZBLL PI 40 #2 | ZBLL | R' U' R' D' R U' R' D R2 U R' U' R U R' U R
+ZBLL PI 40 #3 | ZBLL | R' U2 R U R' U' R U2 L U' R' U R L'
+ZBLL PI 40 #4 | ZBLL | R' U2 R U R' U' R U F R' U R U' F'
+ZBLL PI 40 #5 | ZBLL | U2 L' U2 L U L' U' L U2 R U' L' U M' x'
+ZBLL PI 41 #1 | ZBLL | F U R U' R' U R U' R2' F' R U R U' R'
+ZBLL PI 41 #2 | ZBLL | U F U R U' R' U R U' R2 F' R U R U' R'
+ZBLL PI 41 #3 | ZBLL | U' R U' R U2 R U2 R2 U R' F2 R' U R' U' R2 F2
+ZBLL PI 41 #4 | ZBLL | R U R' U R' F R2 U' R' U' R U R' F' U R U' R'
+ZBLL PI 41 #5 | ZBLL | U2 L' U' L U L F' L2 U' L U L' U' L U F
+ZBLL PI 42 #1 | ZBLL | L U' R U R' L' U2' R U2' R' U R U2' R'
+ZBLL PI 42 #2 | ZBLL | R U' L' U R' U' L U' R U' L' U R' U' L
+ZBLL PI 42 #3 | ZBLL | U F U R U2 R' U2 R U R2 F' R U2 R U2 R'
+ZBLL PI 42 #4 | ZBLL | L U' R U R' L' U2 R U2 R' U R U2 R'
+ZBLL PI 42 #5 | ZBLL | L' U2 R U' L U' R' U' R U2 L' U M' x'
+ZBLL PI 43 #1 | ZBLL | R2' F2' U R U R2' U' R' U' F2' R2' U' R U' R'
+ZBLL PI 43 #2 | ZBLL | F U R U' R2 F' R2 U R' F' U' F U2 R U' R'
+ZBLL PI 43 #3 | ZBLL | U R U R' U' R U R2 D' R U R' D R U R U' R' U R U2 R'
+ZBLL PI 43 #4 | ZBLL | F U' R2 U R U' R' U R2 U2 R' U' R' U R U' R F'
+ZBLL PI 43 #5 | ZBLL | U R U R' U R U2 R' U' R U R' U R2 D R' U2 R D' R2
+ZBLL PI 44 #1 | ZBLL | R U R' U R U' R' U F2' r U2' r' U' r' F r
+ZBLL PI 44 #2 | ZBLL | U' R U R' U R U' R2 F R F' R U' R' F' U F
+ZBLL PI 44 #3 | ZBLL | f R U R2 D' R U' R' D R S' R U R' U' F'
+ZBLL PI 44 #4 | ZBLL | U' F' U' L' U L S' L D L' U' L D' L2 U L f
+ZBLL PI 44 #5 | ZBLL | U2 R' D' R U R' D R U2 R U2 R' U R U' R' U' R U' R'
+ZBLL PI 45 #1 | ZBLL | R' U' R U' B2' R' U2' R U2' l U2' l'
+ZBLL PI 45 #2 | ZBLL | U R' U' R U' B2 R' U2 R U2 l U2 l'
+ZBLL PI 45 #3 | ZBLL | U r' F R F' r U R' U R U2 R' U' R U' R'
+ZBLL PI 45 #4 | ZBLL | U R' F R F' r U R' U R U2 r' U' R U' R'
+ZBLL PI 45 #5 | ZBLL | U' L' U' L U' F2 L' U2 L U2 L F2 L'
+ZBLL PI 46 #1 | ZBLL | R' U' R U' R' U R U' R' U R' D' R U R' D R2'
+ZBLL PI 46 #2 | ZBLL | U' R' U' R U' R' U R U' R' U R' D' R U R' D R2
+ZBLL PI 46 #3 | ZBLL | U L' U R U' L U R2 U' R U' R' U2 R
+ZBLL PI 46 #4 | ZBLL | U R B2 R' U R2 B2 R' U' R' U' R2 B2 R2
+ZBLL PI 47 #1 | ZBLL | R2' D R' U R D' R' U R' U' R U R' U' R U' R'
+ZBLL PI 47 #2 | ZBLL | U2 R2 D R' U R D' R' U R' U' R U R' U' R U' R'
+ZBLL PI 47 #3 | ZBLL | U R U2 R' U' R U' R2 U r f' U f r'
+ZBLL PI 47 #4 | ZBLL | U' L U2 L' U' L U' L2 U l F' L F l'
+ZBLL PI 47 #5 | ZBLL | U R U2 R' U' R U' R' U2 r' F R F' r U R'
+ZBLL PI 48 #1 | ZBLL | R' F2' R U2' R U2' R' F2' U' R U' R'
+ZBLL PI 48 #2 | ZBLL | R' U' R U' R' U2 R U' L' U R U' L U R'
+ZBLL PI 48 #3 | ZBLL | R' F2 R U2 R U2 R' F2 U' R U' R'
+ZBLL PI 48 #4 | ZBLL | U2 L' U' L U' L' U2 L U L' U R U' L U R'
+ZBLL PI 49 #1 | ZBLL | R' U2' R2' U R U R2' D' R U' R' D U' R'
+ZBLL PI 49 #2 | ZBLL | U' r U R' U R' F R F' R U' R' U R U2 r'
+ZBLL PI 49 #3 | ZBLL | R F' U' R2 F U' F' U R2 U F R'
+ZBLL PI 49 #4 | ZBLL | U' R' U' R U R' U' R2 D R' U R D' R' U R' U2 R
+ZBLL PI 49 #5 | ZBLL | U2 F R U R' U' R U R2 U' F' U R U2 R U2 R'
+ZBLL PI 50 #1 | ZBLL | R U2' R' U' F' R U2' R' U' R U' R' F R U' R'
+ZBLL PI 50 #2 | ZBLL | U R U2 R' U' F' R U2 R' U' R U' R' F R U' R'
+ZBLL PI 50 #3 | ZBLL | U2 S' R' U' R S U' R' U F' U F R
+ZBLL PI 50 #4 | ZBLL | r U R' U R U' R' U x' R F' R U' R' U F' L'
+ZBLL PI 50 #5 | ZBLL | U R U2 R2 U' R2 U' M' x' U' R' U L' U2 R
+ZBLL PI 51 #1 | ZBLL | F R2' U' R U' R U' R' U2' R' U R2' F'
+ZBLL PI 51 #2 | ZBLL | R2 D R' U2 R D' R2 U' R U R D R' U2 R D' R2
+ZBLL PI 51 #3 | ZBLL | R F U' R2 U' R U' R' U2 R2 U F' R'
+ZBLL PI 51 #4 | ZBLL | F R2 U' R U' R U' R' U2 R' U R2 F'
+ZBLL PI 51 #5 | ZBLL | U2 R2 U R' U2 R' U' R U R D R' U R D' R' U R U' R2
+ZBLL PI 52 #1 | ZBLL | R U2' R' U R' D' R U R' D R2' U' R' U R U' R'
+ZBLL PI 52 #2 | ZBLL | U2 R U2 R' U R' D' R U R' D R2 U' R' U R U' R'
+ZBLL PI 52 #3 | ZBLL | U2 R' U R U F U R' U' R F' U' R' U' R
+ZBLL PI 52 #4 | ZBLL | U L' U2 L U2 L U F' U' L2 U L U' L' U L F
+ZBLL PI 52 #5 | ZBLL | U' F' R U F2 U R' U' R F2 U' R' F
+ZBLL PI 53 #1 | ZBLL | F R U' R' U2' R' U2' R2' U R2' U R U' F'
+ZBLL PI 53 #2 | ZBLL | F U R' U' R2 U' R2 U2 R U2 R U R' F'
+ZBLL PI 53 #3 | ZBLL | U2 R U' R2 D' R U2 R' D U2 R2 U R2 U R
+ZBLL PI 53 #4 | ZBLL | F U R' U' R2 U' R2 U2 R F' L' U L
+ZBLL PI 53 #5 | ZBLL | U' R' U' R' F R F' R U' R' U2 R S R' F' R S' R' F R U' M' U2 M
+ZBLL PI 54 #1 | ZBLL | R2' D' R U2' R' D R U2' R' D' R U' R' D R U R
+ZBLL PI 54 #2 | ZBLL | R U2 R2 F R F' R' F R F' R' F R F' R U2 R'
+ZBLL PI 54 #3 | ZBLL | U R' U' R' D' R U R' D R U2 R' D' R U2 R' D R2
+ZBLL PI 54 #4 | ZBLL | U R2 D' R U2 R' D R U2 R' D' R U' R' D R U R
+ZBLL PI 54 #5 | ZBLL | U' R' F2 D R U2 R' D' R2 U2 R' F2 R U2 R'
+ZBLL PI 55 #1 | ZBLL | R U R' U R U R' U' R U R D R' U R D' R2'
+ZBLL PI 55 #2 | ZBLL | R2 D R' U' R D' R' U' R' U R U' R' U' R U' R'
+ZBLL PI 55 #3 | ZBLL | R U R' U L' U2 R U2 R' U2 L U' R U' R'
+ZBLL PI 55 #4 | ZBLL | U2 R U R' U R U R' U' R U R D R' U R D' R2
+ZBLL PI 55 #5 | ZBLL | U2 L2 D L' U' L D' L' U' L' U L U' L' U' L U' L'
+ZBLL PI 56 #1 | ZBLL | R' U' R U' R' U' R U R' U' R' D' R U' R' D R2'
+ZBLL PI 56 #2 | ZBLL | R2 D' R U R' D R U R U' R' U R U R' U R
+ZBLL PI 56 #3 | ZBLL | R' U' R U2 F U' R' U2 R U F' U2 R' U R
+ZBLL PI 56 #4 | ZBLL | L U L' U R' U L U R U R' U M x
+ZBLL PI 56 #5 | ZBLL | U2 R' U' R U' R' U' R U R' U' R' D' R U' R' D R2
+ZBLL PI 57 #1 | ZBLL | R U R' U' R U R2' D' R U' R' D R U' R U2' R'
+ZBLL PI 57 #2 | ZBLL | U R U R' U' R U R2 D' R U' R' D R U' R U2 R'
+ZBLL PI 57 #3 | ZBLL | R' U R U F R' U R U' F' U' R' U' R
+ZBLL PI 57 #4 | ZBLL | F' L' U' L U L' U' L2 U F U' L' U2 L' U2 L
+ZBLL PI 57 #5 | ZBLL | U' R U2 R2 U' R' U' R2 D R' U R U D' R
+ZBLL PI 58 #1 | ZBLL | F R2' U' R U2' R U R' U R' U R2' F'
+ZBLL PI 58 #2 | ZBLL | U2 R F U' R2 U2 R U R' U R2 U F' R'
+ZBLL PI 58 #3 | ZBLL | U2 R2 D R' U2 R D' R' U' R' U R2 D R' U2 R D' R2
+ZBLL PI 58 #4 | ZBLL | S' R U R' S R U' R2 F' U' F U' R U R' U R
+ZBLL PI 58 #5 | ZBLL | R2 D' R U2 R' D R2 U R' U' R' D' R U2 R' D R2
+ZBLL PI 59 #1 | ZBLL | R' U2' R U' R D R' U' R D' R2' U R U' R' U R
+ZBLL PI 59 #2 | ZBLL | U R U2 R' U2 R' U' F U R2 U' R' U R U' R' F'
+ZBLL PI 59 #3 | ZBLL | R U D' R U R' D R2 U' R' U' R2 U2 R
+ZBLL PI 59 #4 | ZBLL | U2 R' U2 R U' R D R' U' R D' R2 U R U' R' U R
+ZBLL PI 59 #5 | ZBLL | U2 R F' U' R2 U' F U F' R2 U F R'
+ZBLL PI 60 #1 | ZBLL | R U R' F' R U R' U R U2' R' F U R U2' R'
+ZBLL PI 60 #2 | ZBLL | U' R U R' F' R U R' U R U2 R' F U R U2 R'
+ZBLL PI 60 #3 | ZBLL | R' F' U' F U' R U S' R' U R S
+ZBLL PI 60 #4 | ZBLL | r' U' R U' R' U R U' R' U R' F R F' U r
+ZBLL PI 60 #5 | ZBLL | U2 S' R U R' S U R U' B U' B' R'
+ZBLL PI 61 #1 | ZBLL | R' U2' R2' U R2' U R2' U2' R'
+ZBLL PI 61 #2 | ZBLL | R' U2 R2 U R2 U R2 U2 R'
+ZBLL PI 61 #3 | ZBLL | U2 L' U2 L2 U L2 U L2 U2 L'
+ZBLL PI 62 #1 | ZBLL | R' U' R U' R' U2' R2' U2' R' U' R U' R'
+ZBLL PI 62 #2 | ZBLL | U R U2 R' U' R U' R2 U' R U' R' U2 R
+ZBLL PI 62 #3 | ZBLL | S' r U' r2 U r2 U r2 U' r S
+ZBLL PI 62 #4 | ZBLL | U' R' U' R U' R' U2 R2 U2 R' U' R U' R'
+ZBLL PI 62 #5 | ZBLL | R' U2 R U R' U R U2 R U R' U R U2 R'
+ZBLL PI 63 #1 | ZBLL | R U' R' U2' R U R' U2' R U R' U2' R U2' R'
+ZBLL PI 63 #2 | ZBLL | U2 R' U R U' R2 U2 R U R' U R2 U' R' U R
+ZBLL PI 63 #3 | ZBLL | U' r U2 R2 F R F' R' F R F' R U2 r'
+ZBLL PI 63 #4 | ZBLL | R' U2 R2 U R2 U' R2 U2 R' S R2 S'
+ZBLL PI 63 #5 | ZBLL | U2 R U' R' U2 R U R' U2 R U R' U2 R U2 R'
+ZBLL PI 64 #1 | ZBLL | R' U R U2' R' U' R U2' R' U' R U2' R' U2' R
+ZBLL PI 64 #2 | ZBLL | U2 R U' R' U R2 U2 R' U' R U' R2 U R U' R'
+ZBLL PI 64 #3 | ZBLL | R U2 R2 U' R2 U R2 U2 R S R2 S'
+ZBLL PI 64 #4 | ZBLL | U2 R2 U2 R U R U' R' U R' U R2 U' R' U R
+ZBLL PI 64 #5 | ZBLL | U2 R' U R U2 R' U' R U2 R' U' R U2 R' U2 R
+ZBLL PI 65 #1 | ZBLL | R U2' R' U2' R U' R' U2' R U' R' U2' R U R'
+ZBLL PI 65 #2 | ZBLL | U' R U2 R' U2 R U' R' U2 R U' R' U2 R U R'
+ZBLL PI 65 #3 | ZBLL | U2 R U R' U' R2 U R' U R' U' R U R U2 R2
+ZBLL PI 65 #4 | ZBLL | U R U2 L' U R' U' R U R' U' R L U2 R'
+ZBLL PI 65 #5 | ZBLL | S R2 S' R U2 R2 U R2 U' R2 U2 R
+ZBLL PI 66 #1 | ZBLL | R' U2' R U2' R' U R U2' R' U R U2' R' U' R
+ZBLL PI 66 #2 | ZBLL | U R' U2 R U2 R' U R U2 R' U R U2 R' U' R
+ZBLL PI 66 #3 | ZBLL | U2 R U R' U' R2 U R' U R U2 R2 U' R U R'
+ZBLL PI 66 #4 | ZBLL | U2 S' U2 S R U2 R2 U' R2 U R2 U2 R'
+ZBLL PI 66 #5 | ZBLL | U L' U2 R U' L U L' U' L U L' R' U2 L
+ZBLL PI 67 #1 | ZBLL | R' U2' R U R' U R2' U R' U R U2' R'
+ZBLL PI 67 #2 | ZBLL | U' R' U2 R U R' U R2 U R' U R U2 R'
+ZBLL PI 67 #3 | ZBLL | S' r' U r2 U' r2 U' r2 U r' S
+ZBLL PI 67 #4 | ZBLL | U R U R' U R U2 R2 U2 R U R' U R
+ZBLL PI 67 #5 | ZBLL | R U2 R' U' R U' R' U2 R' U' R U' R' U2 R
+ZBLL PI 68 #1 | ZBLL | R U2' R2' U' R2' U' R2' U2' R
+ZBLL PI 68 #2 | ZBLL | R U2 R2 U' R2 U' R2 U2 R
+ZBLL PI 69 #1 | ZBLL | R' U2' R2' U R' U R U2' R' U' R' U R
+ZBLL PI 69 #2 | ZBLL | R U R' U R U2 R' U' R U R' U R U2 R'
+ZBLL PI 69 #3 | ZBLL | R' U' R U R U2 R' U' R U' R2 U2 R
+ZBLL PI 69 #4 | ZBLL | F' U' L' U L S' U' L' U L f
+ZBLL PI 70 #1 | ZBLL | R U2' R2' U' R U' R' U2' R U R U' R'
+ZBLL PI 70 #2 | ZBLL | R' U' R U' R' U2 R U R' U' R U' R' U2 R
+ZBLL PI 70 #3 | ZBLL | R U R' U' R' U2 R U R' U R2 U2 R'
+ZBLL PI 70 #4 | ZBLL | U2 F U R U' R' S U R U' R' f'
+ZBLL PI 70 #5 | ZBLL | R U2 R2 U' R U' R' U2 R U R U' R'
+ZBLL PI 71 #1 | ZBLL | R U2' R' U' R U' R' U' R U2' R' U' R U' R'
+ZBLL PI 71 #2 | ZBLL | U R U R' U R U2 R' U R U R' U R U2 R'
+ZBLL PI 71 #3 | ZBLL | R' U2 R U R' U R U R' U2 R U R' U R
+ZBLL PI 71 #4 | ZBLL | U' R' U' R U' R' U2 R U' R' U' R U' R' U2 R
+ZBLL PI 71 #5 | ZBLL | U R2 D' R U' R' D R U R' D' R U2 R' D R U2 R
+ZBLL PI 72 #1 | ZBLL | R U2' R' U' R U R2' U2' R2' U R2' U R2' U' R'
+ZBLL PI 72 #2 | ZBLL | F R U R' U' R U R' U' F' R U R' U' M' U R U' r'
+ZBLL PI 72 #3 | ZBLL | R U R2 U' R2 U' R2 U2 R2 U' R' U R U2 R'
+ZBLL PI 72 #4 | ZBLL | R U R' U' R' U' R U R U R' U' R' U R U' R U' R'
+ZBLL PI 72 #5 | ZBLL | U' R' U2 R U R' U' R2 U2 R2 U' R2 U' R2 U R
+ZBLL H 1 #1 | ZBLL | R U R' U R U2' R2' F' r U R U' r' F
+ZBLL H 1 #2 | ZBLL | U' R U R' U R U2 R2 F' r U R U' r' F
+ZBLL H 1 #3 | ZBLL | U' R U R' U R U2 R2 U' R' F R U R U' R' F' R
+ZBLL H 1 #4 | ZBLL | U F U R U2 R' U R U R' F' R U R' U R U2 R'
+ZBLL H 1 #5 | ZBLL | U2 R U2 R' U' R U' R' U r U R' U' r' F R F'
+ZBLL H 2 #1 | ZBLL | R U R D R' U' R D' R2' U R U2' R' U' R U' R'
+ZBLL H 2 #2 | ZBLL | U' r' F' r U' r' F2 r2 U R' U' r' F R F'
+ZBLL H 2 #3 | ZBLL | U R' U' R U' R' U2 R U' R U R D R' U' R D' R2
+ZBLL H 2 #4 | ZBLL | R U2 R' U L' U2 R U R' U' R U' R' L
+ZBLL H 2 #5 | ZBLL | U' L' U' L U' L' U2 L r U R' U' r' F R F'
+ZBLL H 3 #1 | ZBLL | R' U' R' D' R U R' D R' U R' U R U2' R'
+ZBLL H 3 #2 | ZBLL | F R U' R' U R U R2 F' R U2 R U' R' U R U2 R'
+ZBLL H 3 #3 | ZBLL | U2 R' U' R' D' R U R' D R' U R' U R U2 R'
+ZBLL H 3 #4 | ZBLL | S R U R U' R' F U R' U' R U R' U' f'
+ZBLL H 4 #1 | ZBLL | R' U' F U' R2' U R2' U F' R2' U2' R'
+ZBLL H 4 #2 | ZBLL | U2 R U R D R' U' R D' R U' R U' R' U2 R
+ZBLL H 4 #3 | ZBLL | U' R' U' F U' R2 U R2 U F' R2 U2 R'
+ZBLL H 4 #4 | ZBLL | U' R' D R2 U2 R2 D' R U R' D R2 U R2 D' R
+ZBLL H 5 #1 | ZBLL | R2' F2' r U r' F R2' U2' B' R B R'
+ZBLL H 5 #2 | ZBLL | F R U R' U' R' F' R U2 R' U' R2 U' R2 U2 R
+ZBLL H 5 #3 | ZBLL | U R' U2 R' D' R U R' D F' R U R U' R' F R
+ZBLL H 5 #4 | ZBLL | U R2 F2 r U r' F R2 U2 x' U' R U l'
+ZBLL H 5 #5 | ZBLL | U' R U L' R' U2 R U2 R' U2 L U' R U2 R'
+ZBLL H 6 #1 | ZBLL | R U2' R' U F2' R U2' R' U2' R' F2' R2' U R'
+ZBLL H 6 #2 | ZBLL | F R' F' R U2 R U2 R' U' r U R' U R U2 r'
+ZBLL H 6 #3 | ZBLL | R U R' U R' F R F' R' U' F' U F R2 U' R'
+ZBLL H 6 #4 | ZBLL | U R U R2 F' R U R U' R' F U R U' R' U R U2 R'
+ZBLL H 6 #5 | ZBLL | U R U R2 D' R U R' D R2 U2 R' U R U R' U R U2 R'
+ZBLL H 7 #1 | ZBLL | R U2' R2' U' R U' R' U2' F R U R U' R' F'
+ZBLL H 7 #2 | ZBLL | R2 F R U R U' R' F' R U' R' U' R U R' U R
+ZBLL H 7 #3 | ZBLL | U R U2 R2 U' R U' R' U2 F R U R U' R' F'
+ZBLL H 7 #4 | ZBLL | U' R U R' U R U2 R' F U R U2 R' U R U R' F'
+ZBLL H 7 #5 | ZBLL | R U2 R2 U' R' D R' U' R D2 L F2 L' D R2
+ZBLL H 8 #1 | ZBLL | F U R U' R' U R U2' R' U' R U R' F'
+ZBLL H 8 #2 | ZBLL | U F U R U' R' U R U2 R' U' R U R' F'
+ZBLL H 8 #3 | ZBLL | R' U R U R' U R U' R2 D' R U' R' D R U' R
+ZBLL H 8 #4 | ZBLL | R U y R U' R' U R U2 R' U' R U R' F'
+ZBLL H 8 #5 | ZBLL | U R' U2 R2 F' R2 F R2 U2 R' U2 F' R F U2 R2
+ZBLL H 9 #1 | ZBLL | R' U' F R' F' R U' R U R' F U R U' R' F' R
+ZBLL H 9 #2 | ZBLL | U' R F U R2 U2 R2 U R2 U R2 F' R'
+ZBLL H 9 #3 | ZBLL | U R2 D' R U' R' D R U R' D' R U R' D R U R U' R' U' R
+ZBLL H 9 #4 | ZBLL | U2 R' U R U' D' R U' R' U2 R U' R' D R' U' R
+ZBLL H 9 #5 | ZBLL | U L U L2 R U2 L2 U L2 U L2 U R' U' L'
+ZBLL H 10 #1 | ZBLL | R' U' F' R U R' U' R' F R2' U2' R' U2' R
+ZBLL H 10 #2 | ZBLL | R' U' F' R U R' U' R' F R2 U2 R' U2 R
+ZBLL H 10 #3 | ZBLL | R' U' R U' L U2 R' U' L' U2 L R U2 L'
+ZBLL H 10 #4 | ZBLL | U' B' R2 U R2 U' R2 U' S R2 F z'
+ZBLL H 11 #1 | ZBLL | R U R' U R U' R' U' R' F' R U2' R U2' R' F
+ZBLL H 11 #2 | ZBLL | U' R U R' U R U' R' U' R' F' R U2 R U2 R' F
+ZBLL H 11 #3 | ZBLL | U F R2 U' R2 U R2 U S R2 f'
+ZBLL H 11 #4 | ZBLL | R U R' U L' U2 R U R' U2 L R U2 R'
+ZBLL H 11 #5 | ZBLL | U F R2 U' R2 U R2 U F' B U2 B'
+ZBLL H 12 #1 | ZBLL | F U' R U' R' U R U R' U2' R U2' R' U F'
+ZBLL H 12 #2 | ZBLL | U' F U' R U' R' U R U R' U2 R U2 R' U F'
+ZBLL H 12 #3 | ZBLL | U R' B' U' R2 U2 R2 U' R2 U' R2 B R
+ZBLL H 12 #4 | ZBLL | U R' F' R U R U' R' F U R2 U R2 U R U' R U' R2
+ZBLL H 12 #5 | ZBLL | R U' L U' R' U L' U' R' U' R2 U' R2 U2 R
+ZBLL H 13 #1 | ZBLL | R2' D R' U2' R D' R2' U' R2' D R' U' R D' R2'
+ZBLL H 13 #2 | ZBLL | U' R2 D R' U2 R D' R2 U' R2 D R' U' R D' R2
+ZBLL H 13 #3 | ZBLL | U' R2 U R2 B' U' R2 U R2 B U R2 U' R2
+ZBLL H 13 #4 | ZBLL | R' U2 R2 U R2 U R2 U' R' U' R' F R2 U' R' U' R U R' F'
+ZBLL H 13 #5 | ZBLL | L U2 R' U L' U L U' L' U' L U' R U2 L'
+ZBLL H 14 #1 | ZBLL | R U R' U R2' D R' U' R D' R2' U R U2' R'
+ZBLL H 14 #2 | ZBLL | R U R' U R2 D R' U' R D' R2 U R U2 R'
+ZBLL H 14 #3 | ZBLL | R U2 R D' R U' R' D R' U' R2 U2 R
+ZBLL H 14 #4 | ZBLL | U2 L U L' U L2 D L' U' L D' L2 U L U2 L'
+ZBLL H 15 #1 | ZBLL | R2' D' R U2' R' D R2' U R2' D' R U R' D R2'
+ZBLL H 15 #2 | ZBLL | U R2 D' R U2 R' D R2 U R2 D' R U R' D R2
+ZBLL H 15 #3 | ZBLL | U R2 U' R2 F U R2 U' R2 F' U' R2 U R2
+ZBLL H 15 #4 | ZBLL | U2 R' U R U' R' U R U R' U2 L' U R U' L
+ZBLL H 15 #5 | ZBLL | L' U L U' L' U L U L' U2 R' U L U' R
+ZBLL H 16 #1 | ZBLL | R' U2' R' D R' U R D' R U R2' U2' R'
+ZBLL H 16 #2 | ZBLL | R' U' R U' R2 D' R U R' D R2 U' R' U2 R
+ZBLL H 16 #3 | ZBLL | R' U2 R' D R' U R D' R U R2 U2 R'
+ZBLL H 16 #4 | ZBLL | U2 L' U2 L' D L' U L D' L U L2 U2 L'
+ZBLL H 17 #1 | ZBLL | L U' R' U L' U R2' U R2' U R U' R U' R'
+ZBLL H 17 #2 | ZBLL | U R U2 R' U' R U2 R' U2 R U' R2 D' R U' R' D R
+ZBLL H 17 #3 | ZBLL | U' R' U' F' R U2 R' U' R U' R' F U R U R' U2 R
+ZBLL H 17 #4 | ZBLL | R' U2 R2 U R2 U R U' R U2 L' U R' U' L
+ZBLL H 17 #5 | ZBLL | U R' U' R U' R U R2 U R F' R U2 R' U2 R' F R
+ZBLL H 18 #1 | ZBLL | L' U R U' L U' R2' U' R2' U' R' U R' U R
+ZBLL H 18 #2 | ZBLL | R' U' R U R2 F' R U R U' R' F U' R U R' U R
+ZBLL H 18 #3 | ZBLL | R' U' R U' R' U2 R U' R' U' R U' R2 D' R U2 R' D R2
+ZBLL H 18 #4 | ZBLL | R U2 R2 U' R2 U' R' U R' U2 L U' R U L'
+ZBLL H 18 #5 | ZBLL | U' R' U2 R U R' U2 R U2 R' U R2 D R' U R D' R'
+ZBLL H 19 #1 | ZBLL | R2' U R' U' R' U2' R' U2' R U R' D R' U R D'
+ZBLL H 19 #2 | ZBLL | U2 R U2 R' U' R U' R' U' F U R U2 R' U R U R' F'
+ZBLL H 19 #3 | ZBLL | U2 R U2 R' U' R U r' F2 r U2 R' U' r' F r
+ZBLL H 19 #4 | ZBLL | L' U2 L U L' U' R U2 R' U2 L U R U' R'
+ZBLL H 19 #5 | ZBLL | R2 U R' U' R' U2 R' U2 R U R' D R' U R D'
+ZBLL H 20 #1 | ZBLL | F U R U2' R' U R U R' F' R U2' R' U' R U' R'
+ZBLL H 20 #2 | ZBLL | U' F U R U2 R' U R U R' F' R U2 R' U' R U' R'
+ZBLL H 20 #3 | ZBLL | U' R2 D R' U R D' R2 U R U2 R2 U' R U' R' U2 R
+ZBLL H 20 #4 | ZBLL | U R U2 R2 U' R2 U' R D' r U2 r' D R2
+ZBLL H 20 #5 | ZBLL | U R' U' R U' R' U2 R2 U R' U' R' F' R U2 R U2 R' F
+ZBLL H 21 #1 | ZBLL | L U' R' U L' U R U R' U R
+ZBLL H 21 #2 | ZBLL | U' R U R' U F' R U2 R' U2 R' F R
+ZBLL H 21 #3 | ZBLL | R U' L' U R' U L U L' U L
+ZBLL H 21 #4 | ZBLL | l F' r' x F l' U L U L' U L
+ZBLL H 21 #5 | ZBLL | R U' r' F R' F r U r' F r
+ZBLL H 22 #1 | ZBLL | L' U R U' L U' R' U' R U' R'
+ZBLL H 22 #2 | ZBLL | U2 L' U R U' L U' R' U' R U' R'
+ZBLL H 22 #3 | ZBLL | U' R U2 R' U R' D' R U2 R' D R2 U' R'
+ZBLL H 22 #4 | ZBLL | U R' U' R U' R' U R' F R U R U' R' F' R
+ZBLL H 22 #5 | ZBLL | R' U L U' R U' L' U' L U' L'
+ZBLL H 23 #1 | ZBLL | r' U r U r' U' r U R2' F R F' R
+ZBLL H 23 #2 | ZBLL | r' U r U r' U' r U R2 F R F' R
+ZBLL H 23 #3 | ZBLL | r' U r U r' U' r U l' R' U R U' R
+ZBLL H 23 #4 | ZBLL | R' U' R' D' R U R' D R' U2 R' U' R U' R'
+ZBLL H 23 #5 | ZBLL | U2 L' U R U' L U R' U' R' U' R U' R' U2 R
+ZBLL H 24 #1 | ZBLL | r U' r' U' r U r' U' l R U' R' U l'
+ZBLL H 24 #2 | ZBLL | r U' r' U' r U r' U' R2 B' R' B R'
+ZBLL H 24 #3 | ZBLL | r U' r' U' r U r' F R' F' R2 U' R'
+ZBLL H 24 #4 | ZBLL | R U R D R' U' R D' R U2 R U R' U R
+ZBLL H 25 #1 | ZBLL | F R' U R U2' R2' U' R U2' R' U' R2' U F'
+ZBLL H 25 #2 | ZBLL | U' R U R' U y' R' U R U' R2 F R F' R
+ZBLL H 25 #3 | ZBLL | F R' U R U2 R2 U' R U2 R' U' R2 U F'
+ZBLL H 25 #4 | ZBLL | U2 f R f' U R' U R U' R2 F R F' R
+ZBLL H 25 #5 | ZBLL | U' F U F' U2 L2 U' L2 U' L2 U2 L2 F U' F'
+ZBLL H 26 #1 | ZBLL | R U R' L' U2' R U R' U2' L R U2' R' U' R U' R'
+ZBLL H 26 #2 | ZBLL | R' U' F' U F R U' F U R U' R' U R U' R' F'
+ZBLL H 26 #3 | ZBLL | U' R' U' R U' R' U2 R U R' U' R U R' F' R U R' U' R' F R2
+ZBLL H 26 #4 | ZBLL | U R U' R2 F2 U' R2 U' R2 U F2 U R2 U R'
+ZBLL H 26 #5 | ZBLL | U R' U2 R F' r' F r U F U' R' U2 F R F'
+ZBLL H 27 #1 | ZBLL | F U R U' R' U R U' R' U R U' R' F'
+ZBLL H 27 #2 | ZBLL | U F R U R' U' R U R' U' R U R' U' F'
+ZBLL H 27 #3 | ZBLL | U F U R U' R' U R U' R' U R U' R' F'
+ZBLL H 27 #4 | ZBLL | U f U R U' R' U R U' R' U R U' R' f'
+ZBLL H 27 #5 | ZBLL | U f R U R' U' R U R' U' R U R' U' f'
+ZBLL H 28 #1 | ZBLL | x' U' R U' R' U R' F2' R U' R U R' U x
+ZBLL H 28 #2 | ZBLL | x' U' R U' R' U R' F2 R U' R U R' U x
+ZBLL H 28 #3 | ZBLL | R U' L' U R' U' L R U' L' U R' U' L
+ZBLL H 28 #4 | ZBLL | F R' F R F' R U2 R' F R' F' R F'
+ZBLL H 28 #5 | ZBLL | R U' r' F R' F' r R U' r' F R' F' r
+ZBLL H 29 #1 | ZBLL | R' U' R U' L U' R' U L' U2' R2' U2' R' U' R U' R'
+ZBLL H 29 #2 | ZBLL | R' U2 R U R' U R U R' U' R U R' F' R U R' U' R' F R2
+ZBLL H 29 #3 | ZBLL | R' U2 R U R' U R U' r U2 R2 F R F' R U2 r'
+ZBLL H 29 #4 | ZBLL | L' U L U' L' U' L U R' U' R U L' U' L U2 R' U' R
+ZBLL H 29 #5 | ZBLL | R U R' U R U2 R2 U2 L U' R U L' U R' U R
+ZBLL H 30 #1 | ZBLL | R U R' U L' U R U' L U2' R2' U2' R U R' U R
+ZBLL H 30 #2 | ZBLL | R' U' R U' R' U2 R2 U2 L' U R' U' L U' R U' R'
+ZBLL H 30 #3 | ZBLL | R U' R' U R U R' U' L U L' U' R U R' U2 L U L'
+ZBLL H 30 #4 | ZBLL | R' F2 r2 U' r' F r' F2 R2 U R' U R U2 R'
+ZBLL H 30 #5 | ZBLL | R U2 R' U' R U' R' U' R U R' L' U2 R U R' U2 L
+ZBLL H 31 #1 | ZBLL | L U2' R' U R U2' L' R' U R U' R' U2' R U R' U R
+ZBLL H 31 #2 | ZBLL | U R U' R2 U' F2 U' R2 U R2 U F2 R2 U R'
+ZBLL H 31 #3 | ZBLL | U r U2 R2 F R F' R U2 r' L' U2 L U L' U L
+ZBLL H 31 #4 | ZBLL | U' F R U R' U' R U R' U' F' U R' F' U' F U R
+ZBLL H 31 #5 | ZBLL | U r U2 R2 F R F' R U2 r' U2 R' U2 R U R' U R
+ZBLL H 32 #1 | ZBLL | R' F R' F' R2' U R' U' R y U' R U' R'
+ZBLL H 32 #2 | ZBLL | F U' R2 U R U2 R' U R2 U2 R' U' R F'
+ZBLL H 32 #3 | ZBLL | U' R' U' R y U' R U' R' U R l U' R' U l'
+ZBLL H 32 #4 | ZBLL | F' U' F U' R U' R' U R l U' R' U l'
+ZBLL H 32 #5 | ZBLL | U2 R' F R' F' R2 U R' U' R U' f R' f'
+ZBLL H 33 #1 | ZBLL | R U2' R' U' R U R' U' R U' R'
+ZBLL H 33 #2 | ZBLL | U' R U2 R' U' R U R' U' R U' R'
+ZBLL H 34 #1 | ZBLL | R' U2' R U R' U' R U R' U R
+ZBLL H 34 #2 | ZBLL | U' R' U2 R U R' U' R U R' U R
+ZBLL H 34 #3 | ZBLL | U L' U2 L U L' U' L U L' U L
+ZBLL H 35 #1 | ZBLL | R' U' R U' R' U R U' R' U2' R
+ZBLL H 35 #2 | ZBLL | R' U' R U' R' U R U' R' U2 R
+ZBLL H 35 #3 | ZBLL | U2 L' U' L U' L' U L U' L' U2 L
+ZBLL H 36 #1 | ZBLL | R U R' U R U' R' U R U2' R'
+ZBLL H 36 #2 | ZBLL | R U R' U R U' R' U R U2 R'
+ZBLL H 37 #1 | ZBLL | R U2' R' U' R U' R' U' R' U' R U' R' U2' R
+ZBLL H 37 #2 | ZBLL | U R U2 R' U' R U' R' U' R' U' R U' R' U2 R
+ZBLL H 37 #3 | ZBLL | U R U2 R' U' R U' R' U r' F' r U' r' F2 r
+ZBLL H 37 #4 | ZBLL | R L F2 L' R U2 R2 F U2 y' R' U2 R' U2 R' U2 R
+ZBLL H 38 #1 | ZBLL | R' U2' R U R' U R U R U R' U R U2' R'
+ZBLL H 38 #2 | ZBLL | U' R' U2 R U R' U R U R U R' U R U2 R'
+ZBLL H 38 #3 | ZBLL | U' R U2 R2 U2 R' U2 R U2 R' U2 R2 U2 R
+ZBLL H 38 #4 | ZBLL | R U R2 U' R2 U R2 U2 R2 U2 R' U R' U R
+ZBLL H 38 #5 | ZBLL | U R' U R U R' U R U R U R' U R' U' R2 U' R'
+ZBLL H 39 #1 | ZBLL | R' U' R U' R' U2' R U R U2' R' U' R U' R'
+ZBLL H 39 #2 | ZBLL | R U R' U R U2 R' U' R' U2 R U R' U R
+ZBLL H 39 #3 | ZBLL | U2 R' U' R U' R' U2 R U R U2 R' U' R U' R'
+ZBLL H 39 #4 | ZBLL | R' U' R U' R' U2 R U R U2 R' U' R U' R'
+ZBLL H 39 #5 | ZBLL | R' U' R' r2 U' R' U R' r2 U' r' U2 r
+ZBLL H 40 #1 | ZBLL | R' U' R U' R U R2' U R U' R U R' U' R U R' U' R U' R'
+ZBLL H 40 #2 | ZBLL | R U R' U R U' R' U R U' R' U R' U' R2 U' R' U R' U R
+ZBLL H 40 #3 | ZBLL | F U R' F R F' R U' R' U R' F R F' R U' R' F'
+ZBLL H 40 #4 | ZBLL | R U R' U R U' R' U R2 U R U R U' R' U' R' U R'
+ZBLL H 40 #5 | ZBLL | R' F R U R' F R U' R' F' R U' R' F R U R' F R U' R' F' R
+ZBLL S 1 #1 | ZBLL | L' R U' L U R' U2' L' U2' L
+ZBLL S 1 #2 | ZBLL | U' F U R' U' R F' U' R' U2 R
+ZBLL S 1 #3 | ZBLL | U2 L' R U' L U R' U2 L' U2 L
+ZBLL S 1 #4 | ZBLL | x' M' U' R U L' U2 R' U2 R
+ZBLL S 1 #5 | ZBLL | U2 x M U' L U R' U2 L' U2 L
+ZBLL S 2 #1 | ZBLL | R U2' R' U' R2' D R' U R D' R' U2' R'
+ZBLL S 2 #2 | ZBLL | R U R' F' R U R' U' R' F R2 U R' U' R U' R'
+ZBLL S 2 #3 | ZBLL | U' R U2 R' U' R2 D R' U R D' R' U2 R'
+ZBLL S 2 #4 | ZBLL | L R U2 R' U' R U2 L' U' R' U' R U' R'
+ZBLL S 2 #5 | ZBLL | R' U' R U' R' U2 R' F2 R U2 R U2 R' F R U R' U' R' F R2
+ZBLL S 3 #1 | ZBLL | R D R' U' R D' R2' U' R U2' R' U' R
+ZBLL S 3 #2 | ZBLL | R' U' F' R U R' U' R' F R2 U' R' U R
+ZBLL S 3 #3 | ZBLL | U R U R D R' U R D' R2 U' R U' R'
+ZBLL S 3 #4 | ZBLL | U R U2 R2 D' R U R' D R U2 R U' R'
+ZBLL S 3 #5 | ZBLL | U' R U' R' U2 L' U R U' L2 U' R' U L'
+ZBLL S 4 #1 | ZBLL | R U2' R2' D' R U2' R' D R2' U' R' U R U' R'
+ZBLL S 4 #2 | ZBLL | U2 f' L F L' U2 L' U2 L U2 S
+ZBLL S 4 #3 | ZBLL | U L' R' U R U' L R' U' R U2 R' U2 R
+ZBLL S 4 #4 | ZBLL | U2 R2 U' R U' R2 D' R U R' D R U R U' R
+ZBLL S 4 #5 | ZBLL | U' R U2 R2 D' R U2 R' D R2 U' R' U R U' R'
+ZBLL S 5 #1 | ZBLL | L' U R U' L U2' R' U' L' U R U' R' L
+ZBLL S 5 #2 | ZBLL | R2 D' R U' R' D F R U R U' R' F' R
+ZBLL S 5 #3 | ZBLL | F U R' U' R F' R2 D' R U R' D R2
+ZBLL S 5 #4 | ZBLL | U L' U R U' L U2 R' U' L' U R U' L R'
+ZBLL S 5 #5 | ZBLL | R U2 R' U' R U' R D r' U2 r D' R' U2 R'
+ZBLL S 6 #1 | ZBLL | R U B' U R2' U' R2' U' B R' U R' U R
+ZBLL S 6 #2 | ZBLL | U R U R' U2 R U R' U' F' R U2 R' U' R U' R' F
+ZBLL S 6 #3 | ZBLL | U2 R2 D R' U2 R D' R U' R2 U' R' U R' U R
+ZBLL S 6 #4 | ZBLL | U' L' U R U' L U' R D R' U2 R D' R2
+ZBLL S 6 #5 | ZBLL | U R U R' U R' U' R' D R' U' R D' R U2 R
+ZBLL S 7 #1 | ZBLL | R2' F2' U' R F2' R' U F' R U R U' R' F' U R
+ZBLL S 7 #2 | ZBLL | U R U R' U R U' R2 F R F' r U' r' U r U r'
+ZBLL S 7 #3 | ZBLL | R U R' U' R' U2 R U R' U R2 U r' F R' F' r
+ZBLL S 7 #4 | ZBLL | R D' R U' R' D U' R' U R U R2 U' R' U R
+ZBLL S 7 #5 | ZBLL | R' U' R U' R' U2 L' U2 L U L' U2 R U' L
+ZBLL S 8 #1 | ZBLL | U' R2' D r' U2' r D' R2' U' R U' R'
+ZBLL S 8 #2 | ZBLL | U2 R2 D r' U2 r D' R2 U' R U' R'
+ZBLL S 9 #1 | ZBLL | R' U' R U' R U R D R' U' R D' R U2' R
+ZBLL S 9 #2 | ZBLL | R U2 R' U' R' D' R U' R' D R2 U' R' U R U' R'
+ZBLL S 9 #3 | ZBLL | U' R' U' R U' R' F' R U R' U' R' F R U R U' R' U2 R
+ZBLL S 9 #4 | ZBLL | U' R' U' R U' R U R D R' U' R D' R U2 R
+ZBLL S 9 #5 | ZBLL | U' R' U' R U R U' R' U2 R L U' R2 U L' U2 R
+ZBLL S 10 #1 | ZBLL | R2' D R' U2' R D' R2' U' R U' R'
+ZBLL S 10 #2 | ZBLL | U2 R2 D R' U2 R D' R2 U' R U' R'
+ZBLL S 11 #1 | ZBLL | R U R' F' R U2' R' U2' R' F R2' U' R'
+ZBLL S 11 #2 | ZBLL | R U' R' U2 R U' R' U R' D' R U2 R' D R
+ZBLL S 11 #3 | ZBLL | R U R' F' R U2 R' U2 R' F R2 U' R'
+ZBLL S 11 #4 | ZBLL | U F R U R2 U2 R2 U R2 U R F'
+ZBLL S 12 #1 | ZBLL | R U2' R' U R U L U' R' U L' U R U' R'
+ZBLL S 12 #2 | ZBLL | R U2 R' U' R U' R D R' U2 R D' R' U2 R'
+ZBLL S 12 #3 | ZBLL | R U2 R' U R U L U' R' U L' U R U' R'
+ZBLL S 13 #1 | ZBLL | R' D' R U2' R' D R2' U' R' U2' R U R' U R U R'
+ZBLL S 13 #2 | ZBLL | U' R' D' R U2 R' D R2 U' R' U2 R U R' U R U R'
+ZBLL S 13 #3 | ZBLL | U2 R' U2 R' U2 F' R U R U' R' F R' U2 R U2 R
+ZBLL S 13 #4 | ZBLL | U2 r U' r' U2 R' F R U2 F2 U' R U' R' F'
+ZBLL S 13 #5 | ZBLL | U' R U2 R U2 R' U' R' U R F' R U2 R' U2 R' F
+ZBLL S 14 #1 | ZBLL | x' R U' R' D R2' U l' U R' U' R U R' U' F'
+ZBLL S 14 #2 | ZBLL | U2 R' U R U R' U R U2 R' U' R2 D R' U2 R D' R'
+ZBLL S 14 #3 | ZBLL | D R2 U' R U' R2 U R' U R2 D' R U2 R'
+ZBLL S 14 #4 | ZBLL | R' U' R U' R D' R U2 R' D R U2 R U2 R
+ZBLL S 14 #5 | ZBLL | R U R' U' R' F R U2 F' U' F U' R U R' U' F'
+ZBLL S 15 #1 | ZBLL | R' U2' F' R U R' U' R' F R2' U R' U R
+ZBLL S 15 #2 | ZBLL | U2 R' U2 F' R U R' U' R' F R2 U R' U R
+ZBLL S 15 #3 | ZBLL | R U2 R2 F2 U' R2 U' R2 U F2 U R
+ZBLL S 15 #4 | ZBLL | U2 R' U2 R U R' U' R U R' U' R' D' R U2 R' D R2
+ZBLL S 15 #5 | ZBLL | R U2 R2 F2 D' F2 U' F2 D F2 U R
+ZBLL S 16 #1 | ZBLL | R U R' U' L' U2' R U' R' U2' L U' R U2' R'
+ZBLL S 16 #2 | ZBLL | U' R2 D R' U2 R D' R' U' R' U R U' R' U R U2 R'
+ZBLL S 16 #3 | ZBLL | U' R U R' U R' D R2 U' R' U R2 D' R' U2 R'
+ZBLL S 16 #4 | ZBLL | U' R U R' U' L' U2 R U' R' U2 L U' R U2 R'
+ZBLL S 16 #5 | ZBLL | U R U R2 F' U' F U R F R' F' R2 U2 R'
+ZBLL S 17 #1 | ZBLL | R U2' R' L' U2' R U' R' U2' R L U2' R'
+ZBLL S 17 #2 | ZBLL | U2 R' F U' F' U' R F U' R' U' R F'
+ZBLL S 17 #3 | ZBLL | U2 R U R' U R' U' R U' R D R' U R D' U' R2 U2 R
+ZBLL S 17 #4 | ZBLL | L' R' D2 R U R' D2 R2 U' L U R'
+ZBLL S 18 #1 | ZBLL | R U R2' D R2' D' R2' U' R2' D R2' D' R
+ZBLL S 18 #2 | ZBLL | U2 R' F U2 F' R F R' U2 R F'
+ZBLL S 18 #3 | ZBLL | U2 R' F U2 R' D' R U2 R' D R F' R
+ZBLL S 18 #4 | ZBLL | U2 x R' U B2 U' R U R' B2 R U' x'
+ZBLL S 18 #5 | ZBLL | U' R U R2 D R2 D' R2 U' R2 D R2 D' R
+ZBLL S 19 #1 | ZBLL | R U2' R' U' R U2' R' U R U' R' U' R U R2' D' R U' R' D R
+ZBLL S 19 #2 | ZBLL | U2 R2 D r' U2 r R' U' R D' R' U R' U' R U' R'
+ZBLL S 19 #3 | ZBLL | R B' r2 R2 U2 r' U' r U2 R' r2 B R2
+ZBLL S 19 #4 | ZBLL | U R' U' R U' R' U R' D' R U' R' r U2 r' D R2
+ZBLL S 19 #5 | ZBLL | U R' F R' F' R' U2 R' U2 R2 U2 R U2 F R2 F'
+ZBLL S 20 #1 | ZBLL | R U R' U L' U2' R U L U2' R' U L' U L
+ZBLL S 20 #2 | ZBLL | U' R U2 R' U' R2 D R' U2 R D' R' U' R' U R U R'
+ZBLL S 20 #3 | ZBLL | U2 R' U' R U' R U R' U' R' U2 F R U R U' R' F'
+ZBLL S 20 #4 | ZBLL | U' R2 U R2 U R U2 R' U2 R' U' D R' U R D'
+ZBLL S 20 #5 | ZBLL | U' R2 F' R2 U R2 D' F' U' D F' U F2 R2
+ZBLL S 21 #1 | ZBLL | R' U' R U' R' U R' D' R U' R' D R U2' R
+ZBLL S 21 #2 | ZBLL | U2 R' U' R U' R D R' U' R D' R' U R' U2 R
+ZBLL S 21 #3 | ZBLL | U2 R' U' R U' R' U R' D' R U' R' D R U2 R
+ZBLL S 21 #4 | ZBLL | U R U R D' R' U2 R D R' D' R' U2 R U' D R'
+ZBLL S 21 #5 | ZBLL | U R U R' U2 L' U2 R U2 L U L' R' U2 L
+ZBLL S 22 #1 | ZBLL | R2' D' R2' U2' R' F2' U F2' U R2' D R'
+ZBLL S 22 #2 | ZBLL | U R U2 R D R' U' R D' R' U R' U' R U' R'
+ZBLL S 22 #3 | ZBLL | U R U2 R' U R' D' R U' R' D R U' R U' R'
+ZBLL S 22 #4 | ZBLL | U R' U L U' R U' R' L' U L U' R U2 L'
+ZBLL S 23 #1 | ZBLL | R2' D R' U R D' R' U R' U' R U' R'
+ZBLL S 23 #2 | ZBLL | U2 R2 D R' U R D' R' U R' U' R U' R'
+ZBLL S 23 #3 | ZBLL | U2 L' U R U' L2 U2 R' U R U2 L' R'
+ZBLL S 23 #4 | ZBLL | U R U R' U' D R' U' R U R2 U' R U R2 D'
+ZBLL S 23 #5 | ZBLL | U2 R' F' r U R U' r' F r' F' r U' r' F2 r
+ZBLL S 24 #1 | ZBLL | R' U' R U' R' U R' D' R U R' D R2'
+ZBLL S 24 #2 | ZBLL | U R' U' R U' R' U R' D' R U R' D R2
+ZBLL S 24 #3 | ZBLL | U' r U2 R' U' R U' r' F R' F' R U R U' R'
+ZBLL S 24 #4 | ZBLL | U' R U' L' U R' U' L R' U2 R U R' U R
+ZBLL S 25 #1 | ZBLL | R U2' R' U' R U R D R' U2' R D' R2'
+ZBLL S 25 #2 | ZBLL | U' R U2 R' U' R U R D R' U2 R D' R2
+ZBLL S 26 #1 | ZBLL | R' U2' R' F' R U R U' R' F U2' R
+ZBLL S 26 #2 | ZBLL | U2 R' U2 R' F' R U R U' R' F U2 R
+ZBLL S 27 #1 | ZBLL | L U2' R' U L' U L U' R U2' L' R' U2' R
+ZBLL S 27 #2 | ZBLL | R2 D' R U2 R' D R U R U' R' U2 R
+ZBLL S 27 #3 | ZBLL | R' F' R U R' U' R' F R2 U' R' U R U' R' U2 R
+ZBLL S 27 #4 | ZBLL | U2 L' U' L U F R U2 R' U' x U2 L U r'
+ZBLL S 28 #1 | ZBLL | L U2' F L' U' L U L F' L' U2' L'
+ZBLL S 28 #2 | ZBLL | U2 F U R U' R' U R U' R2 F' R U2 R U2 R'
+ZBLL S 28 #3 | ZBLL | U2 R U2 R2 D' R U' R' D R2 U R' U' R U' R'
+ZBLL S 28 #4 | ZBLL | U R U2 R D R2 U' R U' R' U2 R2 D' R2
+ZBLL S 28 #5 | ZBLL | U' L U2 F L' U' L U L F' L' U2 L'
+ZBLL S 29 #1 | ZBLL | L' U R U' L U R'
+ZBLL S 29 #2 | ZBLL | U2 L' U R U' L U R'
+ZBLL S 29 #3 | ZBLL | R' U L U' R U L'
+ZBLL S 29 #4 | ZBLL | U2 r' F R F' r U R'
+ZBLL S 29 #5 | ZBLL | z D' R U R' D R U' z'
+ZBLL S 30 #1 | ZBLL | R2' U' R U' R U R' U R2' D' U R U R' U' R U' R' D
+ZBLL S 30 #2 | ZBLL | U F U R U' R' U R U' R' U R2 D R' U' R D' R2 F'
+ZBLL S 30 #3 | ZBLL | U' R' U2 R U R2 D' R U' R' D R2 U R' U' R U R' U R
+ZBLL S 30 #4 | ZBLL | U2 R U R' U R2 D' R U' R' D R' U' R2 U2 R
+ZBLL S 30 #5 | ZBLL | R U' R' F D U R U' R' U R U' R' D' R' F' R
+ZBLL S 31 #1 | ZBLL | R U R' U R U L' U R' U L U L' U L
+ZBLL S 31 #2 | ZBLL | U2 R' U R U R' U' R' D' R U R' D R U R U' R' U2 R
+ZBLL S 31 #3 | ZBLL | U' L' U R' U' R L U2 R' U' R2 U2 R' U' R U' R'
+ZBLL S 31 #4 | ZBLL | U R U2 R' U' R U R D R' U R D' R' U' R' U R U R'
+ZBLL S 31 #5 | ZBLL | U2 R U R' U R U L' U R' U L U L' U L
+ZBLL S 32 #1 | ZBLL | D R' U' R D' R U' R' U R2' U R' U' R2'
+ZBLL S 32 #2 | ZBLL | U R U R2 F' R U R U R' U' R U' R' F R U' R'
+ZBLL S 32 #3 | ZBLL | U2 D R' U' R D' R U' R' U R2 U R' U' R2
+ZBLL S 32 #4 | ZBLL | U R2 U' R' U R2 U R' U' R D' R U' R' D
+ZBLL S 32 #5 | ZBLL | R' U' R U' R' U' R U R' U' R' D' R U R' D R U2 R
+ZBLL S 33 #1 | ZBLL | R' U' R2' U2' R2' D U' R2' U' R2' U R2' D' R2' U' R
+ZBLL S 33 #2 | ZBLL | U R D' U R U' R' U2 D R2 U' R U R
+ZBLL S 33 #3 | ZBLL | U' L U D' L U' L' U2 D L2 U' L U L
+ZBLL S 33 #4 | ZBLL | U' F' U' f R U R2 U' R U R U' S'
+ZBLL S 34 #1 | ZBLL | F R U' R' U R U R2' F' R U R U R' U' R U' R'
+ZBLL S 34 #2 | ZBLL | R2 D' r U2 r' D R U R U' R' U2 R
+ZBLL S 34 #3 | ZBLL | U2 F R U' R' U R U R2 F' R U R U R' U' R U' R'
+ZBLL S 34 #4 | ZBLL | U2 R' U' R F2 R' U R2 U2 R' U R U R' F2
+ZBLL S 35 #1 | ZBLL | L' U R U' L R U R U R U' R' U' R2'
+ZBLL S 35 #2 | ZBLL | U' R U2 R' U' R U R D r' U2 r D' R2
+ZBLL S 35 #3 | ZBLL | U2 R' U2 R' D' R U R' D R U' R U R' U' R U R' U R
+ZBLL S 35 #4 | ZBLL | U2 L' U R U' L R U R U R U' R' U' R2
+ZBLL S 36 #1 | ZBLL | R U R U' R2' D U2' R' U' R D' U R
+ZBLL S 36 #2 | ZBLL | U' R U R U' R2 D U2 R' U' R U D' R
+ZBLL S 36 #3 | ZBLL | U R U2 R' U' R U2 R F2 R' U R' U' R2 F2 R2
+ZBLL S 36 #4 | ZBLL | S U' R U R U' R2 U R F R' f'
+ZBLL S 37 #1 | ZBLL | R U2' R' U2' L' U R U' R' L
+ZBLL S 37 #2 | ZBLL | U2 R U2 R' U2 L' U R U' R' L
+ZBLL S 37 #3 | ZBLL | U' F U2 F' U' R' F U' F' U R
+ZBLL S 37 #4 | ZBLL | U2 R U2 R' U2 r' F R F' r R'
+ZBLL S 37 #5 | ZBLL | U2 R U2 R' U2 L' U R U' M' x'
+ZBLL S 38 #1 | ZBLL | R U' R' U2' R U' R2' D' R U' R' D R
+ZBLL S 38 #2 | ZBLL | R U' R' U2 R U' R2 D' R U' R' D R
+ZBLL S 38 #3 | ZBLL | U' L U' R' U L' U R2 U R2 U R2 U2 R'
+ZBLL S 38 #4 | ZBLL | U R' U' R U2 R D R' U R D' R2 U2 R
+ZBLL S 38 #5 | ZBLL | U R' U' R U' R2 D' R U R' D R U R
+ZBLL S 39 #1 | ZBLL | R' U2' R' D' R U R' D R2' U' R' U2' R
+ZBLL S 39 #2 | ZBLL | U' R' U2 R' D' R U R' D R2 U' R' U2 R
+ZBLL S 39 #3 | ZBLL | R' U' R U' R' U' L' U2 R U' R' U2 R L
+ZBLL S 40 #1 | ZBLL | S U2' R U2' R' U2' R' F R f'
+ZBLL S 40 #2 | ZBLL | S U2 R U2 R' U2 R' F R f'
+ZBLL S 40 #3 | ZBLL | U R U2 R' U' F' R U R' U' R' F R2 U' R'
+ZBLL S 40 #4 | ZBLL | U2 R U2 R' U2 R U' R' L U' R U R' L'
+ZBLL S 40 #5 | ZBLL | U2 R U' R U F' U2 R' U2 R F U' R2
+ZBLL S 41 #1 | ZBLL | L' R U' L U R' U' L' U2' R U' L U R'
+ZBLL S 41 #2 | ZBLL | U R2 D R' U R D' R2 U' r' F R F' M'
+ZBLL S 41 #3 | ZBLL | U R2 D R' U R D' R2 U' L' U R U' R' L
+ZBLL S 41 #4 | ZBLL | U2 R L' U' L U R' U' L' U2 R U' L U R'
+ZBLL S 41 #5 | ZBLL | U2 F2 D F' U F D' F2 R' F U' F' U R
+ZBLL S 42 #1 | ZBLL | F R U R' F R' F' U2' R2' U R2' U R F'
+ZBLL S 42 #2 | ZBLL | U R U R' U' R U' R' F' R U R' U R U' R' U' R' F R
+ZBLL S 42 #3 | ZBLL | U R U R' U R' F U' R2 U' R2 U F' U R
+ZBLL S 42 #4 | ZBLL | U R U R' U2 R' D' R U' R' D U' R2 U' R2 U2 R
+ZBLL S 42 #5 | ZBLL | U' R' U2 R' D' r U2 r' R U' R' D R2 U' R' U2 R
+ZBLL S 43 #1 | ZBLL | R' U' R U' R2' D' r U2' r' D R2'
+ZBLL S 43 #2 | ZBLL | U2 R' U' R U' R2 D' r U2 r' D R2
+ZBLL S 43 #3 | ZBLL | R D' R U' R D R' U R2 D' R U2 D R' U2 R
+ZBLL S 44 #1 | ZBLL | R U R' U' R2' U R U R' U' D R' U' R D' R
+ZBLL S 44 #2 | ZBLL | U2 S R U R' U' R' F R S' R U R' U' F'
+ZBLL S 44 #3 | ZBLL | U2 S R U R' U' R' F R f' F R U R' U' F'
+ZBLL S 44 #4 | ZBLL | F R' F' U2 R U F' R' U R U F R U' R'
+ZBLL S 44 #5 | ZBLL | R U' L U2 R' U R U2 R' U2 L' U' L U' L'
+ZBLL S 45 #1 | ZBLL | R U R' U R U2' R2' L U L' U' R U2' L U2' L'
+ZBLL S 45 #2 | ZBLL | U2 R U2 R' U' R U R' U2 R' F R U R U' R' F'
+ZBLL S 45 #3 | ZBLL | U R U2 R' U' F' r U R' U' r' F R2 U' R'
+ZBLL S 45 #4 | ZBLL | U L U L' U L U2 L2 R U R' U' L U2 R U2 R'
+ZBLL S 46 #1 | ZBLL | R' U2' R' D' R U2' R' D R U' R U' R' U2' R
+ZBLL S 46 #2 | ZBLL | R' U2 R' D' R U2 R' D R U' R U' R' U2 R
+ZBLL S 46 #3 | ZBLL | U R' U' R U' R' U R U' R' U R' F' R U R U' R' F R
+ZBLL S 46 #4 | ZBLL | U R' U' R U' R' U y' R' U2 R U' R' U' R B
+ZBLL S 46 #5 | ZBLL | F R U R2 U' R U' R U R2 U R2 U' R' U F'
+ZBLL S 47 #1 | ZBLL | R' U' R U R' F R U R' U' R' F' R2'
+ZBLL S 47 #2 | ZBLL | R' U' R U R' F R U R' U' R' F' R2
+ZBLL S 47 #3 | ZBLL | U L U2 L' U2 R' U L2 U' R U L' U' L'
+ZBLL S 47 #4 | ZBLL | U R U2 R' U2 R' F R2 U' R' U' R U R' F'
+ZBLL S 48 #1 | ZBLL | R' U' R U' R2' D' R U2' R' D R2'
+ZBLL S 48 #2 | ZBLL | U2 R' U' R U' R2 D' R U2 R' D R2
+ZBLL S 49 #1 | ZBLL | R U R' U L' U2' R U2' R' U2' R L U2' R'
+ZBLL S 49 #2 | ZBLL | U' R2 U R2 F' R U R' U R U2 R' F R2 U' R2
+ZBLL S 49 #3 | ZBLL | U R U R' U L' U2 R U2 L U2 L' R' U2 L
+ZBLL S 49 #4 | ZBLL | U' R U2 R' F' R U R' U F U F' U R' F R2 U' R'
+ZBLL S 49 #5 | ZBLL | R U' R D R2 U2 R U R' U R2 D' R' U R'
+ZBLL S 50 #1 | ZBLL | L' U2' R U' R' U2' L R U R' U' R U R' U' R U' R'
+ZBLL S 50 #2 | ZBLL | U' F R U R' U' R U R' F R' F' R U' F'
+ZBLL S 50 #3 | ZBLL | U L' U2 R U' R' U2 L R U R' U' R U R' U' R U' R'
+ZBLL S 51 #1 | ZBLL | R U' R2' D' U' R U' R' D U2' R2' U R'
+ZBLL S 51 #2 | ZBLL | U' R U' R2 D' U' R U' R' U2 D R2 U R'
+ZBLL S 51 #3 | ZBLL | U R' U R2 U2 D R' U' R D' U' R2 U' R
+ZBLL S 51 #4 | ZBLL | U L R U2 R' U' L' U2 R' U L U' R2 U R' U L'
+ZBLL S 52 #1 | ZBLL | R' U2' R L U2' R' U2' R U2' L' U R' U R
+ZBLL S 52 #2 | ZBLL | U2 R' U F' R U R' U' R' F R U2 R U2 R' U' R
+ZBLL S 52 #3 | ZBLL | U' R2 U' R2 B R' U2 R U R' U R B' R2 U R2
+ZBLL S 52 #4 | ZBLL | U2 R' U R' D' R2 U R' U R U2 R2 D R U' R
+ZBLL S 52 #5 | ZBLL | U2 R U L' U R U' L U' R U' R U R' U2 R2
+ZBLL S 53 #1 | ZBLL | L' U' L U R U' L' U R' U R U' L U R'
+ZBLL S 53 #2 | ZBLL | U2 F R' F' R U R U' R2 F R U R' U' F' U R
+ZBLL S 53 #3 | ZBLL | U' L' U R U' L U L' U R' U' L U R U' R'
+ZBLL S 53 #4 | ZBLL | U' r R D R' U R U' D' L' U R' U' x'
+ZBLL S 53 #5 | ZBLL | R' U2 R' D' R U R' D F R U R U' R' F' R
+ZBLL S 54 #1 | ZBLL | R U2' R' U2' L' U' L U' R U L' U R' U2' L
+ZBLL S 54 #2 | ZBLL | U2 F R2 U R2 U R2 U2 R' U2 R' U' R U' R' F'
+ZBLL S 54 #3 | ZBLL | F' U2 R' D R U' R' D' R f R' F R f'
+ZBLL S 54 #4 | ZBLL | R U2 R' U' F2 R U2 R' U2 R' F2 R2 U' R'
+ZBLL S 54 #5 | ZBLL | R U2 R' U' R U L' U L U2 R' U' L' U2 L
+ZBLL S 55 #1 | ZBLL | R' U2' L U' R U L' R' U R U' R' U2' R
+ZBLL S 55 #2 | ZBLL | U' F U' R' U R U F' R' U R U' R' U2 R
+ZBLL S 55 #3 | ZBLL | U R' U2 L U' R U L' R' U R U' R' U2 R
+ZBLL S 55 #4 | ZBLL | U' R U R' U R U' R' U r' F R F' r U2 R'
+ZBLL S 56 #1 | ZBLL | R U2' R' U' R U L' R' U R U' L U2' R'
+ZBLL S 56 #2 | ZBLL | U' F R U' R' U R U2 R' U' F' R U R' U' R' F R F'
+ZBLL S 56 #3 | ZBLL | U' R U2 R' U' R U R' r' F R F' r U2 R'
+ZBLL S 56 #4 | ZBLL | U' R U2 R' U' R U R' L' U R U' L U2 R'
+ZBLL S 56 #5 | ZBLL | U R' F' U' F U R F R U R' U' R U R' U' F'
+ZBLL S 57 #1 | ZBLL | R U2' L' U R' U' L U' R U' R'
+ZBLL S 57 #2 | ZBLL | U R U' R' F' R U R' U' R' F R2 U' R' U2 R U' R'
+ZBLL S 57 #3 | ZBLL | R U2 L' U R' U' L U' R U' R'
+ZBLL S 57 #4 | ZBLL | R U' R' U2 R U' R' U2 R' D' R U R' D R
+ZBLL S 58 #1 | ZBLL | R U2' R2' U' R2' U' R' F U' R' U' R U F'
+ZBLL S 58 #2 | ZBLL | U' R U2 R2 U' R2 U' R' F U' R' U' R U F'
+ZBLL S 58 #3 | ZBLL | U' R U2 R2 U' R2 F' R U R' U' R' F U' R'
+ZBLL S 58 #4 | ZBLL | U' R U2 R2 U' R2 U' R' U2 R' F' R U R' U' R' F R2
+ZBLL S 58 #5 | ZBLL | U' R U2 R' D R' U' R D' R2 U R' U' R' U' R'
+ZBLL S 59 #1 | ZBLL | R' U' R U' L U' R' U L' U2' R
+ZBLL S 59 #2 | ZBLL | U2 R' U' R U' L U' R' U L' U2 R
+ZBLL S 59 #3 | ZBLL | L' U' L U' R U' L' U R' U2 L
+ZBLL S 59 #4 | ZBLL | U' R D R' U R D' R' U2 R' U' R U2 R' U' R
+ZBLL S 59 #5 | ZBLL | U2 R' F R f' U2 R U' R' U' f R' F' R
+ZBLL S 60 #1 | ZBLL | F R U' R2' U' R U' R' U2' R2' U R' F'
+ZBLL S 60 #2 | ZBLL | R U R' F' R U2 R' U' R U' R' F R U' R'
+ZBLL S 60 #3 | ZBLL | U2 R' F R F' U2 R U' R' U' F R' F' R
+ZBLL S 60 #4 | ZBLL | U2 F R U' R2 U' R U' R' U2 R2 U R' F'
+ZBLL S 61 #1 | ZBLL | R U' R' U2' R U' R' U2' R U2' R' U R U R'
+ZBLL S 61 #2 | ZBLL | U2 R U R' U R' U' R U' R' U2 R U R U' R'
+ZBLL S 61 #3 | ZBLL | R' U' R U' R' U' R' U' R' U' R' U R U R2
+ZBLL S 61 #4 | ZBLL | U R2 U' R U R U R' U2 R U R2 U R2
+ZBLL S 61 #5 | ZBLL | U' R2 F2 R' U2 R' U' R U' R F2 R2
+ZBLL S 62 #1 | ZBLL | R2' U' R' U R U R' U2' R' U R2' U R2'
+ZBLL S 62 #2 | ZBLL | U' R' U' R U' R U R2 U R U' R U R' U' R U' R'
+ZBLL S 62 #3 | ZBLL | U R U R' U' R U R2 U' R2 U' R' U R U' R' U R' U R
+ZBLL S 62 #4 | ZBLL | U R2 U' R' U R U R' U2 R' U R2 U R2
+ZBLL S 63 #1 | ZBLL | R U2' R2' U2' R2' U R2' U R2' U' R'
+ZBLL S 63 #2 | ZBLL | R U2 R2 U2 R2 U R2 U R2 U' R'
+ZBLL S 63 #3 | ZBLL | R U2 R2 U' R U' R' U2 R U2 R U2 R'
+ZBLL S 63 #4 | ZBLL | R' U' R U' R' U2 R U' R U' R U R U R U' R' U' R2
+ZBLL S 63 #5 | ZBLL | U R U2 R2 U' R' U R U' R' U' R2 U R
+ZBLL S 64 #1 | ZBLL | R' U' R U' R' U2' R
+ZBLL S 64 #2 | ZBLL | R' U' R U' R' U2 R
+ZBLL S 64 #3 | ZBLL | U2 r' F' r U' r' F2 r
+ZBLL S 64 #4 | ZBLL | U R U' R' U' R U R' U R U' R' U R U2 R' U2 R U' R'
+ZBLL S 65 #1 | ZBLL | R' U' R U R U2' R' U' R U' R' U R' U R
+ZBLL S 65 #2 | ZBLL | U R' U' R U R U2 R' U' R U' R' U R' U R
+ZBLL S 65 #3 | ZBLL | U R2 U R2 U R U2 R' U R U R U' R2
+ZBLL S 65 #4 | ZBLL | U R U2 R' U' R U' R' U' R U' R U R U R U' R' U' R2
+ZBLL S 65 #5 | ZBLL | U2 S' l' U' L U' L' U2 l U2 S
+ZBLL S 66 #1 | ZBLL | R' U' R U' R' U R U' R U R2' U R U' R U' R'
+ZBLL S 66 #2 | ZBLL | U R2 U R2 U R' U2 R' U R U R' U' R2
+ZBLL S 66 #3 | ZBLL | R' U' R U' R' U R U' R U R2 U R U' R U' R'
+ZBLL S 66 #4 | ZBLL | U' F R U R' U F' U' F U' R U R' U' F'
+ZBLL S 66 #5 | ZBLL | R' U' R U' R2 U' R' U' R' U R U R U' R
+ZBLL S 67 #1 | ZBLL | R U2' R' U' R U' R'
+ZBLL S 67 #2 | ZBLL | U R U2 R' U' R U' R'
+ZBLL S 67 #3 | ZBLL | U' L U2 L' U' L U' L'
+ZBLL S 67 #4 | ZBLL | U' M' U2 R U2 M R' U' R U' R'
+ZBLL S 68 #1 | ZBLL | R' U' R2' U R2' U R2' U2' R2' U2' R
+ZBLL S 68 #2 | ZBLL | R' U' R2 U R2 U R2 U2 R2 U2 R
+ZBLL S 68 #3 | ZBLL | U R U2 R' U' R U' R' U R U' R U R U R U' R' U' R2
+ZBLL S 68 #4 | ZBLL | U2 R U R2 U' R' U' R U R' U' R2 U2 R
+ZBLL S 68 #5 | ZBLL | U' R' U2 R U2 R U2 R' U' R U' R2 U2 R
+ZBLL S 69 #1 | ZBLL | R2' U R U R2' U' R' U' R2' U' R U' R'
+ZBLL S 69 #2 | ZBLL | U R' U' R U R U2 R' U' R' U R U' R U' R'
+ZBLL S 69 #3 | ZBLL | R' U' R U' R U R' U' R' U2 R U R U' R'
+ZBLL S 69 #4 | ZBLL | U R2 U R U R2 U' R' U' R2 U' R U' R'
+ZBLL S 69 #5 | ZBLL | R' U' R U' R2 U' R' U' R2 U R U R2
+ZBLL S 70 #1 | ZBLL | R U R' U' R' U' R U R U' R' U' R' U R
+ZBLL S 70 #2 | ZBLL | U R U R' U' R' U' R U R U' R' U' R' U R
+ZBLL S 70 #3 | ZBLL | U R U2 R2 U' R' U' R' U R U R2 U' R'
+ZBLL S 71 #1 | ZBLL | R U2' R2' U' R2' U' R' U R' U R
+ZBLL S 71 #2 | ZBLL | U2 R U R' U R' U' R2 U' R2 U2 R
+ZBLL S 71 #3 | ZBLL | U R U2 R2 U' R2 U' R' U R' U R
+ZBLL S 71 #4 | ZBLL | U2 r U R' U R' U' R2 U' r' R' U2 R
+ZBLL S 71 #5 | ZBLL | U' R U' R' U' R U' R' U R U' R' U R U R' U' R U2 R'
+ZBLL S 72 #1 | ZBLL | R2' D' R2' U2' L F2' L' R' D R U' R U' R'
+ZBLL S 72 #2 | ZBLL | U' R2 D' R U2 R' D R U R' F R U R U' R' F' R
+ZBLL S 72 #3 | ZBLL | R' F2 R D R' D' F2 U' R2 U R' U' R2
+ZBLL S 72 #4 | ZBLL | R2 U' S R2 S' R2 U R U' R U' R' U2 R
+ZBLL S 72 #5 | ZBLL | U R U' R U R' U R U2 R' U' R' U' R U' R' U R U' R'
+ZBLL AS 1 #1 | ZBLL | R U2' R' U2' B' U R U R' U' B R U' R'
+ZBLL AS 1 #2 | ZBLL | U2 R U2 R' U' R U R' U' R U R D R' U2 R D' R2
+ZBLL AS 1 #3 | ZBLL | U2 R U2 R D R2 U' R U R2 D' R U' R U' R'
+ZBLL AS 1 #4 | ZBLL | R U R' U R U2 R' U R U R' U' R' F R2 U' R' U' R U R' F'
+ZBLL AS 2 #1 | ZBLL | R' U' F2' U' R2' U R2' U F2' R2' U2' R'
+ZBLL AS 2 #2 | ZBLL | U R' U' F2 U' R2 U R2 U F2 R2 U2 R'
+ZBLL AS 2 #3 | ZBLL | U R' U' R U' R2 F' R U R U' R' F U2 R
+ZBLL AS 2 #4 | ZBLL | U R2 D' R U2 R' D R U R U' R' U R U' R' U2 R
+ZBLL AS 2 #5 | ZBLL | U R' U' R U L U2 R' U R U2 L' U R' U2 R
+ZBLL AS 3 #1 | ZBLL | R' U2' R U' L U' R2' U L' U' R2' U' R' U R
+ZBLL AS 3 #2 | ZBLL | R U R' U R' F R F' R U' R' F' U F R U' R'
+ZBLL AS 3 #3 | ZBLL | U F U R U' R' U l F' R U' R2 D' R U l'
+ZBLL AS 3 #4 | ZBLL | f R2 f' U R2 u' R U' R2 U R' u R2
+ZBLL AS 3 #5 | ZBLL | U R D R' U2 R D' R2 U R U2 R' U' R U' R' U' R
+ZBLL AS 4 #1 | ZBLL | F' U2' F' R2' u' L F2' L' u R2' F2'
+ZBLL AS 4 #2 | ZBLL | R U R' U' R2 U' L' U R2 U' L U' R U2 R'
+ZBLL AS 4 #3 | ZBLL | U2 R U' R' U' R U' R' U2 R U R2 D' R U2 R' D R
+ZBLL AS 4 #4 | ZBLL | R2 u R' U R2 U' R u' R2 U F' U2 F
+ZBLL AS 4 #5 | ZBLL | D' R2 U R' U R2 U' R U' R2 D R' U2 R
+ZBLL AS 5 #1 | ZBLL | F R' U2' R F' R' F U2' F' R
+ZBLL AS 5 #2 | ZBLL | U' F R' U2 R F' R' F U2 F' R
+ZBLL AS 5 #3 | ZBLL | R' D R2 D' R2 U R2 D R2 D' R2 U' R'
+ZBLL AS 5 #4 | ZBLL | U' x U R' B2 R U' R' U B2 U' R x'
+ZBLL AS 5 #5 | ZBLL | U' R' F R' D' R U2 R' D R U2 F' R
+ZBLL AS 6 #1 | ZBLL | z' D U R2' U' L' U R2' z R2' U L' U' R
+ZBLL AS 6 #2 | ZBLL | U' F R' U R U F' R' U F U F' R
+ZBLL AS 6 #3 | ZBLL | R U' L' U R2 D2 R U' R' D2 R L
+ZBLL AS 6 #4 | ZBLL | R U R' U R U2 R2 U2 R U2 R' F R U R' U' R' F' R2
+ZBLL AS 6 #5 | ZBLL | R U R' U R U2 R2 U2 R' D' R U' R' D R U R U' R' U' R
+ZBLL AS 7 #1 | ZBLL | F R2' F' U2' R' U2' R2' U2' R U2' R F R F' R
+ZBLL AS 7 #2 | ZBLL | U' R U R' U R U' R D R' U R r' U2 r D' R2
+ZBLL AS 7 #3 | ZBLL | R' F r2 R2 U2 r U r' U2 R r2 F' R2
+ZBLL AS 7 #4 | ZBLL | U2 R2 D' r U2 r' R U R' D R U' R U R' U R
+ZBLL AS 7 #5 | ZBLL | U2 r' U r' F' r' U' r' U2 R' F' R U2 r U r'
+ZBLL AS 8 #1 | ZBLL | L' U' L U' R U2' L' U' R' U2' L U' R U' R'
+ZBLL AS 8 #2 | ZBLL | R U' R' U' R U R D R' U2 R D' R2 U R U2 R'
+ZBLL AS 8 #3 | ZBLL | U' F R U R' U' R' F' U2 R U R U' R' U R' U R
+ZBLL AS 8 #4 | ZBLL | U R' U2 R U R2 D' R U2 R' D R U R U' R' U' R
+ZBLL AS 8 #5 | ZBLL | U R2 U' R2 U' R' U2 R U2 R U D' R U' R' D
+ZBLL AS 9 #1 | ZBLL | L' U2' R L U' L' U2' R' U2' L U2' R U' R'
+ZBLL AS 9 #2 | ZBLL | U' R' U2 R' D' R U R' D R U' R U R' U R
+ZBLL AS 9 #3 | ZBLL | U' R' U2 R U' R D R' U R D' R' U R' U R
+ZBLL AS 9 #4 | ZBLL | U2 R U R' L' U2 R U2 R' U2 L U2 R U' R'
+ZBLL AS 9 #5 | ZBLL | U R' B2 R U R U R' U2 R U R2 B2 R
+ZBLL AS 10 #1 | ZBLL | L U2' R' U L' U' L R U R' U L' U' R
+ZBLL AS 10 #2 | ZBLL | U2 R U R' U R U' R D R' U R D' R' U2 R'
+ZBLL AS 10 #3 | ZBLL | R U R' f' R U R' U R U2 R' U f R U' R'
+ZBLL AS 10 #4 | ZBLL | U2 R U R' U R' D' R U R' D R U' R U2 R'
+ZBLL AS 10 #5 | ZBLL | U R D' R2 U' F2 U' F2 R U2 R2 D R2
+ZBLL AS 11 #1 | ZBLL | R U R' U R U' R D R' U' R D' R2'
+ZBLL AS 11 #2 | ZBLL | U' R U R' U R U' R D R' U' R D' R2
+ZBLL AS 11 #3 | ZBLL | U2 L R U2 R' U' R U2 L2 U R' U' L
+ZBLL AS 11 #4 | ZBLL | U' L' U R U' L U R' L U2 L' U' L U' L'
+ZBLL AS 12 #1 | ZBLL | R2' D' R U' R' D R U' R U R' U R
+ZBLL AS 12 #2 | ZBLL | U2 R2 D' R U' R' D R U' R U R' U R
+ZBLL AS 12 #3 | ZBLL | R U R' U' R' F R F' r U R' U R U2 r'
+ZBLL AS 12 #4 | ZBLL | U R' U' R U' R' U2 R L' U R U' L U R'
+ZBLL AS 12 #5 | ZBLL | R U' L' U R2 U2 L U' L' U2 L R
+ZBLL AS 13 #1 | ZBLL | R' D' R U R' D R2' U R' U2' R U R'
+ZBLL AS 13 #2 | ZBLL | U R' D' R U R' D R2 U R' U2 R U R'
+ZBLL AS 13 #3 | ZBLL | U' R' U2 R2 D R' U' R D' R' U2 R' U R
+ZBLL AS 13 #4 | ZBLL | R U2 R2 U' R2 U' R2 U' L U' R U L'
+ZBLL AS 14 #1 | ZBLL | R U R2' F' R U R U' R' F U R U2' R'
+ZBLL AS 14 #2 | ZBLL | f R' F' R U2 R U2 R' U2 S'
+ZBLL AS 14 #3 | ZBLL | U R U R2 F' R U R U' R' F U R U2 R'
+ZBLL AS 14 #4 | ZBLL | U' L R U' R' U L' R U R' U2 R U2 R'
+ZBLL AS 14 #5 | ZBLL | U R U R' F' R U R' U' R' F R2 U' R' L U' R' U L' U' R
+ZBLL AS 15 #1 | ZBLL | x M U R' U' L U2' R U2' R'
+ZBLL AS 15 #2 | ZBLL | L' R U R' U' L U2 R U2 R'
+ZBLL AS 15 #3 | ZBLL | M F R' F' r U2 R U2 R'
+ZBLL AS 15 #4 | ZBLL | r' R F R' F' r U2 R U2 R'
+ZBLL AS 16 #1 | ZBLL | L' R' U2' R U R' U2' L U R U R' U R
+ZBLL AS 16 #2 | ZBLL | U R' U2 R U R2 D' R U' R' D R U2 R
+ZBLL AS 16 #3 | ZBLL | F R U' R' U' R U R' U R U' R2 F' R U R U' R'
+ZBLL AS 16 #4 | ZBLL | L' R' U2 R U R' U2 L U R U R' U R
+ZBLL AS 17 #1 | ZBLL | R' U' F U' R2' U R2' U F' R U' R U' R'
+ZBLL AS 17 #2 | ZBLL | R' F' R U R U R' U' R U' R' F R U R' U R U' R'
+ZBLL AS 17 #3 | ZBLL | U' R' U' F U' R2 U R2 U F' R U' R U' R'
+ZBLL AS 17 #4 | ZBLL | U L U' R' U L' U R' D' R U2 R' D R2
+ZBLL AS 17 #5 | ZBLL | U' R' U2 R2 U R2 U D' R U R' D R U2 R U' R'
+ZBLL AS 18 #1 | ZBLL | L U' R' U L' U2' R U L U' R' U L' R
+ZBLL AS 18 #2 | ZBLL | U R U' L' U R' U2 L U R U' L' U R' L
+ZBLL AS 18 #3 | ZBLL | U' L' R U R' U' L U R2 D R' U' R D' R2
+ZBLL AS 18 #4 | ZBLL | U' M F R' F' r U R2 D R' U' R D' R2
+ZBLL AS 18 #5 | ZBLL | R' U2 R U R' U R' D' r U2 r' D R U2 R
+ZBLL AS 19 #1 | ZBLL | L U L' U L U2' R U2' R' U' R U2' L' U R'
+ZBLL AS 19 #2 | ZBLL | F U R U' R' S R' F' R U R U' R' S'
+ZBLL AS 19 #3 | ZBLL | R' D R' U R D' U R U' R' U' R2 U R U' R'
+ZBLL AS 19 #4 | ZBLL | R U R' U R U2 R2 U2 R U R' F' R U R' U' R' F R2 U' R' U R
+ZBLL AS 20 #1 | ZBLL | R2' D' r U2' r' D R2' U R' U R
+ZBLL AS 20 #2 | ZBLL | U2 R2 D' r U2 r' D R2 U R' U R
+ZBLL AS 20 #3 | ZBLL | U2 L U2 L' U R' U2 L U' L' R U R' U R
+ZBLL AS 21 #1 | ZBLL | R2' D' R U2' R' D R2' U R' U R
+ZBLL AS 21 #2 | ZBLL | U2 R2 D' R U2 R' D R2 U R' U R
+ZBLL AS 21 #3 | ZBLL | L2 D' L U2 L' D L2 U L' U L
+ZBLL AS 22 #1 | ZBLL | R U R2' F' r U R U' r' F U R U2' R'
+ZBLL AS 22 #2 | ZBLL | F R U R' U' R' F' R U2 R U' R' U R U2 R'
+ZBLL AS 22 #3 | ZBLL | U R U R2 F' r U R U' r' F U R U2 R'
+ZBLL AS 22 #4 | ZBLL | R' U2 R U R D R' U R D' R2 U R U' R' U R
+ZBLL AS 22 #5 | ZBLL | R' U2 R U2 R2 D' R U R' D R2 U' R' U R
+ZBLL AS 23 #1 | ZBLL | R' F' R U R' U' R' F R U' R U R' U' R U R' U R
+ZBLL AS 23 #2 | ZBLL | R' U2 R U R' U R' D' R U2 R' D R U2 R
+ZBLL AS 23 #3 | ZBLL | R U R' U R U2 R' U2 R U R' U' R' F R2 U' R' U' R U R' F'
+ZBLL AS 23 #4 | ZBLL | R U R' U R U2 R' L' U' L U L F' L2 U L U L' U' L F
+ZBLL AS 23 #5 | ZBLL | U R U' L U' R2 D' F2 D R2 U2 L' R'
+ZBLL AS 24 #1 | ZBLL | R2' F R U R U' R' F' R U' R' U R
+ZBLL AS 24 #2 | ZBLL | R2 F R U R U' R' F' R U' R' U R
+ZBLL AS 24 #3 | ZBLL | R U R' U' R' F R2 U' R' U' R U R' F' R U R' U R U2 R'
+ZBLL AS 24 #4 | ZBLL | R' U R U R' U' R' D' R U R' D R2 U R' U R
+ZBLL AS 25 #1 | ZBLL | R2' D R' U2' R D' R' U' R' U R U2' R'
+ZBLL AS 25 #2 | ZBLL | R2 D R' U2 R D' R' U' R' U R U2 R'
+ZBLL AS 25 #3 | ZBLL | R U R' U' F' L' U2 L U x U2 R' U' l
+ZBLL AS 26 #1 | ZBLL | R' U2' F' R U R' U' R' F R U2' R
+ZBLL AS 26 #2 | ZBLL | U' R' U2 F' R U R' U' R' F R U2 R
+ZBLL AS 27 #1 | ZBLL | R' U2' R U R' U' R' D' R U2' R' D R2'
+ZBLL AS 27 #2 | ZBLL | U R' U2 R U R' U' R' D' R U2 R' D R2
+ZBLL AS 27 #3 | ZBLL | R' U2 R U R' U' R U R2 F' R U R U' R' F R
+ZBLL AS 27 #4 | ZBLL | R' U2 R L U2 R' U L' U' L U' R U2 L'
+ZBLL AS 28 #1 | ZBLL | R2' D R2' U2' R U R' U R2' D' R' U2' R'
+ZBLL AS 28 #2 | ZBLL | U R U R' U R U' R2 D' R U R' D R2 U2 R'
+ZBLL AS 28 #3 | ZBLL | U R U2 R' U2 R' F R2 U R' U' R U R' U' F'
+ZBLL AS 28 #4 | ZBLL | L U2 L F L' U' L' U L F' U2 L'
+ZBLL AS 29 #1 | ZBLL | R' U2' R2' U R D' R U R' D R2' U' R U' R'
+ZBLL AS 29 #2 | ZBLL | U' R' U2 R2 U R D' R U R' D R2 U' R U' R'
+ZBLL AS 29 #3 | ZBLL | F R2 D R' U R D' R2 U' R U R' U' R U R' U' F'
+ZBLL AS 29 #4 | ZBLL | U2 R' U' R U' R' U R U' R2 D' R U R' D R2 U' R' U2 R
+ZBLL AS 29 #5 | ZBLL | R U R' U R U' R' U' D R2 U' R U' R' U R' U R2 D'
+ZBLL AS 30 #1 | ZBLL | L U' R' U L' U' R
+ZBLL AS 30 #2 | ZBLL | R U' L' U R' U' L
+ZBLL AS 30 #3 | ZBLL | R U' r' F R' F' r
+ZBLL AS 30 #4 | ZBLL | U2 L U' R' U L' U' R
+ZBLL AS 31 #1 | ZBLL | L' U' L U' L' U' R U' L U' R' U' R U' R'
+ZBLL AS 31 #2 | ZBLL | U' R U R' U R U2 R2 U R U2 L' R' U R U' L
+ZBLL AS 31 #3 | ZBLL | R U' R' U R U' R' F R' F' R U' F' U F
+ZBLL AS 31 #4 | ZBLL | U' R U R' U R U2 R2 U R U2 R' L' U R U' L
+ZBLL AS 32 #1 | ZBLL | R' U2' R' D' R U' R' D R U R U' R' U R U R' U R
+ZBLL AS 32 #2 | ZBLL | U2 R U R' F' R U R' U R U' R' U' R' F R2 U' R'
+ZBLL AS 32 #3 | ZBLL | U' D' R2 U R U' R2 U' R U R' D R' U R
+ZBLL AS 32 #4 | ZBLL | R U R' U R U R' U' R U R D R' U' R D' R' U2 R'
+ZBLL AS 33 #1 | ZBLL | R2' U R U R' U' R' U' R' L' U R' U' L
+ZBLL AS 33 #2 | ZBLL | R2 D r' U2 r D' R' U' R' U R U2 R'
+ZBLL AS 33 #3 | ZBLL | U R' U' R U' R' U R U' R D R' U' R D' R' U R' U2 R
+ZBLL AS 33 #4 | ZBLL | R2 U R U R' U' R' U' R' L' U R' U' L
+ZBLL AS 34 #1 | ZBLL | R2' F2' R2' U R U' R F2' R' U2' R' U R U2' R'
+ZBLL AS 34 #2 | ZBLL | U' R' U' D R' U R D' U2 R2 U R' U' R'
+ZBLL AS 34 #3 | ZBLL | U' R' U' D R' U R U2 D' R2 U R' U' R'
+ZBLL AS 34 #4 | ZBLL | U2 R U' R' y' U' R' U2 R U' R' U' R y R U2 R'
+ZBLL AS 34 #5 | ZBLL | U2 R U' R' U' y' R' U2 R U' R' U' R y R U2 R'
+ZBLL AS 35 #1 | ZBLL | L' U' L' U L2' D' U2' L U L' D U' L'
+ZBLL AS 35 #2 | ZBLL | U R' U' R' U R2 D' U2 R U R' U' D R'
+ZBLL AS 35 #3 | ZBLL | R' L' U2 R L2 U' R' U L2 U2 R U' L
+ZBLL AS 35 #4 | ZBLL | U' R' U2 R y R U' R' U' R U2 R' U' y' R' U' R
+ZBLL AS 35 #5 | ZBLL | U R' U' R' U R2 U2 D' R U R' U' D R'
+ZBLL AS 36 #1 | ZBLL | F2' R U' R' U' R U2' R2' U' R F2' R' U R
+ZBLL AS 36 #2 | ZBLL | U2 L U' R' U L' R' U' R' U' R' U R U R2
+ZBLL AS 36 #3 | ZBLL | U R' U2 R U R' U' R' D' r U2 r' D R2
+ZBLL AS 36 #4 | ZBLL | U R' D' L D R' D' L' D' F2 R2 B2 U R2 F2 L2 D' R2
+ZBLL AS 36 #5 | ZBLL | R U R' U R U' R' U' R' F R2 U' R' U' R U R' F'
+ZBLL AS 37 #1 | ZBLL | R U R' U R U L U2' R' U R U2' R' L'
+ZBLL AS 37 #2 | ZBLL | R U R' U R U' R2 F' R U R U' R' F R U' R'
+ZBLL AS 37 #3 | ZBLL | U R U2 R D R' U' R D' R2 U R U2 R'
+ZBLL AS 37 #4 | ZBLL | R U R' U R U L U2 R' U R U2 R' L'
+ZBLL AS 38 #1 | ZBLL | R U R' U' R U R2' D' R U2' R' D R2' U2' R'
+ZBLL AS 38 #2 | ZBLL | U2 S' U2 L' U2 L U2 L F' L' f
+ZBLL AS 38 #3 | ZBLL | R' U2 R D R D' R' U' R D R' D' U2 R' U R
+ZBLL AS 38 #4 | ZBLL | U2 R' U2 R U2 R' U R L' U R' U' R L
+ZBLL AS 38 #5 | ZBLL | U L' U2 L U F L' U' L U L F' L2 U L
+ZBLL AS 39 #1 | ZBLL | R' U2' R U2' L U' R' U M x
+ZBLL AS 39 #2 | ZBLL | U2 R' U2 R U F R' U R U' F'
+ZBLL AS 39 #3 | ZBLL | L' U2 L U2 R U' L' U R' L
+ZBLL AS 40 #1 | ZBLL | R' U R U2' R' U R2' D R' U R D' R'
+ZBLL AS 40 #2 | ZBLL | R' U R U2 R' U R2 D R' U R D' R'
+ZBLL AS 40 #3 | ZBLL | U' R U R' U R2 D R' U' R D' R' U' R'
+ZBLL AS 40 #4 | ZBLL | U' R' U' R U R2 F' R U R U' R' F U R
+ZBLL AS 40 #5 | ZBLL | U' R U R' U2 R' D' R U' R' D R2 U2 R'
+ZBLL AS 41 #1 | ZBLL | R' U2' R' D R' U R D' R U R U' R U' R'
+ZBLL AS 41 #2 | ZBLL | F' R U R' U R U2 R' F U R U' R' U2 R U' R'
+ZBLL AS 41 #3 | ZBLL | U' R U' R2 U2 R2 U R' D' U R U R' D U' R' U R
+ZBLL AS 41 #4 | ZBLL | U' R' U2 R' D R' U R D' R U R U' R U' R'
+ZBLL AS 41 #5 | ZBLL | F' U' F U' F R' D R2 U R2 D' R U' F'
+ZBLL AS 42 #1 | ZBLL | R L' U R' U' L U R U2' L' U R' U' L
+ZBLL AS 42 #2 | ZBLL | U R' F R U R' U' R' F' D' R U R' D R2
+ZBLL AS 42 #3 | ZBLL | U' R2 D' R U' R' D R2 F R' U R U' F'
+ZBLL AS 42 #4 | ZBLL | U2 R U R' U' R U R2 D' r U2 r' D R2 U2 R'
+ZBLL AS 43 #1 | ZBLL | R U R' U R2' D r' U2' r D' R2'
+ZBLL AS 43 #2 | ZBLL | U2 R U R' U R2 D r' U2 r D' R2
+ZBLL AS 43 #3 | ZBLL | U2 F R U R2 U' R2 U' R2 U2 R U R U R' F'
+ZBLL AS 44 #1 | ZBLL | L' U R' U2' L U' L' U2' L U2' R U R' U R
+ZBLL AS 44 #2 | ZBLL | U' R' U' R U R2 U' R' U' R U D' R U R' D R'
+ZBLL AS 44 #3 | ZBLL | U' R' U2 R U R' U R2 U R' F' R U R' U' R' F R2 U' R'
+ZBLL AS 44 #4 | ZBLL | R' U L' U2 R U' R' U2 R U2 L U L' U L
+ZBLL AS 44 #5 | ZBLL | S' r' F' r U r U' r' S L' U' L U F
+ZBLL AS 45 #1 | ZBLL | R U R' U' L U' R U L' U' R' U' R U2' R'
+ZBLL AS 45 #2 | ZBLL | R U2 R D R' U2 R D' R' U R' U R U2 R'
+ZBLL AS 45 #3 | ZBLL | R U R' U' L U' R U L' U' R' U' R U2 R'
+ZBLL AS 46 #1 | ZBLL | R' U2' L U' R2' U L' R' U2' R U R' U' R' U R
+ZBLL AS 46 #2 | ZBLL | U R U R' U' R U R2 D' R U R' D R U R U2 R'
+ZBLL AS 46 #3 | ZBLL | U' R' U2 R' D R' U R D' R' U' R' U R' U R
+ZBLL AS 46 #4 | ZBLL | U' R' U2 R U R' U' R' F' R U R U' R' F R U R' U R
+ZBLL AS 47 #1 | ZBLL | R U R' U R2' D R' U2' R D' R2'
+ZBLL AS 47 #2 | ZBLL | U2 R U R' U R2 D R' U2 R D' R2
+ZBLL AS 48 #1 | ZBLL | F R' U' R2' U' R2' U2' R2' U' R' F'
+ZBLL AS 48 #2 | ZBLL | U' R' D' R U2 R' D R U' R U R' U2 R U R'
+ZBLL AS 48 #3 | ZBLL | R U R2 F' R U2 R U2 R' F R U' R'
+ZBLL AS 48 #4 | ZBLL | F R' U' R2 U' R2 U2 R2 U' R' F'
+ZBLL AS 49 #1 | ZBLL | R U R' U L' U R U' L U2' R'
+ZBLL AS 49 #2 | ZBLL | U2 R U R' U L' U R U' L U2 R'
+ZBLL AS 49 #3 | ZBLL | U2 R U R' U r' F R F' r U2 R'
+ZBLL AS 49 #4 | ZBLL | F' R U2 R' U2 R' F2 R U R U' R' F'
+ZBLL AS 49 #5 | ZBLL | U2 R U R' F' r U R' U R U2 r' F R U' R'
+ZBLL AS 50 #1 | ZBLL | F U' R' U R U F' R U R2' U R2' U2' R'
+ZBLL AS 50 #2 | ZBLL | F U' R' U R U F' R U R2 U R2 U2 R'
+ZBLL AS 50 #3 | ZBLL | R U R' D' R2 U R U' R2 D R' U R2 U2 R'
+ZBLL AS 50 #4 | ZBLL | R U R U R U' R2 D R' U R D' R U2 R'
+ZBLL AS 50 #5 | ZBLL | R U R' U R U' R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'
+ZBLL AS 51 #1 | ZBLL | F R U' R2' U2' R U R' U R2' U R' F'
+ZBLL AS 51 #2 | ZBLL | F R U' R2 U2 R U R' U R2 U R' F'
+ZBLL AS 51 #3 | ZBLL | R' F R F' U R U R' U2 F R' F' R
+ZBLL AS 51 #4 | ZBLL | U2 R U R' F' R U R' U R U2 R' F R U' R'
+ZBLL AS 52 #1 | ZBLL | R' U2' L U' R U L' U R' U R
+ZBLL AS 52 #2 | ZBLL | R' U2 L U' R U L' U R' U R
+ZBLL AS 52 #3 | ZBLL | R' U R U2 R' U R U2 R D R' U' R D' R'
+ZBLL AS 52 #4 | ZBLL | U2 r' F2 R F' r U R' U r' F r
+ZBLL AS 52 #5 | ZBLL | U2 L' U2 R U' L U R' U L' U L
+ZBLL AS 53 #1 | ZBLL | R' U2' L R2' U2' R' U' R U2' L' U R2' U R
+ZBLL AS 53 #2 | ZBLL | U' R' U2 R2 U R' F' R U R' U' R' F R2 U' R2 U R
+ZBLL AS 53 #3 | ZBLL | U' R' U' F U R U' R' F' R2 U R' U' R' F R F'
+ZBLL AS 53 #4 | ZBLL | U' R U' L' U R' U' R U' L U R' U' L' U L
+ZBLL AS 53 #5 | ZBLL | R U R' U' L' U R U' L U' L' U R' U' L
+ZBLL AS 54 #1 | ZBLL | L' U2' L U R U2' L' U' L U' R' U R U2' R'
+ZBLL AS 54 #2 | ZBLL | F R U R' U R U2 R U2 R2 U' R2 U' R2 F'
+ZBLL AS 54 #3 | ZBLL | R' U2 R U R' U' L U' L' U2 R U L U2 L'
+ZBLL AS 54 #4 | ZBLL | R U R2 F2 R U2 R U2 R' F2 U R U2 R'
+ZBLL AS 54 #5 | ZBLL | U' f R' F' R f' R' D R U R' D' R U2 F
+ZBLL AS 55 #1 | ZBLL | R' U2' R U R' U' R L U' R' U L' U2' R
+ZBLL AS 55 #2 | ZBLL | R' U2 R U R' U' R F U' R' U' R U F'
+ZBLL AS 55 #3 | ZBLL | R U R' U R U2 R' F R U' R' U' R U R' F' R U R' U' R' F R F'
+ZBLL AS 55 #4 | ZBLL | U' R U2 R' U' R U R' U' F' R U2 R' U' R U' R' F R U' R'
+ZBLL AS 55 #5 | ZBLL | U R' U2 R U R' U' R L U' R' U L' U2 R
+ZBLL AS 56 #1 | ZBLL | R U2' L' U R' U' L R U' R' U R U2' R'
+ZBLL AS 56 #2 | ZBLL | L' U2 R U' R' U2 L U R U' R' U R U2 R'
+ZBLL AS 56 #3 | ZBLL | U2 r F' U2 F r' U2 R' U' R' U R' U R2
+ZBLL AS 56 #4 | ZBLL | U' R' U' R f R' U R U' F' R U R' U' R' F R f'
+ZBLL AS 56 #5 | ZBLL | F R' F' R U R U' R' F U R U2 R' U' R U R' F'
+ZBLL AS 57 #1 | ZBLL | L' U2' R L U2' L' U2' R' U2' L U' R U' R'
+ZBLL AS 57 #2 | ZBLL | U R2 U R2 F' R U2 R' U' R U' R' F R2 U' R2
+ZBLL AS 57 #3 | ZBLL | U2 R U' R D R2 U' R U' R' U2 R2 D' R' U R'
+ZBLL AS 57 #4 | ZBLL | U2 R U' R' U' R U' R' U2 R U R' U R' D' R U R' D R
+ZBLL AS 57 #5 | ZBLL | U' z R' U' R' U R U R F' R' U2 R U R' U' R U F z'
+ZBLL AS 58 #1 | ZBLL | F U R' F R F' R U' R' U R U' R' F'
+ZBLL AS 58 #2 | ZBLL | U F U R' F R F' R U' R' U R U' R' F'
+ZBLL AS 58 #3 | ZBLL | U' F' L' U' L U L' U' L F' L F L' U F
+ZBLL AS 58 #4 | ZBLL | U' R U R' U R U' R' U R U' R' L' U2 R U R' U2 L
+ZBLL AS 59 #1 | ZBLL | R2' U2' R U' R' U R' U L' U R' U' L U' R'
+ZBLL AS 59 #2 | ZBLL | U F' R U R' D R U R' U' D' R U' R' F
+ZBLL AS 59 #3 | ZBLL | R' U R U2 R' U2 R' F' R U R U' R' F U' R
+ZBLL AS 59 #4 | ZBLL | R' U R' D' R2 U2 R' U' R U' R2 D R U' R
+ZBLL AS 59 #5 | ZBLL | U R2 U' R2 B R' U' R U' R' U2 R B' R2 U R2
+ZBLL AS 60 #1 | ZBLL | L U' R U' R2' U L' U' R U2' L U R U2' R' L'
+ZBLL AS 60 #2 | ZBLL | U' R U' R2 U2 D' R U R' U D R2 U R'
+ZBLL AS 60 #3 | ZBLL | U R' U R2 U D R' U R D' U2 R2 U' R
+ZBLL AS 60 #4 | ZBLL | U2 R' U' R U R' F' R U R' U' R' F R U2 R U R' U R
+ZBLL AS 60 #5 | ZBLL | U' R U' R2 U2 R F' U R' U' R F R' U2 R2 U R'
+ZBLL AS 61 #1 | ZBLL | R2' U' R2' U' R U R2' U' R2' U R' U R2'
+ZBLL AS 61 #2 | ZBLL | R U R2 F' R U2 R U' R' U' R' F R2 U' R'
+ZBLL AS 61 #3 | ZBLL | U R U R' U R' U' R2 U' R' U R' U' R U R' U R
+ZBLL AS 61 #4 | ZBLL | U' R' U2 R U R' U R2 U' R U R U R U' R' U' R2
+ZBLL AS 61 #5 | ZBLL | U' R2 U R U' R' U' R U2 R U' R2 U' R2
+ZBLL AS 62 #1 | ZBLL | R' U2' R U R U R U R' U' R U R U' R U' R'
+ZBLL AS 62 #2 | ZBLL | R U R' U R U R U R U R U' R' U' R2
+ZBLL AS 62 #3 | ZBLL | U' R2 U R' U' R' U' R U2 R' U' R2 U' R2
+ZBLL AS 62 #4 | ZBLL | U2 R' U' R U' R U R' U R U2 R' U' R' U R
+ZBLL AS 62 #5 | ZBLL | R U' R' U R U R2 U' R U' R U R2 U R
+ZBLL AS 63 #1 | ZBLL | R2' U' R' U' R U R U R U R U R' U R
+ZBLL AS 63 #2 | ZBLL | U' R U R' U' R' U2 R U R' U R U' R U' R'
+ZBLL AS 63 #3 | ZBLL | U L' R u R2 u' R2 U R U' L
+ZBLL AS 63 #4 | ZBLL | S r U R' U R U2 r' U2 S'
+ZBLL AS 64 #1 | ZBLL | R' U' R U' R U R' U' R U R2' U R2' U' R' U R U' R'
+ZBLL AS 64 #2 | ZBLL | R U R' U R U' R' U R' U' R2 U' R' U R' U R
+ZBLL AS 64 #3 | ZBLL | U' R2 U' R2 U' R U2 R U' R' U' R U R2
+ZBLL AS 64 #4 | ZBLL | R U R' U R U' R' U' L' U' L U2 R U' R' U' L' U L
+ZBLL AS 64 #5 | ZBLL | R U R' U R U2 R U' R' U' R U R U R U' R
+ZBLL AS 65 #1 | ZBLL | R' U2' R2' U2' R2' U' R2' U' R2' U R
+ZBLL AS 65 #2 | ZBLL | R' U2 R2 U2 R2 U' R2 U' R2 U R
+ZBLL AS 65 #3 | ZBLL | R' U2 R2 U R' U R U2 R' U2 R' U2 R
+ZBLL AS 65 #4 | ZBLL | U' R' U2 R2 U R U' R' U R U R2 U' R'
+ZBLL AS 66 #1 | ZBLL | R U R' U R U2' R'
+ZBLL AS 66 #2 | ZBLL | R U R' U R U2 R'
+ZBLL AS 66 #3 | ZBLL | R U R2 U' R2 U R' S R2 S'
+ZBLL AS 67 #1 | ZBLL | R U R2' U' R2' U' R2' U2' R2' U2' R'
+ZBLL AS 67 #2 | ZBLL | R U R2 U' R2 U' R2 U2 R2 U2 R'
+ZBLL AS 67 #3 | ZBLL | U R U2 R' U2 R' U2 R U R' U R2 U2 R'
+ZBLL AS 67 #4 | ZBLL | U2 R' U' R2 U R U R' U' R U R2 U2 R'
+ZBLL AS 68 #1 | ZBLL | R' U2' R U R' U R
+ZBLL AS 68 #2 | ZBLL | U' R' U2 R U R' U R
+ZBLL AS 68 #3 | ZBLL | U L' U2 L U L' U L
+ZBLL AS 69 #1 | ZBLL | R' U' R U R U R' U' R' U R U R U' R'
+ZBLL AS 69 #2 | ZBLL | U' R' U' R U R U R' U' R' U R U R U' R'
+ZBLL AS 69 #3 | ZBLL | R' F' U' F U R F U R U' R' F'
+ZBLL AS 69 #4 | ZBLL | U F' L' U' L U F U' F U R U' R' F'
+ZBLL AS 69 #5 | ZBLL | U' R' U2 R2 U R U R U' R' U' R2 U R
+ZBLL AS 70 #1 | ZBLL | R2' U' R' U' R2' U R U R2' U R' U R
+ZBLL AS 70 #2 | ZBLL | U' R U R' U' R' U2 R U R U' R' U R' U R
+ZBLL AS 70 #3 | ZBLL | R U R' U R2 U R U R2 U' R' U' R2
+ZBLL AS 70 #4 | ZBLL | U' R2 U' R' U' R2 U R U R2 U R' U R
+ZBLL AS 70 #5 | ZBLL | R U R' U R U' R' U' R' U2 R U R U' R2 U2 R
+ZBLL AS 71 #1 | ZBLL | R' U2' R2' U R2' U R U' R U' R'
+ZBLL AS 71 #2 | ZBLL | U' R' U2 R2 U R2 U R U' R U' R'
+ZBLL AS 71 #3 | ZBLL | U2 R' U' R U' R U R2 U R2 U2 R'
+ZBLL AS 71 #4 | ZBLL | U L' U2 L2 U L2 U L U' L U' L'
+ZBLL AS 72 #1 | ZBLL | R2' U R' U R U2' R U2' R U R' U R2' U R'
+ZBLL AS 72 #2 | ZBLL | R U R' U' R U R' U R U R U2 R' U' R U' R' U R'
+ZBLL AS 72 #3 | ZBLL | U' R' F R U R' U' R' F' R U' R' D' R U2 R' D R2
+ZBLL AS 72 #4 | ZBLL | R U R' U R U2 R' U R U R' U R' U' R2 U' R' U R' U R
+ZBLL AS 72 #5 | ZBLL | R U R' U R U2 R' U' M2 U M U2 M' U M2

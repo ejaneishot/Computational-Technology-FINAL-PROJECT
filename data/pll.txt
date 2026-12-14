@@ -1,0 +1,110 @@
+// PLL algorithms: 104 algorithms for 21 cases.
+// Source: SpeedCubeDB (https://speedcubedb.com), as collected in the npm package
+// @moishy/algsets v0.3.5 (MIT licence). Imported with tools/import_algsets.py.
+// Format: name | class | algorithm. The name is the case, then # and the variant number.
+// Check them with: node tools/evaluate.js, or paste into the Check algorithms tab.
+
+Aa Permutation #1 | PLL | x R2' D2' R U R' D2' R U' R x'
+Aa Permutation #2 | PLL | x R2 D2 R U R' D2 R U' R x'
+Aa Permutation #3 | PLL | U x' R U' R D2 R' U R D2 R2 x
+Aa Permutation #4 | PLL | R' B' R U' R D R' U R D' R2 B R
+Ab Permutation #1 | PLL | x R' U R' D2' R U' R' D2' R2' x'
+Ab Permutation #2 | PLL | x R' U R' D2 R U' R' D2 R2 x'
+Ab Permutation #3 | PLL | U x' R2 D2 R' U' R D2 R' U R' x
+Ab Permutation #4 | PLL | l' U R' D2 R U' R' D2 R2 x'
+E Permutation #1 | PLL | x' D R U R' D' R U' R' D R U' R' D' R U R' x
+E Permutation #2 | PLL | U x' R U' R' D R U R' D' R U R' D R U' R' D' x
+E Permutation #3 | PLL | U R' U' R' D' R U' R' D R U R' D' R U R' D R2
+E Permutation #4 | PLL | R2 U F' R' U R U' R' U R U' R' U R U' F U' R2
+E Permutation #5 | PLL | U x' L' U L D' L' U' L D L' U' L D' L' U L D
+F Permutation #1 | PLL | R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R
+F Permutation #2 | PLL | R' U' R U' R' U R U R2' F' R U R U' R' F U R
+F Permutation #3 | PLL | U R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R
+F Permutation #4 | PLL | U R' F R f' R' F R2 U R' U' R' F' R2 U R' S
+F Permutation #5 | PLL | R' U R U' R2 F' U' F U R F R' F' R2
+F Permutation #6 | PLL | U R2 F R F' R' U' F' U F R2 U R' U' R
+Ga Permutation #1 | PLL | R' U' R D' U R2' U R' U R U' R U' R2' D
+Ga Permutation #2 | PLL | R' U' R U D' R2 U R' U R U' R U' R2 D
+Ga Permutation #3 | PLL | D R' U' R U D' R2 U R' U R U' R U' R2
+Ga Permutation #4 | PLL | U F' U' F R2 u R' U R U' R u' R2
+Ga Permutation #5 | PLL | R' d' F R2 u R' U R U' R u' R2
+Gb Permutation #1 | PLL | R2' U R' U R' U' R U' R2' D U' R' U R D'
+Gb Permutation #2 | PLL | R2 U R' U R' U' R U' R2 D U' R' U R D'
+Gb Permutation #3 | PLL | R2 u R' U R' U' R u' R2 F' U F
+Gb Permutation #4 | PLL | U R U R' F' R U R' U' R' F R U' R' F R2 U' R' U' R U R' F'
+Gb Permutation #5 | PLL | D' R2 U R' U R' U' R U' R2 U' D R' U R
+Gc Permutation #1 | PLL | D' R U R' U' D R2' U' R U' R' U R' U R2'
+Gc Permutation #2 | PLL | R U R' U' D R2 U' R U' R' U R' U R2 D'
+Gc Permutation #3 | PLL | D' R U R' U' D R2 U' R U' R' U R' U R2
+Gc Permutation #4 | PLL | R U R' y' R2 u' R U' R' U R' u R2
+Gc Permutation #5 | PLL | U R2 F' R U R U' R' F' R U2 R' U2 R' F2 R2
+Gd Permutation #1 | PLL | R2' U' R U' R U R' U R2' D' U R U' R' D
+Gd Permutation #2 | PLL | R2 U' R U' R U R' U R2 D' U R U' R' D
+Gd Permutation #3 | PLL | U2 R2 F2 R U2 R U2 R' F R U R' U' R' F R2
+Gd Permutation #4 | PLL | D R2 U' R U' R U R' U R2 D' U R U' R'
+Gd Permutation #5 | PLL | R2 u' R U' R U R' u R2 f R' f'
+H Permutation #1 | PLL | M2 U M2 U2 M2 U M2
+H Permutation #2 | PLL | M2' U M2' U2 M2' U M2'
+H Permutation #3 | PLL | M2 U' M2 U2 M2 U' M2
+H Permutation #4 | PLL | M2' U' M2' U2' M2' U' M2'
+H Permutation #5 | PLL | R2 S2 R2 U' R2 S2 R2
+H Permutation #6 | PLL | M2 U2 M2 U M2 U2 M2
+Ja Permutation #1 | PLL | L' R' U2' R U R' U2' L U' R
+Ja Permutation #2 | PLL | U R' U L' U2 R U' R' U2 R L
+Ja Permutation #3 | PLL | U2 x R2 F R F' R U2 r' U r U2 x'
+Ja Permutation #4 | PLL | L' U' L F L' U' L U L F' L2 U L
+Ja Permutation #5 | PLL | R U' L' U R' U2 L U' L' U2 L
+Jb Permutation #1 | PLL | R U R2' F' R U R U' R' F R U' R'
+Jb Permutation #2 | PLL | R U R' F' R U R' U' R' F R2 U' R'
+Jb Permutation #3 | PLL | R U2 R' U' R U2 L' U R' U' L
+Jb Permutation #4 | PLL | r' F R F' r U2 R' U R U2 R'
+Jb Permutation #5 | PLL | L' U R U' L U2 R' U R U2 R'
+Na Permutation #1 | PLL | R U R' U2' R U R2' F' R U R U' R' F R U' R' U' R U' R'
+Na Permutation #2 | PLL | R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'
+Na Permutation #3 | PLL | F' R U R' U' R' F R2 F U' R' U' R U F' R'
+Na Permutation #4 | PLL | R F U' R' U R U F' R2 F' R U R U' R' F
+Na Permutation #5 | PLL | r' D r U2 r' D r U2 r' D r U2 r' D r U2 r' D r
+Nb Permutation #1 | PLL | F r' F' r U r U' r2' D' F r U r' F' D r
+Nb Permutation #2 | PLL | R' U R U' R' F' U' F R U R' F R' F' R U' R
+Nb Permutation #3 | PLL | r' D' F r U' r' F' D r2 U r' U' r' F r F'
+Nb Permutation #4 | PLL | R' U L' U2 R U' L R' U L' U2 R U' L
+Nb Permutation #5 | PLL | R' U R U' R' F' U' F R U R' U' R U' f R f'
+Ra Permutation #1 | PLL | R U2' R D R' U R D' R' U' R' U R U R'
+Ra Permutation #2 | PLL | U R U' R' U' R U R D R' U' R D' R' U2 R'
+Ra Permutation #3 | PLL | U R U R' F' R U2 R' U2 R' F R U R U2 R'
+Ra Permutation #4 | PLL | L U2 L' U2 L F' L' U' L U L F L2
+Ra Permutation #5 | PLL | U R U' R' U' R U R' U R' D' R U' R' D R2 U R'
+Rb Permutation #1 | PLL | R' U R U R' U' R' D' R U R' D R U2' R
+Rb Permutation #2 | PLL | R' U2 R U2 R' F R U R' U' R' F' R2
+Rb Permutation #3 | PLL | U R2 F R U R U' R' F' R U2 R' U2 R
+Rb Permutation #4 | PLL | R' U2 R' D' R U' R' D R U R U' R' U' R
+Rb Permutation #5 | PLL | U R' U R U R' U' R' D' R U R' D R U2 R
+T Permutation #1 | PLL | R U R' U' R' F R2 U' R' U' R U R' F'
+T Permutation #2 | PLL | F R U' R' U R U R2' F' R U R U' R'
+T Permutation #3 | PLL | l b d' L' U' F U2 L' U' L' U L U' f' S M r u E U' R'
+T Permutation #4 | PLL | R U R' U' R' F R2 U' R' U F' L' U L
+T Permutation #5 | PLL | R2 u R2 u' R2 F2 u' F2 u F2
+Ua Permutation #1 | PLL | M2' U' M' U2' M U' M2'
+Ua Permutation #2 | PLL | U2 M2 U' M U2 M' U' M2
+Ua Permutation #3 | PLL | R' U R' U' R' U' R' U R U R2
+Ua Permutation #4 | PLL | U2 R2 U R U R' U' R' U' R' U R'
+Ub Permutation #1 | PLL | M2' U M' U2' M U M2'
+Ub Permutation #2 | PLL | U2 M2 U M U2 M' U M2
+Ub Permutation #3 | PLL | R U R' U R' U' R2 U' R' U R' U R
+Ub Permutation #4 | PLL | U R2 U' S' U2 S U' R2
+Ub Permutation #5 | PLL | R2 U' R' U' R U R U R U' R
+V Permutation #1 | PLL | D2' R' U R D' R2' U' R' U R' U R' D' R U2' R'
+V Permutation #2 | PLL | R' U R' U' R D' R' D R' U D' R2 U' R2 D R2
+V Permutation #3 | PLL | R' U R U' R' f' U' R U2 R' U' R U' R' f R
+V Permutation #4 | PLL | U R U' R U R' D R D' R U' D R2 U R2 D' R2
+V Permutation #5 | PLL | R' U R' U' y R' F' R2 U' R' U R' F R F
+U Permutation #1 | PLL | F R' F' R U R U' R' F R U' R' U R U R' F'
+U Permutation #2 | PLL | F R U' R' U' R U R' F' R U R' U' R' F R F'
+U Permutation #3 | PLL | F R' F R2 U' R' U' R U R' F' R U R' U' F'
+U Permutation #4 | PLL | R2 U' R2 U' R2 U F U F' R2 F U' F'
+U Permutation #5 | PLL | F R' F' R U R U' R2 U' R U R f' U' f
+Z Permutation #1 | PLL | M U2' M2' U2' M U' M2' U' M2'
+Z Permutation #2 | PLL | M2 U M2 U M' U2 M2 U2 M'
+Z Permutation #3 | PLL | M' U' M2 U' M2 U' M' U2 M2
+Z Permutation #4 | PLL | U M2 U' M2 U' M' U2 M2 U2 M'
+Z Permutation #5 | PLL | U M' U M2 U M2 U M' U2 M2

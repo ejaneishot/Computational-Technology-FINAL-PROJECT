@@ -1,0 +1,5 @@
+method,verified,avg_stm,optimizer_saved,solve_ms,verify_ms,shortest_for
+CFOP,1000 of 1000,59.5,1090 moves (1.8%),15.2,0.17,3.4%
+Roux,1000 of 1000,45.1,1249 moves (2.7%),0.8,0.10,54.8%
+ZZ,1000 of 1000,50.2,581 moves (1.1%),0.7,0.09,25.1%
+Petrus,1000 of 1000,51.7,982 moves (1.9%),0.8,0.10,16.7%
