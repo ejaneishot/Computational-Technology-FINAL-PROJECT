@@ -556,7 +556,7 @@
     // total moves saved
     const saved = result.counts.rawMoves - result.counts.optMoves;
     // the heading and the totals
-    let html = `<h2>Moves: before and after the optimizer</h2><p class="sub">For every <span class="mono">apply</span> line: the moves you wrote, then the shorter list that actually runs. HTM counts face turns, the usual way speedcubers count moves. Order is how many times you would repeat the line to get back to where you started.</p>
+    let html = `<h2>Moves: before and after the optimizer</h2><p class="sub">For every <span class="mono">apply</span> line: the moves you wrote, then the shorter list that actually runs. Speedcubers count moves in three ways: HTM counts each face turn once (R2 = 1), QTM counts quarter turns (R2 = 2), and STM also counts a middle slice like M as 1. Whole-cube turns (x, y, z) are not counted. Order is how many times you would repeat the line to get back to where you started.</p>
       <div class="pills" style="margin-bottom:12px"><span class="pill">${plural(result.counts.rawMoves, 'move')} written</span><span class="pill ok">${plural(result.counts.optMoves, 'move')} after optimizing</span>${saved ? `<span class="pill info">${saved} saved</span>` : ''}</div>`;
     // one card per apply line
     html += a.map((ap, i) => {
@@ -567,9 +567,12 @@
         <div class="apply-head">
           <button type="button" class="link-btn" data-line="${ap.line}">Line ${ap.line}</button>
           <span class="grow muted">${ap.raw.length === ap.opt.length ? 'nothing removed' : `${ap.raw.length - ap.opt.length} removed`}</span>
-          <span class="pill">HTM ${m.htm}</span>
+          <span class="pill" title="Half turn metric: every face turn counts 1, a middle slice counts 2">HTM ${m.htm}</span>
+          <span class="pill" title="Quarter turn metric: a half turn (like R2) counts 2">QTM ${m.qtm}</span>
+          <span class="pill" title="Slice turn metric: every turn counts 1, middle slices too">STM ${m.stm}</span>
           ${ap.opt.length ? `<span class="pill" title="Repeat this line ${K.order(ap.opt)} times and the cube is back where it started">Order ${K.order(ap.opt)}</span>` : ''}
           <button type="button" class="link-btn" data-play-apply="${i}" ${ap.opt.length || ap.raw.length ? '' : 'disabled'}>Play this line</button>
+          <button type="button" class="link-btn" data-copy-inverse="${i}" title="Copy the moves that undo this line" ${ap.opt.length ? '' : 'disabled'}>Copy inverse</button>
         </div>
         <div class="apply-row"><span class="label">You wrote (${ap.raw.length})</span>${seqHtml(ap.raw)}</div>
         <div class="apply-row"><span class="label">Runs (${ap.opt.length})</span>${seqHtml(ap.opt)}</div>
@@ -1021,7 +1024,7 @@
     const stage = e.target.closest('button.stage');
     if (stage) { selectTab($(stage.dataset.tab)); return; }
     // any other button with something to do
-    const t = e.target.closest('[data-line], [data-play-apply], [data-show-alg], [data-trace]');
+    const t = e.target.closest('[data-line], [data-play-apply], [data-copy-inverse], [data-show-alg], [data-trace]');
     // nothing to do, or the button is disabled
     if (!t || t.disabled) return;
     // a line button in Step by step: pin that line
@@ -1032,6 +1035,9 @@
       const i = parseInt(t.dataset.playApply, 10), ap = result.applies[i];
       // play the line from the cube just before it
       playMoves(stateBeforeApply(i), $('asWritten').checked ? ap.raw : ap.opt, `Playing line ${ap.line} only`, ap.line);
+          // "Copy inverse": the moves that undo this line, as text
+    } else if (t.dataset.copyInverse !== undefined) {
+      copyInverse(t, result.applies[parseInt(t.dataset.copyInverse, 10)]);
     // "Show" in Check algorithms
     } else if (t.dataset.showAlg !== undefined) showAlg(parseInt(t.dataset.showAlg, 10));
     // otherwise it has a line number: jump to that line
@@ -1760,6 +1766,45 @@
     showFinal();
     syncScroll();
   }
+
+    // ------------------------------------------------------------ copy inverse
+  // The inverse of a move list undoes it: the same moves in reverse order, each turned the other way.
+  // (R U R' U')' = U R U' R'. Applying a line and then its inverse gives back the cube you started with.
+  const inverseOf = moves => moves.slice().reverse().map(Cube.invert);
+  // Copies the inverse of one apply line and says so on the button for 2 seconds.
+  function copyInverse(btn, ap) {
+    const text = K.toText(inverseOf(ap.opt));
+    const say = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = 'Copy inverse'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => say('Copied'), () => { say('Copy blocked'); prompt('The inverse of this line:', text); });
+    // no clipboard (some browsers on file://): show it so it can be copied by hand
+    } else prompt('The inverse of this line:', text);
+  }
+
+  // ------------------------------------------------------------ save and open
+  // Saves the program as a .kubus text file in the Downloads folder.
+  function saveProgram() {
+    // a Blob is a file made in memory; the link below "downloads" it
+    const blob = new Blob([src.value], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'program.kubus';
+    a.click();
+    // free the memory once the download has started
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  // Opens a .kubus (or .txt) file chosen by the user and loads it as the program.
+  function openProgram(file) {
+    if (!file) return;
+    // programs are small text files; refuse anything big, which is probably the wrong file
+    if (file.size > 200000) { alert(`${file.name} is too big to be a Kubus program.`); return; }
+    file.text().then(text => setSource(text), () => alert(`Could not read ${file.name}.`));
+  }
+  $('btnSave').addEventListener('click', saveProgram);
+  // the Open button clicks the hidden file picker
+  $('btnOpen').addEventListener('click', () => $('openFile').click());
+  $('openFile').addEventListener('change', e => { openProgram(e.target.files[0]); e.target.value = ''; });
+
   // ------------------------------------------------------------ share link
   // The program can travel in the URL: index.html#p=<program>. Opening such a link loads the program.
   const SHARE_PREFIX = 'p=';

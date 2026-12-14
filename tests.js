@@ -174,6 +174,38 @@ for (const [alg, want] of [['R', 4], ['R2', 2], ["R U R' U'", 6], ["R U R' U R U
   check(`order of ${alg || 'nothing'} is ${want}`, got === want, `got ${got}`);
 }
 
+// Move counts: the three metrics speedcubers use
+console.log('\n--- Move counts (HTM, QTM, STM) ---');
+// [moves, htm, qtm, stm]
+for (const [alg, htm, qtm, stm] of [
+  ["R U R' U'", 4, 4, 4],   // quarter turns only: all three agree
+  ['R2', 1, 2, 1],          // a half turn is 2 in QTM
+  ['M', 2, 2, 1],           // a middle slice is 2 face turns, but 1 slice turn
+  ['M2', 2, 4, 1],
+  ['Rw U', 2, 2, 2],        // a wide move is one turn
+  ['x y R', 1, 1, 1],       // whole-cube turns are not counted
+  ["R U2 R' U' R U' R'", 7, 8, 7]
+]) {
+  const m = K.metrics(K.compile(`apply ${alg}`).applies[0].raw);
+  check(`${alg}: HTM ${htm}, QTM ${qtm}, STM ${stm}`, m.htm === htm && m.qtm === qtm && m.stm === stm, `got HTM ${m.htm}, QTM ${m.qtm}, STM ${m.stm}`);
+}
+
+// Inverses: a line followed by its inverse must do nothing. This also checks that
+// toText writes moves the compiler can read back (the inverse is copied as text).
+console.log('\n--- Inverses ---');
+{
+  const C = require('./cube.js');
+  const inverseOf = moves => moves.slice().reverse().map(C.invert);
+  const algs = ["R U R' U'", "R U R' U R U2 R'", 'M2 U M2 U2 M2 U M2', "Rw U x' y2 E S'", "(R U)3 [R, U] [F: R U]"];
+  for (const alg of algs) {
+    const opt = K.compile(`apply ${alg}`).applies[0].opt;
+    const back = K.toText(inverseOf(opt));
+    const r = K.compile(`apply ${alg}\napply ${back}\nexpect solved`);
+    const ok = r.diagnostics.some(d => d.severity === 'pass') && !r.diagnostics.some(d => d.severity === 'error');
+    check(`"${alg}" then its inverse "${back}" gives back the solved cube`, ok, r.diagnostics.map(d => d.message).join(' | '));
+  }
+}
+
 // The cube model on its own. These are facts about the Rubik's Cube that any correct model must obey.
 console.log('\n--- Cube model ---');
 {

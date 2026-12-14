@@ -186,6 +186,10 @@
       <div class="pane-bar">
         <!-- the Example menu (filled from examples.js) -->
         <label class="field-inline" for="example"><span>Example</span><select id="example"></select></label>
+        <!-- save the program as a file, or open one (the file picker is hidden; the Open button clicks it) -->
+        <button type="button" class="btn ghost" id="btnSave" title="Download this program as a .kubus file">Save</button>
+        <button type="button" class="btn ghost" id="btnOpen" title="Open a .kubus file from your computer">Open</button>
+        <input type="file" id="openFile" accept=".kubus,.txt,text/plain" hidden>
         <!-- puts the program in the page link, so someone else can open it -->
         <button type="button" class="btn ghost" id="btnShare" title="Copy a link that opens this exact program">Copy share link</button>
         <span class="cursor-pos" id="cursorPos">Line 1</span>
