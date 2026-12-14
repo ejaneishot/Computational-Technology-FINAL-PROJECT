@@ -16,7 +16,7 @@
   const KEYWORDS = new Set(['let', 'apply', 'expect', 'reset', ...STATES]);
   const LOWER_MOVE = /^[udlrfbxyz]\d*$/;
   const MAX_REPEAT = 1000;
-  const MAX_MOVES = 100000;   // cap on moves one repeat may expand to
+  const MAX_MOVES = 100000;   // cap on moves one repeat, name or apply line may expand to
 
   // ---------------------------------------------------------------- lexer
   // The lexer is a hand-built DFA with longest match. It reads the text and
@@ -224,14 +224,17 @@
 
     function term() {
       let node = atom();
-      if (peek().kind === 'INT') {
+      // Suffix -> INT Prime | PRIME Count | ε, so (R U)2' and (R U)'2 both work.
+      const repeat = () => {
         const n = tokens[p++];
         node = { type: 'Repeat', count: parseInt(n.text, 10), body: node, line: n.line, col: n.col };
-      }
-      if (peek().kind === 'PRIME') {
+      };
+      const invert = () => {
         const q = tokens[p++];
         node = { type: 'Inverse', body: node, line: q.line, col: q.col };
-      }
+      };
+      if (peek().kind === 'INT') { repeat(); if (peek().kind === 'PRIME') invert(); }
+      else if (peek().kind === 'PRIME') { invert(); if (peek().kind === 'INT') repeat(); }
       return node;
     }
 
@@ -299,6 +302,25 @@
   }
   const inverse = moves => moves.slice().reverse().map(m => ({ ...m, q: (4 - m.q) % 4 }));
 
+  // How many moves expand() would produce, worked out without building the
+  // list. Names and commutators can multiply the length just like repeats, so
+  // every let and apply is checked against MAX_MOVES before it is expanded.
+  function size(node, lets) {
+    switch (node.type) {
+      case 'Seq': return node.items.reduce((n, x) => n + size(x, lets), 0);
+      case 'Move': return node.move && node.move.q ? 1 : 0;
+      case 'Ref': { const d = lets.get(node.name); return d ? d.moves.length : 0; }
+      case 'Group': case 'Inverse': return size(node.body, lets);
+      case 'Repeat': {
+        const total = size(node.body, lets) * Math.min(node.count, MAX_REPEAT);
+        return total > MAX_MOVES ? 0 : total;   // expand() drops it; the checker reports it
+      }
+      case 'Comm': return 2 * (size(node.a, lets) + size(node.b, lets));
+      case 'Conj': return 2 * size(node.a, lets) + size(node.b, lets);
+    }
+    return 0;
+  }
+
   // ---------------------------------------------------------------- optimizer
   // Peephole optimizer. This step removes moves that cancel or repeat. It puts moves on a stack
   // and combines turns about the same axis. For example, R L R' becomes L.
@@ -317,6 +339,26 @@
       if (q === 0) { out.splice(hit, 1); cancelled++; } else { out[hit] = { ...out[hit], q }; merged++; }
     }
     return { moves: out, merged, cancelled };
+  }
+
+  // ---------------------------------------------------------------- order
+  // The order of a move sequence: how many times it must be repeated before
+  // the cube is back where it started. Follow each sticker location around
+  // its cycle; the order is the LCM of the cycle lengths (sexy move = 6,
+  // sune = 6, R U = 105).
+  function order(moves) {
+    if (!moves.length) return 1;
+    const where = Cube.applyAll(Uint8Array.from({ length: 54 }, (_, i) => i), moves);
+    const seen = new Uint8Array(54);
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    let n = 1;
+    for (let i = 0; i < 54; i++) {
+      if (seen[i]) continue;
+      let len = 0;
+      for (let j = i; !seen[j]; j = where[j]) { seen[j] = 1; len++; }
+      n = n / gcd(n, len) * len;
+    }
+    return n;
   }
 
   // Move-count metrics used by speedcubers.
@@ -357,6 +399,11 @@
           if (node.name === ctx.defining) { report('error', node, `${node.name} cannot use itself: that would repeat forever.`); return; }
           const d = lets.get(node.name);
           if (d) { d.used = true; return; }
+          if (later.has(node.name)) {
+            report('error', node, `${node.name} is defined later, on line ${later.get(node.name)}. Move its "let" above this line.`);
+            usedEarly.add(node.name);
+            return;
+          }
           const rep = /^(.*?)(\d+)$/.exec(node.name);   // "sexy6" -> did they mean (sexy)6?
           if (rep && lets.has(rep[1])) {
             report('error', node, `Unknown name ${node.name}. To repeat ${rep[1]}, write (${rep[1]})${rep[2]}.`);
@@ -389,8 +436,18 @@
         case 'Repeat':
           if (node.count === 0) report('warning', node, 'Repeating 0 times does nothing.');
           if (node.count > MAX_REPEAT) report('error', node, `At most ${MAX_REPEAT} repeats are allowed.`);
-          else if (expand(node.body, lets).length * node.count > MAX_MOVES)
+          else if (size(node.body, lets) * node.count > MAX_MOVES)
             report('error', node, `This repeat makes more than ${MAX_MOVES} moves. Use fewer repeats.`);
+          else if (node.count > 1) {
+            // (sexy)7 is the same as (sexy)1, because the sexy move has order 6.
+            const ord = order(expand(node.body, lets));
+            if (ord > 1 && node.count > ord) {
+              const left = node.count % ord;
+              report('warning', node, left === 0
+                ? `These moves repeat every ${ord} times, so ${node.count} repeats bring the cube back to where it started and do nothing.`
+                : `These moves repeat every ${ord} times, so ${node.count} repeats are the same as ${left}. Write ${left === 1 ? 'it without the repeat' : left} instead.`);
+            }
+          }
           visit(node.body, ctx);
           return;
         case 'Comm': case 'Conj':
@@ -424,7 +481,19 @@
       }
     }
 
+    // Names defined further down, so using one too early gets a clear message.
+    const later = new Map(), usedEarly = new Set();
+    for (const s of program.stmts) if (s.type === 'Let' && !later.has(s.name)) later.set(s.name, s.line);
+    // Newlines do not end a statement, so "apply R" followed by "U" on the next
+    // line is one statement. Point it out once, in case a keyword was forgotten.
+    const continued = s => {
+      const next = s.alg.items.find(it => it.line !== s.line);
+      if (next) report('info', next, `This line continues the ${s.type === 'Let' ? `let ${s.name}` : 'apply'} on line ${s.line}. Start it with "apply" if you meant a new statement.`);
+    };
+    const tooBig = (at, what) => report('error', at, `${what} makes more than ${MAX_MOVES} moves. Use fewer names, repeats or commutators.`);
+
     for (const s of program.stmts) {
+      if (s.type === 'Let') later.delete(s.name);
       if (s.type === 'Let' && s.broken) {
         if (!lets.has(s.name)) lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: true, moves: [], node: s });
         continue;
@@ -432,9 +501,17 @@
       if (s.type === 'Let') {
         if (lets.has(s.name)) { report('error', s.nameTok, `${s.name} is already defined on line ${lets.get(s.name).line}.`); continue; }
         visit(s.alg, { defining: s.name });
-        lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: false, moves: expand(s.alg, lets), node: s });
+        const big = size(s.alg, lets) > MAX_MOVES;
+        if (big) tooBig(s.nameTok, s.name);
+        const moves = big ? [] : expand(s.alg, lets);
+        lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: usedEarly.has(s.name), moves, node: s });
+        continued(s);
+        if (moves.length && order(moves) === 1)
+          report('info', s.nameTok, `${s.name} brings the cube back to where it started, so applying it changes nothing.`);
       } else if (s.type === 'Apply') {
         visit(s.alg, {});
+        if (size(s.alg, lets) > MAX_MOVES) tooBig(s, 'This line');
+        continued(s);
         if (!s.alg.items.length) report('warning', s, '"apply" with no moves does nothing.');
       }
     }
@@ -445,13 +522,16 @@
   // ---------------------------------------------------------------- evaluate
   // Runs the program on the cube model: every apply is expanded, optimized and
   // played; every expect is checked. This is how Kubus verifies algorithms.
+  const SOLVED = Cube.solved();
   function evaluate(program, lets, diagsSoFar) {
     const diags = [], timeline = [], applies = [];
     let state = Cube.solved();
     const brokenLines = new Set(diagsSoFar.filter(d => d.severity === 'error').map(d => d.line));
+    const seen = new Map();   // only names defined above the current line
     for (const s of program.stmts) {
+      if (s.type === 'Let' && lets.has(s.name) && lets.get(s.name).node === s) seen.set(s.name, lets.get(s.name));
       if (s.type === 'Apply') {
-        const raw = expand(s.alg, lets);
+        const raw = size(s.alg, seen) > MAX_MOVES ? [] : expand(s.alg, seen);   // reported by the checker
         const opt = optimize(raw);
         applies.push({ line: s.line, raw, opt: opt.moves, merged: opt.merged, cancelled: opt.cancelled });
         timeline.push({ type: 'apply', line: s.line, raw, opt: opt.moves });
@@ -459,6 +539,8 @@
         if (raw.length && !opt.moves.length)
           diags.push({ severity: 'info', stage: 'optimizer', line: s.line, col: s.col, message: `All ${raw.length} moves cancel out, so this line does nothing.` });
       } else if (s.type === 'Reset') {
+        if (state.every((v, i) => v === SOLVED[i]))
+          diags.push({ severity: 'info', stage: 'checker', line: s.line, col: s.col, message: 'The cube is already solved here, so reset does nothing.' });
         state = Cube.solved();
         timeline.push({ type: 'reset', line: s.line });
       } else if (s.type === 'Expect') {
@@ -592,8 +674,9 @@
     'Term -> Atom Suffix',
     'Atom -> MOVE | IDENT | ( Alg ) | [ Alg BrTail',
     'BrTail -> , Alg ] | : Alg ]',
-    'Suffix -> INT Prime | PRIME | ε',
-    'Prime -> PRIME | ε'
+    'Suffix -> INT Prime | PRIME Count | ε',
+    'Prime -> PRIME | ε',
+    'Count -> INT | ε'
   ];
 
   function analyseGrammar() {
@@ -654,6 +737,6 @@
     return { bnf: BNF, order, first, follow, entries: table.size, conflicts, passes };
   }
 
-  root.Kubus = { compile, lex, parse, expand, optimize, metrics, toText, checkAlgs, speedTest, randomScramble, STATES, grammar: analyseGrammar() };
+  root.Kubus = { compile, lex, parse, expand, optimize, order, metrics, toText, checkAlgs, speedTest, randomScramble, STATES, grammar: analyseGrammar() };
   if (typeof module !== 'undefined') module.exports = root.Kubus;
 })(typeof window !== 'undefined' ? window : globalThis);

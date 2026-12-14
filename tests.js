@@ -20,6 +20,8 @@ const CASES = [
   ['apply F2L', ''],
   ['let sexy = [R, U]\napply (sexy)6\nexpect solved', ''],
   ['let a1 = R\napply a1', ''],
+  ['apply (R U)\'2', ''],
+  ['let sune = R U R\' U R U2 R\'\napply sune\'2 (sune)2\'', ''],
   // lexer
   ['apply R / U', 'A single "/" is not allowed'],
   ['apply R {U}', '"{" is not used in Kubus'],
@@ -49,6 +51,16 @@ const CASES = [
   ['apply (R U)0', 'Repeating 0 times'],
   ['apply (R)1001', 'At most 1000 repeats'],
   ['apply ((R)1000)1000', 'more than 100000 moves'],
+  ['let aa = (R U)500\nlet bb = (aa)100\napply bb bb', 'This line makes more than 100000 moves'],
+  ['let aa = (R U)500\nlet bb = (aa)100\nlet cc = [bb, bb]\napply cc', 'cc makes more than 100000 moves'],
+  ['apply sune\nlet sune = R U R\' U R U2 R\'', 'defined later, on line 2'],
+  ['apply (R U R\' U\')7', 'so 7 repeats are the same as 1'],
+  ['let sexy = [R, U]\napply (sexy)12', '12 repeats bring the cube back'],
+  ['let six = (R U R\' U\')6\napply six', 'six brings the cube back'],
+  ['apply R U\nR\' U\'', 'continues the apply on line 1'],
+  ['let sune = R U R\'\nU R U2 R\'\napply sune', 'continues the let sune on line 1'],
+  ['reset', 'already solved here'],
+  ['apply R\nreset', ''],
   ['apply R22', 'Did you mean R2?'],
   ['apply R\'\'', 'is the same as R'],
   ['apply ()', 'Empty brackets'],
@@ -89,6 +101,21 @@ for (let n = 0; n < 20000 && !crash; n++) {
   try { K.compile(s); } catch (e) { crash = `${JSON.stringify(s)}: ${e.message}`; }
 }
 check('20,000 random programs compile without crashing', !crash, crash);
+
+console.log('\n--- Order of a sequence ---');
+for (const [alg, want] of [['R', 4], ['R2', 2], ["R U R' U'", 6], ["R U R' U R U2 R'", 6], ['R U', 105], ['x', 4], ['', 1]]) {
+  const got = K.order(K.compile(`apply ${alg}`).applies[0]?.raw || []);
+  check(`order of ${alg || 'nothing'} is ${want}`, got === want, `got ${got}`);
+}
+
+console.log('\n--- Move limit ---');
+{
+  const t0 = Date.now();
+  const r = K.compile('let aa = (R U)500\nlet bb = (aa)100\nlet cc = [bb, bb]\nlet dd = [cc, cc]\napply ' + Array(300).fill('bb').join(' ') + ' dd');
+  const ms = Date.now() - t0;
+  check(`Huge programs are stopped before they expand (${ms} ms)`, r.counts.rawMoves === 0 && ms < 1000,
+    `expanded ${r.counts.rawMoves} moves in ${ms} ms`);
+}
 
 console.log('\n--- Speed ---');
 for (const r of K.speedTest([1000, 5000]))
