@@ -1225,7 +1225,7 @@
     // the user is typing in a box: leave the key alone
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     // the tour or the shortcuts list is open
-    if (!$('tour').hidden || $('keysDialog').open) return;
+    if (!$('tour').hidden || $('keysDialog').open || $('glossDialog').open) return;
     // Backspace: undo
     if (e.key === 'Backspace') { e.preventDefault(); undoLast(); return; }
     // 2: make the last turn a half turn
@@ -1384,7 +1384,6 @@
           <div class="g-actions"><button type="button" class="btn primary" data-guide="${i}">Show me step ${i + 1}</button><small>${esc(g.note)}</small></div>
         </div>
       </details>`).join('');
-    const words = Object.entries(GLOSSARY).map(([w, d]) => `<dt>${esc(w)}</dt><dd>${esc(d)}</dd>`).join('');
     $('guide').innerHTML =
       `<p class="guide-read"><strong>How to read a recipe.</strong> Each letter is a side: <b>U</b> top, <b>D</b> bottom, <b>F</b> front, <b>B</b> back, <b>L</b> left, <b>R</b> right. A letter alone turns that side clockwise, as if you were looking straight at it. <b>'</b> turns it the other way, and <b>2</b> turns it twice. Keep the cube in the same position while you do a recipe. Hover over a move to see it in words.</p>
       <p class="guide-intro s-sub">Most guides start with white. On this cube white is on top, so we start with yellow on the bottom; the steps are the same for any colour.</p>
@@ -1397,9 +1396,18 @@
         </div>
       </details>
       ${steps}
-      <details class="glossary"><summary><span class="g-num">?</span>Words cubers use</summary><dl>${words}</dl></details>`;
+      <p class="kd-note">New words? Open the <strong>Rubik's glossary</strong> at the top of the page.</p>`;
   }
   renderGuide();
+  // ------------------------------------------------------------ Rubik's glossary
+  // The header's "Rubik's glossary" button opens a dialog with every word in GLOSSARY.
+  $('glossDialogBody').innerHTML = Object.entries(GLOSSARY).map(([w, d]) => `<dt>${esc(w)}</dt><dd>${esc(d)}</dd>`).join('');
+  const openGlossary = () => { const d = $('glossDialog'); if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); $('glossDialogClose').focus(); };
+  const closeGlossary = () => { const d = $('glossDialog'); if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); };
+  $('btnGlossary').addEventListener('click', openGlossary);
+  $('glossDialogClose').addEventListener('click', closeGlossary);
+  // a click on the dark area around it closes it
+  $('glossDialog').addEventListener('click', e => { if (e.target === $('glossDialog')) closeGlossary(); });
   // "Show me step N": plays only step N's recipe, starting from the cube the steps before it left.
   $('guide').addEventListener('click', e => {
     // Step 0: load the walkthrough and play the mix-up from a solved cube
@@ -2023,7 +2031,7 @@
   //   Cmd/Ctrl + O              open a .kubus file
   document.addEventListener('keydown', e => {
     // only in the code view, only with Cmd or Ctrl, and not while the tour is open
-    if (mode !== 'code' || !(e.metaKey || e.ctrlKey) || e.altKey || !$('tour').hidden || $('keysDialog').open) return;
+    if (mode !== 'code' || !(e.metaKey || e.ctrlKey) || e.altKey || !$('tour').hidden || $('keysDialog').open || $('glossDialog').open) return;
     // one function per key; null = not one of ours, so the browser handles it as usual
     const key = e.key.toLowerCase();
     const action = key === 'enter' ? (e.shiftKey ? showFinal : () => (playing ? pause() : play()))

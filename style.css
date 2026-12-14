@@ -777,11 +777,14 @@ kbd {
 .guide .g-label { display: block; font: 600 11px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .guide .g-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .guide .g-actions small { color: var(--muted); font-size: 12px; }
-.glossary { margin-top: 14px; }
-.glossary dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 13px; }
-.glossary dt { font-weight: 600; font-family: var(--font-mono); color: var(--ink); }
-.glossary dd { margin: 0; color: #c9cedb; line-height: 1.5; }
+/* the list in the Rubik's glossary dialog */
+.glossary-list { margin: 14px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; font-size: 13.5px; }
+.glossary-list dt { font-weight: 600; font-family: var(--font-mono); color: var(--ink); }
+.glossary-list dd { margin: 0; color: #c9cedb; line-height: 1.5; }
 /* a cubing word with an explanation on hover (or focus) */
 abbr.term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
 .guide .g-start { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
 .guide .g-start small { color: var(--muted); font-size: 12px; }
+/* welcome card: let the buttons move to a new row instead of squeezing their text */
+.s-welcome .s-row { flex-wrap: wrap; }
+.s-welcome .s-row .btn { white-space: nowrap; }

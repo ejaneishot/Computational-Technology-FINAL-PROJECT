@@ -41,6 +41,8 @@
     <!-- the tour, notation help and switch-view buttons -->
     <div class="help-buttons">
       <button type="button" class="btn" id="btnTour">Take the tour</button>
+      <!-- opens the list of cubing words (the glossary dialog at the bottom of this file) -->
+      <button type="button" class="btn" id="btnGlossary" aria-haspopup="dialog">Rubik's glossary</button>
       <!-- opens the list of every keyboard shortcut (the dialog at the bottom of this file) -->
       <button type="button" class="btn" id="btnKeys" aria-haspopup="dialog">Shortcuts</button>
       <!-- "code-only" = hidden in the simple view -->
@@ -349,6 +351,16 @@
       <button type="button" class="btn ghost-plain" id="keysDialogClose">Close</button>
     </div>
     <div id="keysDialogBody"></div>
+  </dialog>
+
+  <!-- Rubik's glossary: cubing words and what they mean. Its list is filled by app.js. -->
+  <dialog class="keys-dialog" id="glossDialog" aria-labelledby="glossDialogTitle">
+    <div class="kd-head">
+      <h2 id="glossDialogTitle">Rubik's glossary</h2>
+      <button type="button" class="btn ghost-plain" id="glossDialogClose">Close</button>
+    </div>
+    <p class="kd-note">Words cubers use, in plain words. In the app, these words have a dotted underline: hover over one to see what it means.</p>
+    <dl class="glossary-list" id="glossDialogBody"></dl>
   </dialog>
 
   <div class="tour" id="tour" hidden>
