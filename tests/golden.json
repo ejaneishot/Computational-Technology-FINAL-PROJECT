@@ -1297,25 +1297,17 @@
      13
     ]
    ],
-   "tree": "(Program (Apply (Seq (Inverse (Group (Seq R U))))))",
-   "diagnostics": [
-    {
-     "severity": "error",
-     "stage": "parser",
-     "line": 1,
-     "col": 13,
-     "message": "\"2\" must come after a move or a group, like R2, R' or (R U)2."
-    }
-   ],
+   "tree": "(Program (Apply (Seq (Repeat 2 (Inverse (Group (Seq R U)))))))",
+   "diagnostics": [],
    "applies": [
     {
      "line": 1,
-     "raw": "U' R'",
-     "optimized": "U' R'"
+     "raw": "U' R' U' R'",
+     "optimized": "U' R' U' R'"
     }
    ],
    "expects": [],
-   "final_cube": "UURUUBUUBRRFRRFRRFLLUFFUFFUDDLDDFDDFBBBLLLLLLRRDBBDBBD"
+   "final_cube": "UUFUUDBBDRRURRLFFLBBRFFUFFUDDBDDUDDUDRRLLLLLLRRFBBFBBL"
   },
   {
    "name": "error recovery keeps going",
@@ -1916,6 +1908,13 @@
    "tree": "(Program (Apply (Seq (Repeat 1000 (Group (Seq (Repeat 1000 (Group (Seq R)))))))))",
    "diagnostics": [
     {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 11,
+     "message": "These moves repeat every 4 times, so 1000 repeats bring the cube back to where it started and do nothing."
+    },
+    {
      "severity": "error",
      "stage": "checker",
      "line": 1,
@@ -2132,6 +2131,27 @@
    ],
    "tree": "(Program (Let a (Seq (Repeat 1000 (Group (Seq R U R' U'))))) (Let p (Seq (Comm (Seq (Ref a)) (Seq (Ref a))))) (Let q (Seq (Comm (Seq (Ref p)) (Seq (Ref p))))) (Apply (Seq (Comm (Seq (Ref q)) (Seq (Ref q))))))",
    "diagnostics": [
+    {
+     "severity": "warning",
+     "stage": "checker",
+     "line": 1,
+     "col": 20,
+     "message": "These moves repeat every 6 times, so 1000 repeats are the same as 4. Write 4 instead."
+    },
+    {
+     "severity": "info",
+     "stage": "checker",
+     "line": 2,
+     "col": 5,
+     "message": "p brings the cube back to where it started, so applying it changes nothing."
+    },
+    {
+     "severity": "info",
+     "stage": "checker",
+     "line": 3,
+     "col": 5,
+     "message": "q brings the cube back to where it started, so applying it changes nothing."
+    },
     {
      "severity": "error",
      "stage": "checker",

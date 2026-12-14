@@ -47,6 +47,7 @@ reset
 - Wide moves can use `Rw` or `r`.
 - Whole-cube rotations can use `x`, `y`, or `z`.
 - Multiple normal moves can be written together, for example `RUR'U'`.
+- A group can be repeated and reversed in either order: `(R U)2'` and `(R U)'2` mean the same thing.
 
 ### Statements
 
@@ -71,9 +72,11 @@ The project has four main compiler stages:
 
 3. **Checker**
    
-   It finds mistakes such as unknown names (with "did you mean"), names that use themselves, names defined twice or never used, too many repeats, a line that would make more than 100,000 moves, unusual move numbers (`R22` → "Did you mean R2?"), `R''`, empty brackets, and moves that can be merged (`R R R` → `R'`). It also checks `expect` statements using the cube model.
+   It finds mistakes such as unknown names (with "did you mean"), names used before their `let`, names that use themselves, names defined twice or never used, too many repeats, a line that would make more than 100,000 moves, unusual move numbers (`R22` → "Did you mean R2?"), `R''`, empty brackets, and moves that can be merged (`R R R` → `R'`). It also checks `expect` statements using the cube model.
 
    The size of every `let` and `apply` line is worked out from the syntax tree before anything is expanded, so a short program with nested commutators can no longer grow into millions of moves (see `eval/size_check_before_after.md`).
+
+   It also works out the **order** of a move sequence: how many times it must be repeated to bring the cube back to where it started (the LCM of the sticker cycle lengths). `R U R' U'` has order 6 and `R U` has order 105. This is used to warn about repeats longer than needed (`(R U R' U')7` is the same as doing it once) and names that do nothing. It also adds a note when a statement carries on onto the next line, since newlines do not end a statement, and when `reset` is used on a cube that is already solved.
 
 4. **Optimizer**
    
@@ -181,7 +184,7 @@ Run the tests with Node.js:
 node tests.js
 ```
 
-The file runs 40 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, and checks that deeply nested programs are rejected quickly. Current result: 58 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
+The file runs 50 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, checks that deeply nested programs are rejected quickly, and checks the order of 7 known sequences. Current result: 75 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
 
 Testing found two bugs, which are now fixed:
 

@@ -54,6 +54,16 @@ const CASES = [
   ['let a = R\nlet a = U\napply a', 'already defined'],
   ['let a = a R\napply a', 'cannot use itself'],
   ['let a = R', 'defined but never used'],
+  ['apply (R U)\'2', ''],
+  ['let sune = R U R\' U R U2 R\'\napply sune\'2 (sune)2\'', ''],
+  ['apply sune\nlet sune = R U R\' U R U2 R\'', 'defined later, on line 2'],
+  ['apply (R U R\' U\')7', 'so 7 repeats are the same as 1'],
+  ['let sexy = [R, U]\napply (sexy)12', '12 repeats bring the cube back'],
+  ['let six = (R U R\' U\')6\napply six', 'six brings the cube back'],
+  ['apply R U\nR\' U\'', 'continues the apply on line 1'],
+  ['let sune = R U R\'\nU R U2 R\'\napply sune', 'continues the let sune on line 1'],
+  ['reset', 'already solved here'],
+  ['apply R\nreset', ''],
   ['apply (R U)0', 'Repeating 0 times'],
   ['apply (R)1001', 'At most 1000 repeats'],
   ['apply ((R)1000)1000', 'more than 100000 moves'],
@@ -156,6 +166,13 @@ deep += '\napply a12';
 const tDeep = Date.now(); K.compile(deep); const msDeep = Date.now() - tDeep;
 // the size check must reject it in well under half a second
 check(`12 nested commutators are rejected quickly (${msDeep} ms)`, msDeep < 500, `took ${msDeep} ms`);
+
+// Order of a sequence: how many repeats bring the cube back
+console.log('\n--- Order of a sequence ---');
+for (const [alg, want] of [['R', 4], ['R2', 2], ["R U R' U'", 6], ["R U R' U R U2 R'", 6], ['R U', 105], ['x', 4], ['', 1]]) {
+  const got = K.order(K.compile(`apply ${alg}`).applies[0]?.raw || []);
+  check(`order of ${alg || 'nothing'} is ${want}`, got === want, `got ${got}`);
+}
 
 // Part 7: speed (only printed, not a pass/fail test)
 console.log('\n--- Speed ---');

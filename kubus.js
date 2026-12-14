@@ -355,19 +355,21 @@
     function term() {
       // read the main part first
       let node = atom();
-      // a number after it: repeat, e.g. (R U)3
-      if (peek().kind === 'INT') {
-        // use up the number
+      // Suffix -> INT Prime | PRIME Count | ε, so (R U)2' and (R U)'2 both work
+      // a number: wrap the atom in a Repeat node, e.g. (R U)3
+      const repeat = () => {
         const n = tokens[p++];
-        // wrap the atom in a Repeat node
         node = { type: 'Repeat', count: parseInt(n.text, 10), body: node, line: n.line, col: n.col };
-      }
-      // a ' after it: inverse, e.g. (R U)' or sune'
-      if (peek().kind === 'PRIME') {
+      };
+      // a ': wrap it in an Inverse node, e.g. (R U)' or sune'
+      const invert = () => {
         const q = tokens[p++];
-        // wrap it in an Inverse node
         node = { type: 'Inverse', body: node, line: q.line, col: q.col };
-      }
+      };
+      // number first, then an optional '
+      if (peek().kind === 'INT') { repeat(); if (peek().kind === 'PRIME') invert(); }
+      // ' first, then an optional number
+      else if (peek().kind === 'PRIME') { invert(); if (peek().kind === 'INT') repeat(); }
       return node;
     }
 
@@ -595,6 +597,13 @@
           const d = lets.get(node.name);
           // found: mark it as used (for the "never used" warning)
           if (d) { d.used = true; return; }
+          // defined further down: say where, instead of "unknown name"
+          if (later.has(node.name)) {
+            report('error', node, `${node.name} is defined later, on line ${later.get(node.name)}. Move its "let" above this line.`);
+            // so its let does not also get a "never used" warning
+            usedEarly.add(node.name);
+            return;
+          }
           const rep = /^(.*?)(\d+)$/.exec(node.name);   // "sexy6" -> did they mean (sexy)6?
           // "sexy6" is not a name, but "sexy" is: they probably meant (sexy)6
           if (rep && lets.has(rep[1])) {
@@ -645,6 +654,16 @@
             report('error', node, `This repeat makes more than ${MAX_MOVES} moves. Use fewer repeats.`);
             // remember it was too big, so sizeCheck below does not report the same line again
             ctx.tooBig = true;
+          } else if (node.count > 1) {
+            // (sexy)7 is the same as (sexy)1, because the sexy move has order 6
+            const ord = order(expand(node.body, lets));
+            // only warn when the count goes past the order; (sexy)6 on purpose is fine
+            if (ord > 1 && node.count > ord) {
+              const left = node.count % ord;
+              report('warning', node, left === 0
+                ? `These moves repeat every ${ord} times, so ${node.count} repeats bring the cube back to where it started and do nothing.`
+                : `These moves repeat every ${ord} times, so ${node.count} repeats are the same as ${left}. Write ${left === 1 ? 'it without the repeat' : left} instead.`);
+            }
           }
           visit(node.body, ctx);
           return;
@@ -706,8 +725,21 @@
       return false;
     };
 
+    // Names defined further down, so using one too early gets a clear message.
+    const later = new Map(), usedEarly = new Set();
+    for (const s of program.stmts) if (s.type === 'Let' && !later.has(s.name)) later.set(s.name, s.line);
+
+    // Newlines do not end a statement, so "apply R" followed by "U" on the next
+    // line is one statement. Point it out once, in case a keyword was forgotten.
+    const continued = s => {
+      const next = s.alg.items.find(it => it.line !== s.line);
+      if (next) report('info', next, `This line continues the ${s.type === 'Let' ? `let ${s.name}` : 'apply'} on line ${s.line}. Start it with "apply" if you meant a new statement.`);
+    };
+
     // Go through the statements in order, so a name must be defined before it is used.
     for (const s of program.stmts) {
+      // from here on this name is defined, not "later"
+      if (s.type === 'Let') later.delete(s.name);
       // a let with a syntax error: keep the name (with no moves) so later uses are not "unknown"
       if (s.type === 'Let' && s.broken) {
         if (!lets.has(s.name)) lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: true, moves: [], size: 0, node: s });
@@ -724,7 +756,12 @@
         // expand it once now, so every later use can just copy the moves (if it is not too big)
         const moves = sizeCheck(s, ctx) ? expand(s.alg, lets) : [];
         // add it to the symbol table
-        lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: false, moves, size: moves.length, node: s });
+        lets.set(s.name, { line: s.line, nameTok: s.nameTok, used: usedEarly.has(s.name), moves, size: moves.length, node: s });
+        // a body spread over several lines
+        continued(s);
+        // a name whose moves bring the cube back to where it started
+        if (moves.length && order(moves) === 1)
+          report('info', s.nameTok, `${s.name} brings the cube back to where it started, so applying it changes nothing.`);
       // an apply statement
       } else if (s.type === 'Apply') {
         // a fresh context for this line
@@ -733,6 +770,8 @@
         visit(s.alg, ctx);
         // mark it too big, so the evaluator will not expand it
         if (!sizeCheck(s, ctx)) s.tooBig = true;
+        // moves spread over several lines
+        continued(s);
         // "apply" with nothing after it
         if (!s.alg.items.length) report('warning', s, '"apply" with no moves does nothing.');
       }
@@ -743,10 +782,37 @@
     return { diags, lets };
   }
 
+  // ---------------------------------------------------------------- order
+  // The order of a move sequence: how many times it must be repeated before
+  // the cube is back where it started. Follow each sticker location around
+  // its cycle; the order is the LCM of the cycle lengths (sexy move = 6,
+  // sune = 6, R U = 105).
+  function order(moves) {
+    // no moves: already back where it started
+    if (!moves.length) return 1;
+    // where[i] = which starting location ends up at location i
+    const where = Cube.applyAll(Uint8Array.from({ length: 54 }, (_, i) => i), moves);
+    // locations already counted in a cycle
+    const seen = new Uint8Array(54);
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    let n = 1;
+    for (let i = 0; i < 54; i++) {
+      if (seen[i]) continue;
+      // walk this cycle and count its length
+      let len = 0;
+      for (let j = i; !seen[j]; j = where[j]) { seen[j] = 1; len++; }
+      // n = LCM(n, len)
+      n = n / gcd(n, len) * len;
+    }
+    return n;
+  }
+
   // ---------------------------------------------------------------- evaluate
   // Runs the program on the cube model: every apply is expanded, optimized and
   // played; every expect is checked. This is how Kubus verifies algorithms.
   // program = the syntax tree, lets = the symbol table, diagsSoFar = the errors from earlier stages
+  // a solved cube, to compare with
+  const SOLVED = Cube.solved();
   function evaluate(program, lets, diagsSoFar) {
     // diags = messages; timeline = what happens line by line (for playback); applies = moves of each apply line
     const diags = [], timeline = [], applies = [];
@@ -754,12 +820,15 @@
     let state = Cube.solved();
     // the lines that already have errors
     const brokenLines = new Set(diagsSoFar.filter(d => d.severity === 'error').map(d => d.line));
+    // only names defined above the current line, so a name used too early does not run
+    const seen = new Map();
     // run each statement in order
     for (const s of program.stmts) {
+      if (s.type === 'Let' && lets.has(s.name) && lets.get(s.name).node === s) seen.set(s.name, lets.get(s.name));
       // apply: expand, optimize, then turn the cube
       if (s.type === 'Apply') {
         // raw = the expanded moves (none if the line was too big)
-        const raw = s.tooBig ? [] : expand(s.alg, lets);
+        const raw = s.tooBig ? [] : expand(s.alg, seen);
         // opt = the moves after the optimizer
         const opt = optimize(raw);
         // save both, so the page can show "before and after"
@@ -773,6 +842,9 @@
           diags.push({ severity: 'info', stage: 'optimizer', line: s.line, col: s.col, message: `All ${raw.length} moves cancel out, so this line does nothing.` });
       // reset: back to a solved cube
       } else if (s.type === 'Reset') {
+        // nothing to reset: tell the user
+        if (state.every((v, i) => v === SOLVED[i]))
+          diags.push({ severity: 'info', stage: 'checker', line: s.line, col: s.col, message: 'The cube is already solved here, so reset does nothing.' });
         state = Cube.solved();
         timeline.push({ type: 'reset', line: s.line });
       // expect: test the cube with one of the checks from cube.js
@@ -988,8 +1060,9 @@
     'Term -> Atom Suffix',
     'Atom -> MOVE | IDENT | ( Alg ) | [ Alg BrTail',
     'BrTail -> , Alg ] | : Alg ]',
-    'Suffix -> INT Prime | PRIME | ε',
-    'Prime -> PRIME | ε'
+    'Suffix -> INT Prime | PRIME Count | ε',
+    'Prime -> PRIME | ε',
+    'Count -> INT | ε'
   ];
 
   // Works out the FIRST and FOLLOW sets and the LL(1) parse table, and finds any conflicts.
@@ -1085,7 +1158,7 @@
   }
 
   // Everything other files can use: app.js, tests.js and the tools. The grammar is analysed once, here.
-  root.Kubus = { compile, lex, parse, expand, optimize, metrics, toText, checkAlgs, speedTest, randomScramble, STATES, grammar: analyseGrammar() };
+  root.Kubus = { compile, lex, parse, expand, optimize, order, metrics, toText, checkAlgs, speedTest, randomScramble, STATES, grammar: analyseGrammar() };
   // in Node, also export it with require()
   if (typeof module !== 'undefined') module.exports = root.Kubus;
 // run the function right away, passing window (browser) or globalThis (Node)
