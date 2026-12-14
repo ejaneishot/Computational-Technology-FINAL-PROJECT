@@ -17,6 +17,8 @@ You can switch to the code view by clicking **Show the code**. You can also open
 
 In the code view, **Copy share link** puts the program into the page link (`index.html#p=...`) and copies it, so anyone who opens the link sees the same program. **Save** downloads the program as a `.kubus` text file, and **Open** loads one from your computer.
 
+Keyboard shortcuts in the code view (Cmd on a Mac, Ctrl elsewhere): **Cmd/Ctrl + Enter** plays or pauses the program, **Cmd/Ctrl + Shift + Enter** skips to the end, **Cmd/Ctrl + S** saves it and **Cmd/Ctrl + O** opens a file. They are also listed in the Notation tab. The **Shortcuts** button at the top of the page lists every keyboard shortcut, for both views and both key layouts.
+
 ## How to run
 
 There is no need to install anything or set up a server.
@@ -109,6 +111,12 @@ The app also supports a csTimer-style layout:
 - `J` / `F` = `U` / `U'`
 - `H` / `G` = `F` / `F'`
 - Other keys are shown in the page when this layout is selected.
+
+## Learning to solve
+
+For beginners, the simple view has a **Learn to solve** card (the welcome card links to it). It teaches the beginner layer-by-layer method in 7 steps (after mixing it up in step 0): a yellow cross on the bottom, the bottom corners, the middle layer, a white cross on top, the whole top white, the top corners, then the top edges. It starts with **step 0, Mix it up**, which tells you to mix up a real cube first and plays the mix-up on the screen cube. Then each step's **Show me** button plays only that step's recipe on it, so the cube is solved a step at a time: after step 1 only the cross is done, and the cube is solved only after step 7. Each step explains the goal and what to do in plain words and shows its recipe as coloured move chips (hover over one to see it in words). When a step finishes, the next one opens. The mixed-up cube is made by undoing all seven recipes from a solved cube, and the walkthrough is a normal Kubus program, so the compiler checks it with `expect cross`, `expect f2l`, `expect oll` and `expect solved`. Every recipe was checked on the cube model: each keeps everything the earlier steps solved.
+
+The card starts with how to read a recipe (U D F B L R, `'` and `2`). The **Rubik's glossary** button at the top of the page explains the words cubers use (edge, corner, F2L, OLL, PLL, ...). Cubing words in the speed method cards (CFOP, F2L, OLL, PLL, CMLL, EOLine, ...) have a dotted underline and explain themselves when you hover over them.
 
 ## Solving the cube
 
@@ -209,6 +217,6 @@ Run `node tools/evaluate.js` (about 40 seconds). It writes `eval/results.md` wit
 
 We used Claude, an AI tool made by Anthropic, to help write the code and README and to help find and fix bugs. We reviewed the results and tested the project as a group before finishing it.
 
-The project in this folder (the compiler in `kubus.js`, the cube model, the solvers and the web page) was written with Claude. Claude also wrote the files in `tools/`, the size check in `kubus.js`, the rotation and ZBLL/COLL checks, the share link, the order and the QTM/STM move counts in the Moves tab, the Copy inverse button, Save and Open, and most of the tests. The algorithms in `data/` come from SpeedCubeDB, not from us or from AI.
+The project in this folder (the compiler in `kubus.js`, the cube model, the solvers and the web page) was written with Claude. Claude also wrote the files in `tools/`, the size check in `kubus.js`, the rotation and ZBLL/COLL checks, the share link, the order and the QTM/STM move counts in the Moves tab, the Copy inverse button, Save and Open, the code view keyboard shortcuts and the Shortcuts list, the Learn to solve guide, the Rubik's glossary, and most of the tests. The algorithms in `data/` come from SpeedCubeDB, not from us or from AI.
 
 Our own work was planning the project and the Kubus language, testing the compiler and the app, finding bugs, reviewing and merging the changes, and making sure each of us can explain how every compiler stage works.
