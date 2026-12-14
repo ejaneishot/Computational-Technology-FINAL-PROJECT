@@ -248,6 +248,29 @@ console.log('\n--- Cube model ---');
 }
 
 // Part 8: speed (only printed, not a pass/fail test)
+console.log('\n--- Saved answers (tests/golden.json) ---');
+// Compile the 69 saved programs again and compare with the answers saved in
+// tests/golden.json. A difference means the compiler's behaviour changed. If the
+// change was on purpose, run "node tools/make_golden.js" to save the new answers.
+{
+  const golden = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'tests', 'golden.json'), 'utf8'));
+  const now = JSON.parse(require('child_process').execFileSync(process.execPath,
+    [require('path').join(__dirname, 'tools', 'make_golden.js'), '--print'], { encoding: 'utf8', maxBuffer: 64 << 20 }));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // message wording may change, so only severity, stage and line are compared
+  const msgs = p => p.diagnostics.map(d => [d.severity, d.stage, d.line]);
+  golden.programs.forEach((g, i) => {
+    const n = now.programs[i];
+    if (!n || n.source !== g.source) { check(g.name, false, 'program missing or changed: run node tools/make_golden.js'); return; }
+    const diff = ['tokens', 'tree', 'applies', 'expects', 'final_cube'].filter(f => !same(g[f], n[f]));
+    if (!same(msgs(g), msgs(n))) diff.push('messages');
+    check(`same answers: ${g.name}`, diff.length === 0, `different: ${diff.join(', ')}`);
+  });
+  const ga = golden.alg_check.results.map(r => [r.ok, r.turned, r.htm]);
+  const na = now.alg_check.results.map(r => [r.ok, r.turned, r.htm]);
+  check(`same answers: ${ga.length} algorithm checks`, same(ga, na), 'Check algorithms results changed');
+}
+
 console.log('\n--- Speed ---');
 // compile 1,000 and 5,000 random scrambles and print how fast it went
 for (const r of K.speedTest([1000, 5000]))

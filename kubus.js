@@ -860,7 +860,7 @@
           ? { severity: 'pass', stage: 'checker', line: s.line, col: s.col, message: `expect ${s.state} holds: ${c.label}.` }
           : { severity: 'error', stage: 'checker', line: s.line, col: s.col, message: s.state === 'eo'
             ? `expect eo failed: ${wrong / 2} ${wrong === 2 ? 'edge is' : 'edges are'} flipped the wrong way (${c.label}).`
-            : `expect ${s.state} failed: ${wrong} ${wrong === 1 ? 'sticker is' : 'stickers are'} not ${s.state === 'solved' ? 'on their face' : 'where they should be'} (${c.label}).` });
+            : `expect ${s.state} failed: ${wrong} ${wrong === 1 ? 'sticker is' : 'stickers are'} not ${s.state === 'solved' ? (wrong === 1 ? 'on its face' : 'on their face') : (wrong === 1 ? 'where it should be' : 'where they should be')} (${c.label}).` });
       }
     }
     // the messages, the playback timeline, the moves of each apply, and the final cube
