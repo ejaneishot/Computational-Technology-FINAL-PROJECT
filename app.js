@@ -1881,6 +1881,7 @@
   $('sClear').addEventListener('click', () => { setSource(''); toast('Started over with a solved cube.'); });
   // a face button: add its turn
   $('pad').addEventListener('click', e => { const b = e.target.closest('[data-turn]'); if (b) appendMove(b.dataset.turn); });
+  $('moreTurns').addEventListener('click', e => { const b = e.target.closest('[data-turn]'); if (b) appendMove(b.dataset.turn); });
   // a recipe button: load its program and play it
   $('recipes').addEventListener('click', e => {
     const b = e.target.closest('[data-recipe]');
