@@ -15,6 +15,8 @@ The project has two main views:
 
 You can switch to the code view by clicking **Show the code**. You can also open `index.html#code`.
 
+In the code view, **Copy share link** puts the program into the page link (`index.html#p=...`) and copies it, so anyone who opens the link sees the same program. **Save** downloads the program as a `.kubus` text file, and **Open** loads one from your computer.
+
 ## How to run
 
 There is no need to install anything or set up a server.
@@ -83,6 +85,8 @@ The project has four main compiler stages:
    It removes wasted moves. For example, `R R'` becomes nothing, and repeated moves can be shortened.
 
 After optimization, the moves are run on the cube model.
+
+The **Moves** tab shows, for every `apply` line, the moves before and after the optimizer and three move counts: **HTM** (each face turn counts 1, so `R2` = 1), **QTM** (quarter turns, so `R2` = 2) and **STM** (a middle slice like `M` also counts 1). Whole-cube turns are not counted. It also shows the line's **order** (how many repeats bring the cube back), and **Copy inverse** copies the moves that undo the line.
 
 ## Keyboard controls
 
@@ -157,7 +161,7 @@ tests.js      Automatic tests for the compiler
 
 data/         2,702 real algorithms (PLL, OLL, COLL, ZBLL) from SpeedCubeDB
 eval/         Evaluation results for the report (results.md and CSV files)
-tests/        golden.json: reference answers for checking the Python compiler
+tests/        golden.json: the compiler's answers for 69 programs, used to spot unwanted changes
 tools/        evaluate.js (makes eval/), make_golden.js (makes tests/golden.json),
               import_algsets.py (makes data/)
 ```
@@ -184,12 +188,13 @@ Run the tests with Node.js:
 node tests.js
 ```
 
-The file runs 50 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, checks that deeply nested programs are rejected quickly, and checks the order of 7 known sequences. Current result: 75 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
+The file runs 50 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, checks that deeply nested programs are rejected quickly, checks the order of 8 known sequences, checks the three move counts (HTM, QTM, STM), checks that algorithms followed by their inverse give back the solved cube, and checks the cube model itself (every move done 4 times does nothing, a scramble followed by its inverse gives back the solved cube, R and L commute but R and U do not). Current result: 95 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
 
-Testing found two bugs, which are now fixed:
+Testing found three bugs, which are now fixed:
 
 - An unclosed bracket at the end of the program (`apply (R U`) used to crash the compiler.
 - The 100,000-move limit only covered repeats. Seven lines of nested commutators expanded to 65 million moves and crashed the page. Now every line's size is checked before it is expanded.
+- In the simple view, the middle slice and whole-cube buttons (M, E, S, x, y, z) did nothing when clicked, because only the face buttons had a click handler. They now work.
 
 ## Evaluation
 
@@ -204,4 +209,6 @@ Run `node tools/evaluate.js` (about 40 seconds). It writes `eval/results.md` wit
 
 We used Claude, an AI tool made by Anthropic, to help write the code and README and to help find and fix bugs. We reviewed the results and tested the project as a group before finishing it.
 
-The JavaScript prototype in this folder (the compiler in `kubus.js`, the cube model, the solvers and the web page) was written with Claude as a reference. Claude also wrote the files in `tools/`, the size check in `kubus.js`, the rotation and ZBLL/COLL checks, and the new tests. The algorithms in `data/` come from SpeedCubeDB, not from us or from AI. The compiler we submit as our own work is the Python version, which we write ourselves and check against `tests/golden.json`.
+The project in this folder (the compiler in `kubus.js`, the cube model, the solvers and the web page) was written with Claude. Claude also wrote the files in `tools/`, the size check in `kubus.js`, the rotation and ZBLL/COLL checks, the share link, the order and the QTM/STM move counts in the Moves tab, the Copy inverse button, Save and Open, and most of the tests. The algorithms in `data/` come from SpeedCubeDB, not from us or from AI.
+
+Our own work was planning the project and the Kubus language, testing the compiler and the app, finding bugs, reviewing and merging the changes, and making sure each of us can explain how every compiler stage works.
