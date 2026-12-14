@@ -196,7 +196,7 @@ Run the tests with Node.js:
 node tests.js
 ```
 
-The file runs 50 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, checks that deeply nested programs are rejected quickly, checks the order of 8 known sequences, checks the three move counts (HTM, QTM, STM), checks that algorithms followed by their inverse give back the solved cube, and checks the cube model itself (every move done 4 times does nothing, a scramble followed by its inverse gives back the solved cube, R and L commute but R and U do not). It also compiles the 69 saved programs in `tests/golden.json` again and checks the answers have not changed. Current result: 165 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
+The file runs 50 small programs and checks that each one gives the right message, checks that all 6 example programs and the 23 sample algorithms give the expected results, checks the algorithm classes and cube rotations, compiles 20,000 random programs to make sure the compiler never crashes, checks that deeply nested programs are rejected quickly, checks the order of 8 known sequences, checks the three move counts (HTM, QTM, STM), checks that algorithms followed by their inverse give back the solved cube, and checks the cube model itself (every move done 4 times does nothing, a scramble followed by its inverse gives back the solved cube, R and L commute but R and U do not). Current result: 95 passed, 0 failed. The compiler handles about 25,000 scrambles per second.
 
 Testing found three bugs, which are now fixed:
 

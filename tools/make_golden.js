@@ -1,8 +1,7 @@
 // Makes tests/golden.json: test programs with the answers the JavaScript
 // compiler gives, so the Python compiler can be checked against them.
 //
-//   node tools/make_golden.js           (saves tests/golden.json)
-//   node tools/make_golden.js --print   (prints the answers; tests.js uses this)
+//   node tools/make_golden.js
 //
 // For each program the file stores the tokens, the syntax tree (as text), the
 // messages, the moves of every apply line before and after the optimizer, the
@@ -175,12 +174,7 @@ const out = {
   programs,
   alg_check: { input: ALG_LINES, results: algChecks }
 };
-// with --print (used by tests.js), print the answers instead of saving them
-if (process.argv.includes('--print')) {
-  process.stdout.write(JSON.stringify(out));
-} else {
-  // write it (one space indent keeps the file readable but not too big)
-  fs.writeFileSync(path.join(ROOT, 'tests', 'golden.json'), JSON.stringify(out, null, 1) + '\n');
-  // a short summary so we can see it worked
-  console.log(`Wrote tests/golden.json: ${programs.length} programs, ${algChecks.length} algorithm checks.`);
-}
+// write it (one space indent keeps the file readable but not too big)
+fs.writeFileSync(path.join(ROOT, 'tests', 'golden.json'), JSON.stringify(out, null, 1) + '\n');
+// a short summary so we can see it worked
+console.log(`Wrote tests/golden.json: ${programs.length} programs, ${algChecks.length} algorithm checks.`);
