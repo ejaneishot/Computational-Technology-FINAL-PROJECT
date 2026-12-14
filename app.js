@@ -556,7 +556,7 @@
     // total moves saved
     const saved = result.counts.rawMoves - result.counts.optMoves;
     // the heading and the totals
-    let html = `<h2>Moves: before and after the optimizer</h2><p class="sub">For every <span class="mono">apply</span> line: the moves you wrote, then the shorter list that actually runs. HTM counts face turns, the usual way speedcubers count moves.</p>
+    let html = `<h2>Moves: before and after the optimizer</h2><p class="sub">For every <span class="mono">apply</span> line: the moves you wrote, then the shorter list that actually runs. HTM counts face turns, the usual way speedcubers count moves. Order is how many times you would repeat the line to get back to where you started.</p>
       <div class="pills" style="margin-bottom:12px"><span class="pill">${plural(result.counts.rawMoves, 'move')} written</span><span class="pill ok">${plural(result.counts.optMoves, 'move')} after optimizing</span>${saved ? `<span class="pill info">${saved} saved</span>` : ''}</div>`;
     // one card per apply line
     html += a.map((ap, i) => {
@@ -568,6 +568,7 @@
           <button type="button" class="link-btn" data-line="${ap.line}">Line ${ap.line}</button>
           <span class="grow muted">${ap.raw.length === ap.opt.length ? 'nothing removed' : `${ap.raw.length - ap.opt.length} removed`}</span>
           <span class="pill">HTM ${m.htm}</span>
+          ${ap.opt.length ? `<span class="pill" title="Repeat this line ${K.order(ap.opt)} times and the cube is back where it started">Order ${K.order(ap.opt)}</span>` : ''}
           <button type="button" class="link-btn" data-play-apply="${i}" ${ap.opt.length || ap.raw.length ? '' : 'disabled'}>Play this line</button>
         </div>
         <div class="apply-row"><span class="label">You wrote (${ap.raw.length})</span>${seqHtml(ap.raw)}</div>
@@ -1759,10 +1760,39 @@
     showFinal();
     syncScroll();
   }
+  // ------------------------------------------------------------ share link
+  // The program can travel in the URL: index.html#p=<program>. Opening such a link loads the program.
+  const SHARE_PREFIX = 'p=';
+  // Reads a program from the URL, or returns null if the URL does not carry one.
+  function programFromHash() {
+    const h = location.hash.slice(1);
+    if (!h.startsWith(SHARE_PREFIX)) return null;
+    // a broken link (bad % codes) is ignored instead of crashing the page
+    try { return decodeURIComponent(h.slice(SHARE_PREFIX.length)); } catch (err) { return null; }
+  }
+  // Puts the program in the URL and copies the link. Shows the result on the button for 2 seconds.
+  function shareProgram() {
+    const btn = $('btnShare'), label = 'Copy share link';
+    const say = text => { btn.textContent = text; setTimeout(() => { btn.textContent = label; }, 2000); };
+    const url = location.href.split('#')[0] + '#' + SHARE_PREFIX + encodeURIComponent(src.value);
+    // very long links do not work in every browser or chat app
+    if (url.length > 8000) { say('Program too long to share'); return; }
+    // update the address bar without adding a history entry (so Back still works as before)
+    try { history.replaceState(null, '', url); } catch (err) { /* file:// in some browsers */ }
+    // copy it; if the browser blocks the clipboard, the link is still in the address bar
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => say('Link copied'), () => say('Copy it from the address bar'));
+    } else say('Copy it from the address bar');
+  }
+  $('btnShare').addEventListener('click', shareProgram);
+
   // the browser's back/forward buttons change the URL hash: switch view to match
   addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
     if ((h === 'code' || h === 'simple') && h !== mode) setMode(h, true);
+    // a share link pasted into the address bar of an open page
+    const shared = programFromHash();
+    if (shared !== null && shared !== src.value) { setSource(shared); if (mode !== 'code') setMode('code', true); }
   });
 
   // The buttons of the simple view (and the "Show the code" button).
@@ -1825,7 +1855,9 @@
 
   // ------------------------------------------------------------ start
   // The program shown at the start: just two comment lines
-  src.value = '// This is the program behind the simple view.\n// Tap buttons there, or type here, or pick an example above.\n';
+  // (or the program from a share link, if the page was opened with one)
+  const sharedAtStart = programFromHash();
+  src.value = sharedAtStart !== null ? sharedAtStart : '// This is the program behind the simple view.\n// Tap buttons there, or type here, or pick an example above.\n';
   src.setSelectionRange(0, 0);
   // the default list in Check algorithms (from examples.js)
   $('algset').value = window.KUBUS_ALGSET;
@@ -1842,6 +1874,7 @@
   renderMethodPick();
   renderKeys();
   // open the view named in the URL (#code), otherwise the simple view
-  setMode(location.hash.slice(1) === 'code' ? 'code' : 'simple', true);
+  // (a share link always opens the code view, where the program can be read)
+  setMode(location.hash.slice(1) === 'code' || sharedAtStart !== null ? 'code' : 'simple', true);
 // run the function right away
 })();

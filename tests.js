@@ -174,7 +174,48 @@ for (const [alg, want] of [['R', 4], ['R2', 2], ["R U R' U'", 6], ["R U R' U R U
   check(`order of ${alg || 'nothing'} is ${want}`, got === want, `got ${got}`);
 }
 
-// Part 7: speed (only printed, not a pass/fail test)
+// The cube model on its own. These are facts about the Rubik's Cube that any correct model must obey.
+console.log('\n--- Cube model ---');
+{
+  const C = require('./cube.js');
+  // "R U R'" -> list of move objects
+  const moves = text => text.split(/\s+/).filter(Boolean).map(C.parseMove);
+  // two cubes are the same if every sticker matches
+  const same = (a, b) => a.every((v, i) => v === b[i]);
+  const solved = C.solved();
+  // a short random scramble, the same every run (simple seeded random numbers)
+  let seed = 7;
+  const rand = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const FACES = ['U', 'D', 'L', 'R', 'F', 'B', 'M', 'E', 'S', 'x', 'y', 'z', 'Rw', 'u'], SUFFIX = ['', "'", '2'];
+  const scramble = Array.from({ length: 25 }, () => FACES[rand(FACES.length)] + SUFFIX[rand(3)]).join(' ');
+
+  // every single turn done four times does nothing
+  const four = FACES.filter(f => !same(C.applyAll(solved, moves(Array(4).fill(f).join(' '))), solved));
+  check('every move done 4 times gives back the solved cube', four.length === 0, `failed for ${four.join(', ')}`);
+  // a move then its inverse does nothing, for every move
+  const undo = FACES.flatMap(f => SUFFIX.map(x => f + x)).filter(m => { const mv = C.parseMove(m); return !same(C.applyAll(solved, [mv, C.invert(mv)]), solved); });
+  check('every move followed by its inverse does nothing', undo.length === 0, `failed for ${undo.join(', ')}`);
+  // a whole scramble undone backwards gives back the solved cube
+  const sm = moves(scramble);
+  check('a scramble then its inverse gives back the solved cube', same(C.applyAll(C.applyAll(solved, sm), sm.slice().reverse().map(C.invert)), solved), scramble);
+  // a move only moves stickers around: the cube still has 9 stickers of each colour
+  const counts = Array(6).fill(0);
+  for (const c of C.applyAll(solved, sm)) counts[c]++;
+  check('a scrambled cube still has 9 stickers of each colour', counts.every(n => n === 9), counts.join(','));
+  // R and L turn opposite sides, so the order does not matter
+  check('opposite sides commute: R L = L R', same(C.applyAll(solved, moves('R L')), C.applyAll(solved, moves('L R'))), '');
+  // R and U share stickers, so the order does matter
+  check('neighbouring sides do not commute: R U is not U R', !same(C.applyAll(solved, moves('R U')), C.applyAll(solved, moves('U R'))), '');
+
+  // the largest order a single sequence can have on a 3x3 (the other known orders are tested above)
+  check('order of "R U2 D\' B D\'" is 1260', K.order(moves("R U2 D' B D'")) === 1260, `got ${K.order(moves("R U2 D' B D'"))}`);
+  // order must agree with simply repeating the moves until the cube is solved again
+  const brute = ms => { let s = C.applyAll(solved, ms), n = 1; while (!same(s, solved)) { s = C.applyAll(s, ms); n++; } return n; };
+  const short = moves(scramble).slice(0, 6);
+  check('order agrees with repeating the moves until solved', K.order(short) === brute(short), `order ${K.order(short)}, repeating ${brute(short)}`);
+}
+
+// Part 8: speed (only printed, not a pass/fail test)
 console.log('\n--- Speed ---');
 // compile 1,000 and 5,000 random scrambles and print how fast it went
 for (const r of K.speedTest([1000, 5000]))
