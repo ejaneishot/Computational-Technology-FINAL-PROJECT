@@ -740,3 +740,46 @@ kbd {
 .cfop-steps em { display: block; margin-top: 3px; font: 500 12px var(--font-mono); font-style: normal; color: var(--muted); }
 /* the line under the stage list */
 .cfop-foot { font-size: 13px !important; color: var(--muted) !important; }
+
+/* the Keyboard shortcuts dialog (opened by the Shortcuts button) */
+.keys-dialog {
+  width: min(620px, 92vw); max-height: 85vh; overflow: auto; padding: 18px 22px 22px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.keys-dialog::backdrop { background: rgba(5, 7, 10, 0.65); }
+.kd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.kd-head h2 { margin: 0; font: 600 18px var(--font-display); }
+.kd-section { margin-top: 16px; }
+.kd-section h3 { margin: 0 0 6px; font: 600 11px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kd-section h3 small { margin-left: 6px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 500; }
+.kd-row { display: grid; grid-template-columns: minmax(150px, 40%) 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; align-items: center; }
+.kd-row:first-of-type { border-top: 0; }
+.kd-keys { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; }
+.kd-note { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+.kd-grid { padding-top: 8px; border-top: 1px solid var(--line); gap: 8px 16px; }
+.kd-grid b { margin-left: 4px; }
+/* ---------- Learn to solve (beginner guide) ---------- */
+.guide-intro { font-size: 13px !important; }
+.guide-read { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--raised); font-size: 13px; line-height: 1.6; color: #c9cedb; }
+.guide-read b { font-family: var(--font-mono); color: var(--ink); }
+.guide details { border-top: 1px solid var(--line); }
+.guide details:last-of-type { border-bottom: 1px solid var(--line); }
+.guide summary { display: flex; align-items: center; gap: 10px; padding: 10px 2px; cursor: pointer; list-style: none; font-weight: 600; font-size: 14px; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: '+'; margin-left: auto; color: var(--muted); font-weight: 400; font-size: 18px; line-height: 1; }
+.guide details[open] summary::after { content: '\2212'; }
+.guide .g-num { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); border: 1px solid var(--line); font-size: 12px; }
+.guide .g-body { padding: 0 2px 12px 34px; }
+.guide .g-body p { font-size: 13.5px; margin-bottom: 8px; }
+.guide .g-goal { color: var(--ink) !important; }
+.guide .g-recipe { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; }
+.guide .g-label { display: block; font: 600 11px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.guide .g-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide .g-actions small { color: var(--muted); font-size: 12px; }
+.glossary { margin-top: 14px; }
+.glossary dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 13px; }
+.glossary dt { font-weight: 600; font-family: var(--font-mono); color: var(--ink); }
+.glossary dd { margin: 0; color: #c9cedb; line-height: 1.5; }
+/* a cubing word with an explanation on hover (or focus) */
+abbr.term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
